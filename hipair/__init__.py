@@ -8,7 +8,7 @@
 
 import os
 
-__version__ = "0.0.1"
+__version__ = "0.1.0"
 
 # Stable FreeCAD command names (registered in commands.py / InitGui.py).
 COMMAND_IMPORT = "HipairAddon_Import"

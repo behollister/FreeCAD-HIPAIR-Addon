@@ -7,6 +7,11 @@ in git from the first public release on.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-20
+
+The first public release. Before it the add-on was developed privately;
+this version collects the changes since the 0.0.1 trial build.
+
 ### Added
 
 - Credits for HIPAIR: the headers of `hipair/shared/cspace_core/` and of the
@@ -99,4 +104,5 @@ with a safer installer.
   its embedded archive's SHA-256 checksum, and refuses to replace a
   development checkout.
 
-[Unreleased]: https://github.com/behollister/FreeCAD-HIPAIR-Addon/commits/main
+[Unreleased]: https://github.com/behollister/FreeCAD-HIPAIR-Addon/compare/v0.1.0...main
+[0.1.0]: https://github.com/behollister/FreeCAD-HIPAIR-Addon/releases/tag/v0.1.0

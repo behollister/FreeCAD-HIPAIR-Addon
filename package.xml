@@ -8,8 +8,8 @@
     validation, and show each pair's exact configuration space. Built on a
     Python port of HIPAIR by Elisha Sacks and Leo Joskowicz.
   </description>
-  <version>0.0.1</version>
-  <date>2026-07-01</date>
+  <version>0.1.0</version>
+  <date>2026-12-20</date>
   <maintainer email="bhollister@csudh.edu">Brad Eric Hollister</maintainer>
   <author email="bhollister@csudh.edu">Brad Eric Hollister</author>
   <license file="LICENSE">LGPL-2.1-or-later</license>
