@@ -1,15 +1,17 @@
 # hipair configuration-space input — exported from FreeCAD
-# document 'rt_dwellgear' by the hipair importer addon (round-trip test,
-# importer issue #3 / hipair issue #36).
+# document 'rt_dwellgear' by the FreeCAD-HIPAIR-Addon
+# (validated round-trip export).
 #
 # How FreeCAD maps to hipair:
 #   App::Part container   -> one hipair part (Placement = its config c0)
 #   Sketcher sketch       -> one slice's boundary curves (z = slice lb)
 #   Part::Extrusion       -> the slice's lb..ub extent
 #   sketch line/arc/circle-> hipair line/arc features (exact, closed form)
+#   other sketch curves   -> line-segment SAMPLED at chordal-deflection tol=0.05
+#                            (Bezier/BSpline/...; the c-space is EXACT for the emitted polyline)
 #   'hipair' properties   -> everything geometry can't express: contact
 #                            pairs, motion code, in flags, raw colors ...
-# '#' comments are understood by the js_v2 and importer parsers
+# '#' comments are understood by this add-on's reader
 # (NOT by the original C++ parser — strip them for that).
 
 # header: type version nparts npairs nlinkages nfpairs
@@ -23,11 +25,11 @@ interlock-driver 2 255 0 0 10 3.0 7.0 0.2 0.0 -3.141592653589793 3.1415926535897
 # slice 0 <- Part::Extrusion 'interlock_driver_slice0' (sketch 'interlock_driver_slice0_sketch'): z 1.0 .. 2.0
 # nboundaries lb ub
 2 1.0 2.0
-#   boundary 0 (outer boundary): sketch 'interlock_driver_slice0_sketch' edges 0..40
+#   boundary 0 (outer boundary): sketch 'interlock_driver_slice0_sketch' edges [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
 1        # 1 segment group (offsets were expanded on import)
 41        # segments in this boundary
 # arc: CCW t -> h about o, radius r, in=1
-0 1 4.299987595546072 0.010407615950604887 -4.122875720303566 -1.2214325340563095 1 0.0 0.0 4.300000190734863 0.0024203780582936255 -2.853572943386973
+0 1 4.299987595546072 0.010407615950604887 -4.122875720303566 -1.2214325340563097 1 0.0 0.0 4.300000190734863 0.0024203780582936255 -2.853572943386973
 # line: t -> h, in=1
 0 0 -4.122875720303566 -1.2214325340563097 -4.867725776558293 -1.8290007601385565 1
 # line: t -> h, in=1
@@ -107,9 +109,9 @@ interlock-driver 2 255 0 0 10 3.0 7.0 0.2 0.0 -3.141592653589793 3.1415926535897
 # line: t -> h, in=1
 0 0 5.130074562430754 -0.8499017591806508 4.281506226136293 -0.39837931155623574 1
 # line: t -> h, in=1
-0 0 4.281506226136293 -0.39837931155623574 4.299987595546072 0.01040761595060491 1
+0 0 4.281506226136293 -0.39837931155623574 4.299987595546072 0.010407615950604887 1
 1 0.0    # 1 offset, 0.0 (no replication)
-#   boundary 1 (hole): sketch 'interlock_driver_slice0_sketch' edges 41..41
+#   boundary 1 (hole): sketch 'interlock_driver_slice0_sketch' edges [41]
 1        # 1 segment group (offsets were expanded on import)
 1        # segments in this boundary
 # full circle (t == h is the seam point), in=0
@@ -118,11 +120,11 @@ interlock-driver 2 255 0 0 10 3.0 7.0 0.2 0.0 -3.141592653589793 3.1415926535897
 # slice 1 <- Part::Extrusion 'interlock_driver_slice1' (sketch 'interlock_driver_slice1_sketch'): z 0.0 .. 1.0
 # nboundaries lb ub
 1 0.0 1.0
-#   boundary 0 (outer boundary): sketch 'interlock_driver_slice1_sketch' edges 0..3
+#   boundary 0 (outer boundary): sketch 'interlock_driver_slice1_sketch' edges [0, 1, 2, 3]
 1        # 1 segment group (offsets were expanded on import)
 4        # segments in this boundary
 # arc: CCW t -> h about o, radius r, in=1
-0 1 2.8063320607186855 1.0604246154170587 -2.997563051281521 0.12089563098731426 1 0.0 0.0 3.0 0.36128318512338864 3.1012831946601316
+0 1 2.8063320607186855 1.0604246154170587 -2.9975630512815203 0.12089563098731387 1 0.0 0.0 3.0 0.36128318512338864 3.1012831946601316
 # line: t -> h, in=1
 0 0 -2.9975630512815203 0.12089563098731387 -1.9983753675210136 0.08059708732487592 1
 # arc: CCW t -> h about o, radius r, in=0
@@ -139,13 +141,13 @@ interlock-gear 2 0 255 0 5 3.0 0.0 0.0 0.05000000074505806 -3.141592653589793 3.
 # slice 0 <- Part::Extrusion 'interlock_gear_slice0' (sketch 'interlock_gear_slice0_sketch'): z 0.0 .. 1.0
 # nboundaries lb ub
 2 0.0 1.0
-#   boundary 0 (outer boundary): sketch 'interlock_gear_slice0_sketch' edges 0..9
+#   boundary 0 (outer boundary): sketch 'interlock_gear_slice0_sketch' edges [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 1        # 1 segment group (offsets were expanded on import)
 10        # segments in this boundary
 # arc: CCW t -> h about o, radius r, in=0
 0 1 4.2797543233281905 1.3905764746872633 4.2797543233281905 -1.390576474687263 0 6.938005076745998 0.0 3.0 2.659622841819891 -2.659622841819891
 # arc: CCW t -> h about o, radius r, in=0
-0 1 2.645033635316129 3.640576474687263 4.2797543233281905 1.390576474687263 0 5.612964014147174 4.078057064441606 3.0 -2.995243934641737 -2.031304311101932
+0 1 2.645033635316129 3.640576474687263 4.279754323328191 1.3905764746872626 0 5.612964014147174 4.078057064441606 3.0 -2.995243934641737 -2.0313043111019318
 # arc: CCW t -> h about o, radius r, in=0
 0 1 0.0 4.499999999999999 2.645033635316129 3.640576474687263 0 2.143961475774175 6.598434938328139 3.0 -2.3669254039237786 -1.4029857803839736
 # arc: CCW t -> h about o, radius r, in=0
@@ -155,7 +157,7 @@ interlock-gear 2 0 255 0 5 3.0 0.0 0.0 0.05000000074505806 -3.141592653589793 3.
 # arc: CCW t -> h about o, radius r, in=0
 0 1 -4.2797543233281905 -1.3905764746872629 -4.2797543233281905 1.3905764746872635 0 -6.938005076745998 8.496605709705074e-16 3.0 -0.4819698117699026 0.4819698117699023
 # arc: CCW t -> h about o, radius r, in=0
-0 1 -2.6450336353161297 -3.640576474687263 -4.2797543233281905 -1.3905764746872626 0 -5.612964014147175 -4.078057064441605 3.0 0.14634871894805587 1.110288342487861
+0 1 -2.6450336353161297 -3.640576474687263 -4.27975432332819 -1.3905764746872622 0 -5.612964014147175 -4.078057064441605 3.0 0.14634871894805587 1.1102883424878607
 # arc: CCW t -> h about o, radius r, in=0
 0 1 -8.881784197001252e-16 -4.499999999999998 -2.6450336353161292 -3.640576474687263 0 -2.1439614757741756 -6.598434938328139 3.0 0.7746672496660152 1.7386068732058197
 # arc: CCW t -> h about o, radius r, in=0
@@ -163,7 +165,7 @@ interlock-gear 2 0 255 0 5 3.0 0.0 0.0 0.05000000074505806 -3.141592653589793 3.
 # arc: CCW t -> h about o, radius r, in=0
 0 1 4.2797543233281905 -1.3905764746872622 2.645033635316128 -3.640576474687263 0 5.612964014147173 -4.078057064441608 3.0 2.0313043111019313 2.9952439346417363
 1 0.0    # 1 offset, 0.0 (no replication)
-#   boundary 1 (hole): sketch 'interlock_gear_slice0_sketch' edges 10..10
+#   boundary 1 (hole): sketch 'interlock_gear_slice0_sketch' edges [10]
 1        # 1 segment group (offsets were expanded on import)
 1        # segments in this boundary
 # full circle (t == h is the seam point), in=0
@@ -172,17 +174,17 @@ interlock-gear 2 0 255 0 5 3.0 0.0 0.0 0.05000000074505806 -3.141592653589793 3.
 # slice 1 <- Part::Extrusion 'interlock_gear_slice1' (sketch 'interlock_gear_slice1_sketch'): z 1.0 .. 2.0
 # nboundaries lb ub
 2 1.0 2.0
-#   boundary 0 (outer boundary): sketch 'interlock_gear_slice1_sketch' edges 0..39
+#   boundary 0 (outer boundary): sketch 'interlock_gear_slice1_sketch' edges [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
 1        # 1 segment group (offsets were expanded on import)
 40        # segments in this boundary
 # line: t -> h, in=1
 0 0 1.6410517573351193 -0.6078232718046558 2.4513317100077683 -0.49088985272705615 1
 # line: t -> h, in=1
-0 0 2.4513317100077683 -0.49088985272705615 2.4892150210764634 -0.23196676237621233 1
+0 0 2.4513317100077683 -0.49088985272705615 2.4892150210764634 -0.2319667623762123 1
 # line: t -> h, in=1
 0 0 2.4892150210764634 -0.2319667623762123 1.746399375476912 0.11220169933584553 1
 # line: t -> h, in=1
-0 0 1.746399375476912 0.11220169933584553 1.6849083110728098 0.4728466805189304 1
+0 0 1.746399375476912 0.11220169933584553 1.6849083110728098 0.47284668051893036 1
 # line: t -> h, in=1
 0 0 1.6849083110728098 0.47284668051893036 2.2717068281794726 1.043718394397052 1
 # line: t -> h, in=1
@@ -220,7 +222,7 @@ interlock-gear 2 0 255 0 5 3.0 0.0 0.0 0.05000000074505806 -3.141592653589793 3.
 # line: t -> h, in=1
 0 0 -2.4513317100077683 0.49088985272705643 -2.4892150210764634 0.2319667623762126 1
 # line: t -> h, in=1
-0 0 -2.4892150210764634 0.2319667623762126 -1.746399375476912 -0.11220169933584534 1
+0 0 -2.4892150210764634 0.2319667623762126 -1.746399375476912 -0.11220169933584533 1
 # line: t -> h, in=1
 0 0 -1.746399375476912 -0.11220169933584533 -1.6849083110728098 -0.47284668051893014 1
 # line: t -> h, in=1
@@ -256,7 +258,7 @@ interlock-gear 2 0 255 0 5 3.0 0.0 0.0 0.05000000074505806 -3.141592653589793 3.
 # line: t -> h, in=1
 0 0 1.4788172778783808 -0.9357347159576674 1.6410517573351193 -0.6078232718046558 1
 1 0.0    # 1 offset, 0.0 (no replication)
-#   boundary 1 (hole): sketch 'interlock_gear_slice1_sketch' edges 40..40
+#   boundary 1 (hole): sketch 'interlock_gear_slice1_sketch' edges [40]
 1        # 1 segment group (offsets were expanded on import)
 1        # segments in this boundary
 # full circle (t == h is the seam point), in=0
@@ -274,7 +276,7 @@ interlock-gear 2 0 255 0 5 3.0 0.0 0.0 0.05000000074505806 -3.141592653589793 3.
 
 # initial configuration c0[i] — derived from each part's LIVE
 # Placement (move a part in FreeCAD and its c0 moves here)
--0.6929999999999998 1.95
+-0.693 1.95
 # two trailing floats <- HipairModel.HipairFloat2 (kept verbatim)
 0.01 0.001
 # workspace bbox: xmin xmax ymin ymax <- HipairModel.HipairBBox

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Headless check for the guided box + circle walk-through (#56): run the
+# Headless check for the guided box + circle walk-through: run the
 # tour's steps on a fresh document and assert everything its narration bakes
 # in — the seeded parts (translate box 2x2 along x / translate circle r 1
 # along y, both at slide -2.2, the starter's colors), the bbox-derived slide
@@ -7,8 +7,8 @@
 # errors), the c-space numbers (1 free region / 2 contact chains, the plot
 # auto-windowed to the blocked island +- 2.4, the config dot apart, a live
 # trajectory), a .hip round-trip carrying motions + c0, and the chips/Back
-# wiring.  The example is the hipair project's starter (js_v2's "Custom"
-# template, shared/starter.js), with the circle as ONE full-circle arc (#57).
+# wiring.  The example is the JavaScript HIPAIR viewer's starter (its "Custom"
+# template, shared/starter.js), with the circle as ONE full-circle arc.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude Fable 5.
 #
@@ -164,7 +164,7 @@ def main():
               "c0 round-trips (%s)" % model.get("c0"))
         # the "two trailing floats" line must carry EXACTLY two tokens.  A
         # from-scratch seeded assembly leaves HipairFloat2 empty; a blank line
-        # there drops two tokens and desyncs the js_v2 reader onto the bbox, so
+        # there drops two tokens and desyncs the reader onto the bbox, so
         # its view window collapses (y0==y1) and the parts vanish on load.
         _lines = text.splitlines()
         _f2 = None
@@ -182,7 +182,7 @@ def main():
         s2, _c0, _m = cspace._parse(text)
         check(s2.pairs[0].regions is not None
               and len(s2.pairs[0].regions) == box_circle.REGIONS,
-              "re-parsed export computes %d region(s) — the #57 arc "
+              "re-parsed export computes %d region(s) — the seam-weld arc "
               "inversion stays out of this path" % box_circle.REGIONS)
     finally:
         FreeCAD.closeDocument(doc.Name)

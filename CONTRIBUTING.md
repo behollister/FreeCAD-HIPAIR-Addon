@@ -21,9 +21,10 @@ Everything goes through [GitHub issues](https://github.com/behollister/FreeCAD-H
 - **Feature ideas**: open an issue with the `enhancement` label and describe
   the use case before you write code, so we can agree on the approach.
 
-Issue numbers in the code, the README and the changelog from before version
-0.1.0, such as `#39` or `hipair #36`, belong to the trackers of the add-on's
-earlier private development. They do not refer to issues in this repository.
+The add-on was developed privately before version 0.1.0. The vendored geometry
+core in `hipair/shared/cspace_core/` is kept byte-for-byte identical to the
+author's research copy of the port, so the two issue numbers in its comments
+refer to that project, not to this repository.
 
 ## Setting up for development
 
@@ -68,6 +69,20 @@ HIPAIR_CI_HARNESS=tools/roundtrip_check.py freecadcmd tools/ci_run.py
 Every push and pull request runs the same checks on GitHub Actions
 ([`.github/workflows/tests.yml`](.github/workflows/tests.yml)): the first
 under plain Python, the other three under FreeCAD 1.1.1's AppImage, headless.
+
+### Adding a test
+
+There is no test framework: each test is a standalone script in `tools/`.
+
+- **A new case for an existing check** goes into that script. For example, a
+  new kind of unsupported edit is one more entry in `tools/validate_check.py`'s
+  list of deliberate breakages.
+- **A new check** is a new `tools/<name>_check.py`. Copy the pattern of a small
+  one such as `tools/concentric_arc_check.py`: a `check(ok, what)` helper that
+  prints PASS or FAIL and counts failures, and an exit status of 1 when any
+  check failed. Add it to the layout below and to the wiki's Testing page.
+- **To run it in CI**, add a step to `.github/workflows/tests.yml` that runs it
+  through `tools/ci_run.py`, like the existing steps.
 
 ## Repository layout
 

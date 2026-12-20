@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Headless Phase-1 check for the from-scratch assembly seeding (#33).
+# Headless Phase-1 check for the from-scratch assembly seeding.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude (glm-5.2 / Fable-class).
 #
@@ -8,7 +8,7 @@
 #   freecadcmd tools/seed_check.py
 #
 # Seeds an empty HIPAIR assembly, adds a single-slice rotate part, draws a
-# closed square boundary in its sketch, validates (the #28 rebuild derives the
+# closed square boundary in its sketch, validates (the loop rebuild derives the
 # loop bookkeeping), exports, re-imports, re-exports, and structurally
 # compares.  A clean validation (no errors) + a stable round-trip is the
 # Phase-1 success criterion.
@@ -75,7 +75,7 @@ def main():
     doc.recompute()
     check(len(sketch.Geometry) == 4, "sketch has 4 line edges (the square)")
 
-    # 4. validate (the #28 rebuild derives the loop bookkeeping first)
+    # 4. validate (the loop rebuild derives the loop bookkeeping first)
     findings = validate.validate_document(doc)
     errors = [f for f in findings if f["severity"] == "error"]
     warnings = [f for f in findings if f["severity"] == "warning"]

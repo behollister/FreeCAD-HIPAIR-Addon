@@ -88,7 +88,7 @@ def center_distance(teeth=TEETH, module=MODULE):
 def derived_bbox(teeth=TEETH, module=MODULE, margin=None):
     """A SQUARE workspace bbox containing both gear discs (centers at (0,0) and
     (cd,0), outer radius ~ pitch radius + module addendum).  Square on purpose:
-    the js_v2 viewer stretches the workspace bbox to fill its canvas without
+    the JavaScript HIPAIR viewer stretches the workspace bbox to fill its canvas without
     correcting aspect, so a non-square box would squash the round gears."""
     if margin is None:
         margin = module
@@ -126,7 +126,7 @@ def build_gear_part(doc, teeth, module, origin, name, rgba=None,
                     config_val=0.0):
     """One HIPAIR rotate part built from an involute-gear outline placed at
     `origin`, rotated to `config_val` (radians).  The involute flanks come in
-    as BSplines; the #28 loop rebuild derives the loop bookkeeping and the
+    as BSplines; the loop rebuild derives the loop bookkeeping and the
     exporter samples them to line segments."""
     if seed is None or Part is None:
         raise GearError("the hipair seed / Part modules are unavailable")
@@ -142,7 +142,7 @@ def build_gear_part(doc, teeth, module, origin, name, rgba=None,
         else:
             sk.addGeometry(cc, False)                 # BSpline involute flank
     for p in ("HipairLoopSizes", "HipairEdgeIdx", "HipairEdgeIn"):
-        if p not in sk.PropertiesList:                # empty -> #28 rebuild
+        if p not in sk.PropertiesList:                # empty -> loop rebuild
             sk.addProperty("App::PropertyIntegerList", p, "hipair", "")
     doc.recompute()
     seed.extrude_slice(doc, c, sk, 0.0, HEIGHT)
@@ -224,7 +224,7 @@ def build_analytic_gear_part(doc, teeth, module, origin, name, rgba=None,
     return c
 
 
-# ── simple (non-involute) tooth geometries — the #59 comparison ───────────────
+# ── simple (non-involute) tooth geometries — the tooth-geometry comparison ───────────────
 # Involute flanks give conjugate action (a constant velocity ratio, a smooth
 # continuous mesh).  Simple tooth shapes do not, and the c-space shows the
 # defects: PLAY (wide free slack) and JAMMING (the free channel pinches to
@@ -542,7 +542,7 @@ def build_gear_walkthru(doc):
     return steps
 
 
-# ── tooth-geometry comparison walk-through (#59) ──────────────────────────────
+# ── tooth-geometry comparison walk-through ──────────────────────────────
 # Build three meshing pairs in one assembly — involute, triangle, pegged — and
 # read the difference off the c-space grid: involute gives conjugate action (a
 # clean regular partition, a smooth mesh); simple teeth show PLAY (free slack)
@@ -572,7 +572,7 @@ def _tooth_layout():
 
 def tooth_demo_bbox():
     """A SQUARE workspace bbox covering all three stacked pairs (square so the
-    js_v2 viewer doesn't squash the round gears)."""
+    JavaScript viewer doesn't squash the round gears)."""
     rp, cd, pcd, dy = _tooth_layout()
     m = rp + 2.0 * MODULE
     x0, x1 = -m, pcd + m

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Headless check for the tooth-geometry walk-through (#59): run the tour's steps
+# Headless check for the tooth-geometry walk-through: run the tour's steps
 # on a fresh document and assert what its narration bakes in — nine steps, the
 # chip/back_stop/on_back placement, six rotate parts (three pairs), a clean
 # square bbox, three declared pairs, and the c-space contrast (involute regular,

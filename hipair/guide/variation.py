@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# hipair/guide/variation.py — the "why c-space?" intro walk-through (#38).
+# hipair/guide/variation.py — the "why c-space?" intro walk-through.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude Fable 5.
 #
@@ -20,7 +20,7 @@
 # lobe's tip adds a line edge and opens two more pockets (5 → 7); notching the
 # follower's cavity adds four line edges and RESHAPES the boundary at constant
 # count (7 → 7; the raw arrangement emits two phantom slivers there, dropped
-# by the #43 validation).  Each edit adds line edges to the boundaries — only
+# by the phantom-region validation).  Each edit adds line edges to the boundaries — only
 # line segments and circular arcs are supported.  tools/variation_check.py
 # asserts those numbers headlessly against the shipped 3arc.hip.
 
@@ -70,7 +70,7 @@ FOLLOWER_POCKET_DEPTH = 0.6
 #: -> still 7 after the follower pocket (the pocket RESHAPES the free-space
 #: boundary without changing the region count — the raw arrangement emits 9,
 #: but two are phantom slivers from degenerate contact curves, dropped by the
-#: exact-predicate validation in cspace._drop_phantom_regions; addon #43).
+#: exact-predicate validation in cspace._drop_phantom_regions).
 REGIONS_BEFORE = 3
 REGIONS_AFTER = 5                 # after the radius edit (kept for callers)
 REGIONS_AFTER_CAM = 7             # after the cam-flat step
@@ -138,7 +138,7 @@ def change_arc_radius(sketch, gi, new_r):
     """Replace arc `gi` with an arc through the SAME endpoints whose radius
     is `new_r`, bulging to the same side — the loop stays closed, only the
     arc's curvature changes.  The replacement is delete + re-add (FreeCAD's
-    SketchObject has no in-place geometry setter); the #28 bookkeeping
+    SketchObject has no in-place geometry setter); the loop bookkeeping
     rebuild re-chains the loop by endpoint proximity on the next validate /
     export / c-space compute, so the changed geometry order is fine.
     Returns the old radius."""
@@ -203,7 +203,7 @@ def truncate_lobe_tip(sketch, gi, cut_frac=CAM_FLAT_FRAC):
     into a flat.  `cut_frac` in (0,1): how far from the tip toward the arc's
     endpoints the chord sits (0 = at the tip = no-op, 1 = the whole lobe
     flattened to the p0-p1 chord).  Adds one line edge to the cam boundary;
-    the loop stays closed (the #28 bookkeeping re-chains by endpoint
+    the loop stays closed (the loop bookkeeping re-chains by endpoint
     proximity on the next validate / c-space compute).  Geometric angles are
     derived with atan2 — FreeCAD's arc FirstParameter/LastParameter carry an
     offset, not the raw angle, so the raw params can't be used directly."""
@@ -277,7 +277,7 @@ def add_cavity_pocket(sketch, edge_gi, x0, x1, depth=FOLLOWER_POCKET_DEPTH):
     """Replace the cavity wall `edge_gi` (horizontal or vertical) with a
     5-segment rectangular pocket protruding OUTWARD (into the frame material)
     by `depth`, spanning x (or y) in [min(x0,x1), max(x0,x1)].  Adds four line
-    edges to the follower boundary; the loop stays closed (the #28 bookkeeping
+    edges to the follower boundary; the loop stays closed (the loop bookkeeping
     re-chains by endpoint proximity on the next validate / c-space compute)."""
     geo = sketch.Geometry[edge_gi]
     if geo.TypeId != "Part::GeomLineSegment":

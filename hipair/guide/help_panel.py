@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# hipair/guide/help_panel.py — in-addon help panel (issue #30).
+# hipair/guide/help_panel.py — in-addon help panel.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with IBM Bob (IBM watsonx) and Claude Fable 5.
 #
@@ -597,9 +597,8 @@ needed — and still use Export Validate, Show C-Space, and export:
 
 <h2>Walk-through — the box + circle starter</h2>
 <p>
-A minimal two-part mechanism to try first — the hipair project's <b>starter
-example</b> (the same mechanism the js_v2 viewer's <i>Custom</i> template
-opens with): a <b>2×2 box</b> that slides along <b>x</b> and a <b>circle of
+A minimal two-part mechanism to try first — HIPAIR's <b>starter
+example</b>: a <b>2×2 box</b> that slides along <b>x</b> and a <b>circle of
 radius 1</b> that slides along <b>y</b>, crossing paths at the origin.  Two
 translating parts, a small, readable c-space.
 </p>
@@ -684,7 +683,7 @@ except Exception:                                     # pragma: no cover
 # The single _HELP_HTML document (kept whole — harnesses assert against it) is
 # split into PAGES at <h2> boundaries for display: a Contents page linking every
 # section, and per-page navigation (Contents · ← previous · next →).  Links use
-# a "page:" scheme routed by the browser's anchorClicked handler (#65).
+# a "page:" scheme routed by the browser's anchorClicked handler.
 
 
 def help_pages():
@@ -786,14 +785,14 @@ def show_help_dock():
     dock = mw.findChild(QtGui.QDockWidget, _DOCK_NAME)
     if dock is None:
         # Build the browser widget — the tour's browser subclass rasterizes
-        # the design-loop SVG panels at device resolution (#53).
+        # the design-loop SVG panels at device resolution.
         try:
             from .tour_panel import ArtTextBrowser
             browser = ArtTextBrowser()
         except Exception:                             # pragma: no cover
             browser = QtGui.QTextBrowser()
         browser.setOpenExternalLinks(False)
-        # paged navigation (#65): we route "page:" links ourselves —
+        # paged navigation: we route "page:" links ourselves —
         # QTextBrowser's default link-following would try to load the custom
         # scheme as a document and blank the panel.
         try:

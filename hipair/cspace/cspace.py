@@ -4,7 +4,7 @@
 # Co-authored with Claude (glm-5.2 / Fable-class).
 #
 # Drives the vendored exact arrangement core (cspace_core, a copy of the
-# validated py_v2 port of the original C++ system.C) from the FreeCAD
+# validated Python port of the original C++ system.C) from the FreeCAD
 # document: canonical hipair text comes from the exporter (so the c-space
 # matches exactly what hipair would compute for the exported file — its c0
 # is derived from the live part Placements), the exact contact curves are
@@ -12,7 +12,7 @@
 # with NO grid sampling, and the current configuration is plotted as a point
 # classified by an exact containment test against the free regions.
 #
-# This is the C++ / js_v2 / py_v2 way: contact curves -> arrangement ->
+# This is the original C++ way (and its JavaScript and Python ports): contact curves -> arrangement ->
 # Regions.  It is NOT a grid-sampled approximation.
 #
 # Two entry points:
@@ -133,7 +133,7 @@ def _pair_penetration(pair, u, v, acc=0.02, stop=None):
     exact point-to-feature distance).  ~0 when the parts merely touch;
     O(feature size) when one part is buried in the other.
 
-    `stop`: early-exit threshold (#47) — return the first depth found above
+    `stop`: early-exit threshold — return the first depth found above
     it instead of scanning for the maximum.  A buried config exits within
     the first few samples; only a touching config pays the full scan.  The
     freeze Brad hit came from max-scanning every sample of feature-heavy
@@ -180,11 +180,11 @@ def _drop_phantom_regions(s):
     The planar sweep classifies faces by seeding ONE face with the exact
     overlap predicate and propagating crossing-number parity to the rest.  On
     degenerate inputs — tangent/coincident contact curves, which CAD profile
-    edits readily produce (the #38 walk-through's follower pocket) — the
+    edits readily produce (the intro walk-through's follower pocket) — the
     parity flips and BLOCKED slivers come out labeled free.  The original
     C++ does the same (check_harness on the walk-through's edited 3arc:
     9 regions, two with area ~1e-6 whose interiors truly overlap), so this is
-    inherited algorithm behavior, not a port bug — see addon #43.
+    inherited algorithm behavior, not a port bug.
 
     This is NOT rare: the SHIPPED corpus carries buried faces too — hairline
     (area ~1e-7) circuits of buried contact curves that the parity calls
@@ -195,7 +195,7 @@ def _drop_phantom_regions(s):
     were invisible historically — zero fill area, boundaries lost in the
     contact-curve web — but they polluted snap targets and simulate walls.
 
-    Guard (#47-tuned for GUI responsiveness): a face is dropped iff
+    Guard (tuned for GUI responsiveness): a face is dropped iff
     _pair_penetration with early exit measures real interpenetration
     (> ~1e-6 of the part scale) at its interior point — buried faces exit
     within the first few samples; genuine zero-measure TOUCH channels (their
@@ -203,7 +203,7 @@ def _drop_phantom_regions(s):
     scan and stay.  The exact boolean predicate (_region_is_free) is kept as
     a utility but is no longer in this pipeline: its all-pairs feature
     intersection on feature-heavy files was the force-quit Brad hit.
-    The area prefilter is gone (#72).  It examined only slivers (area <=
+    The area prefilter is gone.  It examined only slivers (area <=
     1e-6 x the bbox area) and so passed any larger buried face unexamined;
     that was observed on an involute gear pair sampled finely
     (test/gear8_tau0.01.export.hip: 8 buried faces of area 1.4e-4 above the
@@ -225,7 +225,7 @@ def _drop_phantom_regions(s):
         tol = 1e-6 * scale
         for reg, gl in zip(pair.regions, pair.glregions):
             try:
-                # Every face is probed (#72): an area prefilter (only faces
+                # Every face is probed: an area prefilter (only faces
                 # <= athresh) let larger buried faces through unexamined.
                 # The probe exits early on a buried face; a genuine one pays
                 # a full scan, ~10 ms on the corpus's feature-heavy pairs.
@@ -293,14 +293,14 @@ def _pair_drawables(pair):
 
 def contact_chains(pr):
     """The portions of the free-region boundary loops that are genuine CONTACT
-    CURVES, for snapping/branch-riding (#29).
+    CURVES, for snapping/branch-riding.
 
     The drawable loops are the free regions' boundaries CLIPPED to the
     workspace bbox, so they contain both true contact-curve portions AND
     segments that run along the bbox frame — where the parts are NOT in
     contact (the frame is the DOF range limit).  Snapping/branch-riding those
     frame segments traced a "trajectory" along the edge of the c-space (Brad's
-    #29 report; 3arc's outer loop holds the (−π, −22.85) corner and a 2π-long
+    branch report; 3arc's outer loop holds the (−π, −22.85) corner and a 2π-long
     frame edge).
 
     Splits each loop at the frame: a segment BOTH of whose endpoints sit on
@@ -379,7 +379,7 @@ def _config_point(pair):
 # The config point counts as "on a branch" (for the branch-highlight + snap
 # proximity) within this bbox-normalized distance of it.  A snapped point sits
 # exactly on one (~0); free-region interiors measure 0.14-0.24 on 3arc/ratchet,
-# so 0.02 separates cleanly.  Ported from the parked #27 branch (colors only).
+# so 0.02 separates cleanly.  Ported from an earlier experimental branch (colors only).
 ON_TRAJ_TOL = 0.02
 
 # A config point is genuinely ON a contact curve (CONTACT — the parts touch)
@@ -396,13 +396,13 @@ ON_CURVE_TOL = 2e-3
 
 def contact_chains(pr):
     """The portions of the free-region boundary loops that are genuine CONTACT
-    CURVES, for snapping/branch-riding and the branch highlight (#29).
+    CURVES, for snapping/branch-riding and the branch highlight.
 
     The drawable loops are the free regions' boundaries CLIPPED to the
     workspace bbox, so they contain both true contact-curve portions AND
     segments that run along the bbox frame — where the parts are NOT in
     contact (the frame is the DOF range limit).  Snapping/highlighting those
-    frame segments traced a "trajectory" along the edge of the c-space (#29).
+    frame segments traced a "trajectory" along the edge of the c-space.
 
     Splits each loop at the frame: a segment BOTH of whose endpoints sit on
     the same bbox edge line is a frame segment and is dropped; maximal runs of
@@ -476,7 +476,7 @@ def snap_branches(pr):
 
       * branch 0 (when present): the simulated TRAJECTORY, its ±π-wrap-split
         segments grouped as ONE branch so the whole motion highlights together;
-      * then one branch per CONTACT CHAIN (frame segments dropped, #29).
+      * then one branch per CONTACT CHAIN (frame segments dropped).
 
     Each branch is {"segments": [[(x, y), ...], ...], "closed": bool}."""
     out = []
@@ -552,7 +552,7 @@ def active_branch(pr, cfg):
 def _trajectory_segments(traj, nparts, ia, ib, ra, rb):
     """Project the flat event-simulation trajectory (t, x0..x_{n-1} per step)
     into one pair's (ia, ib) c-space, split into polyline segments at ±π wraps
-    on rotating axes.  Port of js_v2 viewer.js trajectory_segments (#23)."""
+    on rotating axes.  Port of the JavaScript viewer's trajectory_segments."""
     n = nparts + 1
     if not traj or n == 0:
         return []
@@ -565,7 +565,7 @@ def _trajectory_segments(traj, nparts, ia, ib, ra, rb):
         y = traj[j * n + ib + 1]
         # a rotating (periodic) axis jumping by more than 1.5π between adjacent
         # steps is the ±π seam wrap — split there so the polyline wraps around
-        # the torus instead of drawing a line straight across the plot.  js_v2
+        # the torus instead of drawing a line straight across the plot.  the JavaScript viewer
         # viewer.js requires an endpoint exactly on the ±π seam AND a >2π jump;
         # that misses wraps the simulator doesn't sample exactly on the seam.
         # A bare >π is too loose (a legitimate >π inter-sample advance on a
@@ -622,7 +622,7 @@ def _config_real(pair, curves, bbox, x, y):
 
 def _trim_leading_penetration(segments, pair, curves, bbox):
     """Drop the leading trajectory points that lie strictly inside a PENETRATION
-    zone (#34).  A real mechanism moves FROM contact curves (and through free/
+    zone.  A real mechanism moves FROM contact curves (and through free/
     apart zones); it cannot originate inside a penetration region.  But the
     event simulator starts at the LIVE config `c0`, so when `c0` is penetrating
     the first steps trace a spurious connector from that point out to the
@@ -634,7 +634,7 @@ def _trim_leading_penetration(segments, pair, curves, bbox):
     Returns (segments, ntrimmed).  `ntrimmed` counts the dropped points — each
     projected point corresponds 1:1 to a raw sim row, so callers must carry
     the count (``pr["traj_trim"]``) for trajectory_row_interp to keep its
-    point↔row mapping aligned (a #34 latent offset bug otherwise: the trim
+    point↔row mapping aligned (a latent offset bug otherwise: the trim
     was a no-op on the pristine corpus, so nothing caught it)."""
     if not segments:
         return segments, 0
@@ -731,7 +731,7 @@ def compute_document(doc, validate=True):
         })
 
     # trajectory: event-simulate the motion from the live config and project it
-    # into each pair's c-space (#23).  simulate() mutates the System's transient
+    # into each pair's c-space.  simulate() mutates the System's transient
     # sim state — parts.x/v/traversed and pairs.free/traversed/region/edge — but
     # NOT the cached arrangement geometry (regions/glregions, what enclosing_region
     # and the drawables read).  Restore the cached System to its pre-simulate
@@ -756,7 +756,7 @@ def compute_document(doc, validate=True):
 
     traj = _run_sim(_motions)
     traj_forward = traj                  # the pure forward pass from c0 — what
-    # the original C++ viewer ANIMATES (kept unstitched for playback, #27: the
+    # the original C++ viewer ANIMATES (kept unstitched for playback: the
     # backward pass below is a DIFFERENT physical path for non-reversible
     # mechanisms — reversing camera's ratchet swings the pawl through free
     # space on branches the forward motion never takes).
@@ -764,11 +764,11 @@ def compute_document(doc, validate=True):
     # direction — so a motion that blocks (an edited profile that jams) or a
     # live config sitting mid-motion leaves the whole BACKWARD reach of the
     # motion unexplored, and the drawn trajectory (and the snapped-branch
-    # highlight) covers only half the feasible motion (#41).  Simulate the
+    # highlight) covers only half the feasible motion.  Simulate the
     # reverse motion too (phases in reverse order, every velocity negated) and
     # stitch reversed(backward) + forward into one trajectory through c0.
     # Skipped when any pair's live config is penetrating: the stitched
-    # junction would bury the #34 spurious connector mid-trajectory, out of
+    # junction would bury the spurious connector mid-trajectory, out of
     # reach of _trim_leading_penetration's leading-points trim.
     n1 = len(s.parts) + 1
     back = []
@@ -794,7 +794,7 @@ def compute_document(doc, validate=True):
         pair = s.pairs[pr["index"]]
         # THE trajectory — drawn solid, snapped, scrubbed, played — is the
         # FORWARD pass only: the file's motion program, exactly what the
-        # original C++ viewer draws.  The #41 BACKWARD pass (the reversed
+        # original C++ viewer draws.  The BACKWARD pass (the reversed
         # program) is kept as a visually-distinct overlay (dashed/faint, not
         # snappable): for a non-reversible mechanism it is a DIFFERENT
         # physical path — reversing camera's ratchet swings the pawl through
@@ -802,7 +802,7 @@ def compute_document(doc, validate=True):
         fsegs = _trajectory_segments(
             traj_forward, nparts, pr["ia"], pr["ib"], pr["rot_a"], pr["rot_b"])
         # drop the leading connector from a penetrating live config to the
-        # nearest contact curve (#34) — a real trajectory starts on a curve /
+        # nearest contact curve — a real trajectory starts on a curve /
         # in a free region, never inside a penetration zone.  traj_trim keeps
         # trajectory_row_interp's point↔row mapping aligned past the trim.
         pr["trajectory"], pr["traj_trim"] = _trim_leading_penetration(
@@ -823,7 +823,7 @@ def compute_document(doc, validate=True):
     # set_all_configs): the other parts' positions are determined by the same
     # simulation the trajectory was projected from (Brad).
     # "traj_forward": the unstitched forward rows — the C++ viewer's animation
-    # (playback); "traj": the #41 jam-to-jam stitch (scrub + display).
+    # (playback); "traj": the jam-to-jam stitch (scrub + display).
     return {"parts": [p.name for p in s.parts], "c0": list(c0),
             "pairs": pairs, "cache": cache, "traj": traj,
             "traj_forward": traj_forward}
@@ -903,7 +903,7 @@ def _signature(doc, root):
                         # has no StartPoint, and reading it raised before the
                         # center/radius were hashed — so editing a full circle
                         # never changed the signature and the Live observer
-                        # kept serving a silently stale c-space (#28).
+                        # kept serving a silently stale c-space.
                         c = g.Circle if hasattr(g, "Circle") else g
                         h.update(repr((c.Center.x, c.Center.y,
                                        c.Radius)).encode())
@@ -973,7 +973,7 @@ def set_pair_config(cache, pair_result, cx, cy):
     """Drive the two parts of `pair_result` to the c-space config (cx, cy) by
     writing their FreeCAD Placements (the inverse of _config_of, via
     exporter.set_config), then classify the point against the cached arrangement.
-    Returns ((cx, cy), apart).  Used by the interactive c-space drag (#21): the
+    Returns ((cx, cy), apart).  Used by the interactive c-space drag: the
     caller wraps the writes in a document transaction and lets the 3D view
     refresh from the Placement changes.  Scope: the single-DOF parts the current
     hipair format supports (cache.containers[ia|ib] are the pair's two parts)."""
@@ -1056,7 +1056,7 @@ def trajectory_row_interp(results, cache, pr, cx, cy):
     if best is None:
         return None
     _d2, k, u = best
-    # the #34 leading-penetration trim dropped `traj_trim` projected points
+    # the leading-penetration trim dropped `traj_trim` projected points
     # (== raw rows) off the front — shift back into raw-row coordinates
     k += int(pr.get("traj_trim", 0) or 0)
     if k >= steps:

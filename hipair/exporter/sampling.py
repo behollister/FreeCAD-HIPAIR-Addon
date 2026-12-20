@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """Tolerance-driven sampling of non-native FreeCAD curves for the .hip pipeline.
 
-hipair part boundaries are line segments + circular arcs only.  #39 phase 1 keeps
+hipair part boundaries are line segments + circular arcs only.  Curve sampling keeps
 that format unchanged and instead *samples* any other bounded sketch curve
 (Bezier/BSpline, involute-gear tooth flanks, ...) into a **polyline** at export
 time, so the existing exact contact-curve core evaluates the sampled
 approximation with no format or core changes.
 
-Design (Claude's fork of #39 phase 1 — cf. Codex's fixed-segment-count version):
+Design (Claude's version, chosen over a fixed-segment-count version by Codex):
 
     We sample by a **chordal-deflection tolerance**, not a fixed segment count.
     ``Edge.discretize(Deflection=tol)`` guarantees every polyline chord lies
@@ -27,7 +27,7 @@ Design (Claude's fork of #39 phase 1 — cf. Codex's fixed-segment-count version
 The format is unchanged: sampled curves become ordinary ``line`` records, so
 every existing consumer (reader, exact c-space core, round-trip) is untouched.
 This is phase 1; phase 2 adds closed-form Bezier contact curves + a ``.hip``
-extension (issue #39).
+extension.
 """
 
 # Native hipair primitives — always emitted exactly, never sampled.

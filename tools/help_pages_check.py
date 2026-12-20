@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Headless check for the paged Help panel (#65).
+# Headless check for the paged Help panel.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude (model Opus 4.8, effort xhigh).
 #

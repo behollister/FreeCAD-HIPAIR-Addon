@@ -1,21 +1,21 @@
 # -*- coding: utf-8 -*-
-# hipair/guide/box_circle.py — the guided box + circle walk-through (#56).
+# hipair/guide/box_circle.py — the guided box + circle walk-through.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude Fable 5.
 #
 # The automated version of HIPAIR Help's "Walk-through — the box + circle
-# starter" section, kept CONSISTENT with the hipair project's starter
-# example (js_v2's "Custom" editor template, shared/starter.js — a box and
+# starter" section, kept CONSISTENT with the starter example of the
+# author's JavaScript HIPAIR viewer (its "Custom" editor template — a box and
 # a circle; Brad, 2026-07-10): a 2x2 box translating along +x and a circle
 # of radius 1 translating along +y, workspace -6 ... 6, one contact pair,
 # and the starter's motion program (both parts +1/s for 4.4 s — the
 # diagonal trajectory that slides around the central blocked island).
-# Built live through the #33 seeding commands, ending at the pair's exact
+# Built live through the seeding commands, ending at the pair's exact
 # c-space.  Offered as the THIRD starred entry in the walk-through picker.
 #
 # The circle is drawn as a SINGLE full-circle arc (the t == h seam form):
 # the starter file's two half-arcs, seamed on the x-axis, trip an exporter
-# angle-inversion bug on re-export (#57) — geometrically identical, and the
+# angle-inversion bug on re-export — geometrically identical, and the
 # full-circle form is the proven round-trip path.
 #
 # tools/box_circle_check.py asserts the narrated numbers headlessly:
@@ -44,7 +44,7 @@ NAME = "box + circle"
 
 #: the geometry, matching the starter example — a 2x2 box about the origin
 #: and a circle of radius 1 (edge dicts in the reader's loop shape; the
-#: circle is one full-circle arc, p0 == p1 — see #57 above)
+#: circle is one full-circle arc, p0 == p1)
 BOX_LOOP = [
     {"kind": "line", "p0": (-1.0, -1.0), "p1": (1.0, -1.0), "idx": 0, "in_": True},
     {"kind": "line", "p0": (1.0, -1.0), "p1": (1.0, 1.0), "idx": 1, "in_": True},
@@ -130,9 +130,9 @@ def build_box_circle_walkthru(doc):
         "A first mechanism: box + circle",
         "<p>This guided tour performs HIPAIR Help's <i>box + circle "
         "starter</i> walk-through for you — the same steps, one click at "
-        "a time.  It builds the hipair project's <b>starter example</b>: "
-        "the mechanism the js_v2 viewer's <i>Custom</i> template opens "
-        "with.</p>"
+        "a time.  It builds HIPAIR's <b>starter example</b>: "
+        "a box and a circle, the simplest mechanism with a contact "
+        "pair.</p>"
         "<ul>"
         "<li>The mechanism: a <b>2×2 box</b> sliding along <b>x</b> and a "
         "<b>circle of radius 1</b> sliding along <b>y</b> — two "
@@ -287,8 +287,7 @@ def build_box_circle_walkthru(doc):
         "press <b>Refresh</b> on the c-space dock and watch the island "
         "change shape.</li>"
         "<li><b>Export Validate…</b> writes this assembly back out as a "
-        "<code>.hip</code> file — the same mechanism the js_v2 viewer's "
-        "<i>Custom</i> template carries.</li>"
+        "<code>.hip</code> file.</li>"
         "<li>The Help section <i>Walk-through — the box + circle "
         "starter</i> lists these exact steps to repeat by hand; the "
         "other picker entries go further — the design loop, the "

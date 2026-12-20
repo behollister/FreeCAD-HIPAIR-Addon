@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# hipair/importer/pair_panel.py — the HIPAIR Pairs dock (#33 Phase 2).
+# hipair/importer/pair_panel.py — the HIPAIR Pairs dock.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude (glm-5.2 / Fable-class).
 #

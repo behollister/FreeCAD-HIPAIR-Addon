@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # hipair/guide/walkthru.py — build a guided walk-through that recreates an
-# ex/ mechanism from scratch via the seed API (#33).
+# ex/ mechanism from scratch via the seed API.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude (glm-5.2 / Fable-class) and Claude Fable 5.
 #
@@ -47,9 +47,9 @@ def _enum(cls, enum_name, member):
 
 def show_walkthru_dialog(files):
     """Modal dialog picking a walk-through.  The FIRST entry is the
-    kinematic-design-cycle tour (#53) — the Start-here introduction, after
+    kinematic-design-cycle tour — the Start-here introduction, after
     Sacks & Joskowicz section 7.1 — then the intro demo — edit a profile,
-    watch the c-space recompute (#38) — followed by one from-scratch
+    watch the c-space recompute — followed by one from-scratch
     recreation entry per ex/ mechanism.  Returns (kind, path, name) with
     kind "design", "variation" or "recreate", or None if canceled /
     headless."""

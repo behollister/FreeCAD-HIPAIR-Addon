@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-# Headless exact c-space parity + vendor-sync check (importer issue #5 /
-# hipair issue #38).  (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
+# Headless exact c-space parity + vendor-sync check.
+# (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude (glm-5.2 / Fable-class).
 #
 # Run under FreeCAD's headless interpreter for the parity/live checks:
@@ -16,10 +16,11 @@
 # works with no arguments):
 #   HIPAIR_EX       directory of .hip inputs (when no args name any); falls back
 #                   to the baked-in set in hipair/shared/examples.py when unset and
-#                   no parent ex/ is auto-detected (issue #26)
+#                   no parent ex/ is auto-detected
 #   HIPAIR_CS_TOL   float tolerance for the config point (default 1e-4)
 #   HIPAIR_CS_V     "1" for verbose per-pair diff listings
-#   HIPAIR_PYV2     path to py_v2/shared for --sync (auto-detected otherwise)
+#   HIPAIR_PYV2     path to py_v2/shared, the research copy of the port in
+#                   the author's hipair repository, for --sync (auto-detected)
 
 import os
 import sys

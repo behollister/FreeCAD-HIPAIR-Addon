@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# FreeCAD -> hipair pre-export geometry validation (importer #4 / hipair #37).
+# FreeCAD -> hipair pre-export geometry validation.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude (Fable 5).
 #
@@ -30,7 +30,7 @@ _TOL = 1e-6          # geometric consistency tolerance (placements etc.)
 # legitimately carry endpoint gaps up to ~1e-4 — the hipair format tolerates
 # them.  The export check must accept what the format (and our own importer)
 # accepts: a (re)drawn Sketcher segment that closes to snap precision was being
-# rejected by the old strict 1e-6 pairing ("not connected") (#28).
+# rejected by the old strict 1e-6 pairing ("not connected").
 _CLOSE_TOL = 1e-4
 
 _ROOT_PROPS = ("HipairType", "HipairVersion", "HipairNLinkages", "HipairNFPairs",
@@ -106,7 +106,7 @@ def _check_loop_closed(rep, sketch, li, edges):
             unmatched.append((a, pts[a]))
     for a, p in unmatched:
         # report the MEASURED nearest gap so the user can see how far off the
-        # endpoint is (vs. the old bare "no partner within tol") (#28)
+        # endpoint is (vs. the old bare "no partner within tol")
         gap = None
         for b in range(len(pts)):
             if b == a:
@@ -200,7 +200,7 @@ def _check_sketch(rep, sketch, part_label):
                       % (prop, len(list(getattr(sketch, prop))), n))
     # loop membership goes through the emission order (HipairLoopOrder after a
     # bookkeeping rebuild, identity on pristine imports) — same slicing as the
-    # exporter (#28)
+    # exporter
     try:
         from . import loops as _loops
     except Exception:                            # pragma: no cover - dev fallback
@@ -301,7 +301,7 @@ def _check_part(rep, container, index):
 
     _check_part_placement(rep, container, solid)
 
-    # #81: a part name is one hipair token; the exporter maps whitespace and
+    # A part name is one hipair token; the exporter maps whitespace and
     # '#' to '_' so the file stays readable, and says so here
     try:
         from . import exporter as _exporter
@@ -349,7 +349,7 @@ def validate_document(doc, rebuild=True):
     fully exportable, nothing to report).
 
     By default this first folds any Sketcher edits into the embedded hipair
-    data (#28): slice sketches whose loop bookkeeping no longer describes the
+    data: slice sketches whose loop bookkeeping no longer describes the
     live geometry are rebuilt (loops re-chained, in flags re-derived) before
     the checks — so every validation entry point (the Export Validate command,
     the exporter, harnesses) sees and reports the SAME normalized state the

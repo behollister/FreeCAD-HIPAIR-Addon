@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Headless regression for #57: a circle drawn as two half-arcs seamed on the
+# Headless regression: a circle drawn as two half-arcs seamed on the
 # x-axis must survive import -> export -> re-parse and still form its c-space.
 # The exact arrangement needs bit-identical shared loop vertices; live-geometry
 # float noise (~1e-16) at the seam left the loop open on re-export, so the pair
@@ -71,7 +71,7 @@ def main():
           "original two-half-arc text forms regions (%s)"
           % (None if r0 is None else len(r0)))
 
-    # import -> build assembly -> export -> re-parse: the #57 path
+    # import -> build assembly -> export -> re-parse: the seam-weld path
     doc = assembly.build_assembly(reader.parse_model(_HIP),
                                   doc_name="ArcInversion57")["document"]
     try:
@@ -80,7 +80,7 @@ def main():
         r1 = _regions(exp)
         check(r1 is not None and len(r1) >= 1,
               "re-exported two-half-arc circle still forms regions (%s) — "
-              "the #57 seam weld holds" % (None if r1 is None else len(r1)))
+              "the seam weld holds" % (None if r1 is None else len(r1)))
         check(r0 is not None and r1 is not None and len(r0) == len(r1),
               "region count matches original (%s == %s)"
               % (len(r0) if r0 else None, len(r1) if r1 else None))

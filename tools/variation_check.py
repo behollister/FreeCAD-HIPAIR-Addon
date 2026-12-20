@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-# Headless check for the intro profile-variation walk-through (#38): run the
+# Headless check for the intro profile-variation walk-through: run the
 # demo steps on 3arc.hip and assert each scripted edit produces the c-space
 # change the narration promises (3 -> 5 -> 7 free regions, then the follower
 # pocket RESHAPES the boundary at constant count — the raw arrangement emits
-# 9 but two are phantom slivers dropped by the exact-predicate validation,
-# addon #43), that it round-trips to a valid .hip, and that the tour path
+# 9 but two are phantom slivers dropped by the exact-predicate validation),
+# that it round-trips to a valid .hip, and that the tour path
 # matches a direct (non-tour) build + the same three edits.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude Fable 5.
@@ -136,11 +136,11 @@ def main():
               % (nreg0, ncrv0, nreg1, ncrv1))
 
         # the jammed cam's trajectory must cover BOTH reaches of the motion
-        # through the rest config (bidirectional simulation, #41) — the rest
+        # through the rest config (bidirectional simulation) — the rest
         # config is x=0.54; the forward jam is ~1.28, the backward ~-0.46.
         res1 = cspace.compute_document(doc)
 
-        # addon #43: after the pocket edit the raw arrangement emits 9 faces,
+        # After the pocket edit the raw arrangement emits 9 faces,
         # two of them phantom "free" slivers whose interiors truly overlap
         # (degenerate contact curves; the original C++ reproduces this).  The
         # exact-predicate validation must drop exactly those two...

@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-# Headless check for tolerance-driven curve sampling (#39 phase 1, Claude fork).
+# Headless check for tolerance-driven curve sampling.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 #
 #   freecadcmd tools/curve_sampling_check.py
 #
 # Proves the sampler + exporter integration:
-#   1. a from-scratch BSpline part exports (no "unsupported geometry") — the #28
+#   1. a from-scratch BSpline part exports (no "unsupported geometry") — the
 #      loop rebuild handles the curve — and re-parses to a model whose sampled
 #      curve became ordinary line records;
 #   2. tolerance -> accuracy: finer HipairSampleTolerance yields MORE (adaptive)
@@ -76,7 +76,7 @@ def build_spline_doc(curve, name="spline-check"):
     sk.addGeometry(curve, False)
     sk.addGeometry(Part.LineSegment(B, A), False)          # close the loop
     for p in ("HipairLoopSizes", "HipairEdgeIdx", "HipairEdgeIn"):
-        if p not in sk.PropertiesList:                     # empty -> triggers #28 rebuild
+        if p not in sk.PropertiesList:                     # empty -> triggers the loop rebuild
             sk.addProperty("App::PropertyIntegerList", p, "hipair", "")
     doc.recompute()
     seed.extrude_slice(doc, c, sk, 0.0, 1.0)

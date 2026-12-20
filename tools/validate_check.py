@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Headless pre-export validation check (importer #4 / hipair #37).
+# Headless pre-export validation check.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude (Fable 5).
 #
@@ -73,7 +73,7 @@ def _mut_bspline(d):
     bs = Part.BSplineCurve()
     bs.interpolate(pts)
     d.sketch.addGeometry(bs, False)
-    # #39: with curve sampling ON (default) a non-native curve is a WARNING (it is
+    # With curve sampling ON (default) a non-native curve is a WARNING (it is
     # sampled to line segments — see tools/curve_sampling_check.py); it remains an
     # ERROR only in STRICT mode, so this battery entry turns sampling off.
     for o in d.doc.Objects:
@@ -92,7 +92,7 @@ def _mut_move_endpoint(d):
         for n in solid.HipairSlices:
             sketch = d.doc.getObject(n).Base
             # FreeCAD 1.1 dropped SketchObject.movePoint; moveGeometry takes
-            # the same (geoId, pointPos, vector) arguments (#71)
+            # the same (geoId, pointPos, vector) arguments
             move = getattr(sketch, "movePoint", None) or sketch.moveGeometry
             for i, g in enumerate(sketch.Geometry):
                 if g.TypeId in ("Part::GeomLineSegment", "Part::GeomArcOfCircle"):
@@ -103,7 +103,7 @@ def _mut_move_endpoint(d):
 
 
 def _mut_delete_gap(d):
-    # delete one edge of a MULTI-edge loop (leaves a gap the #28 rebuild
+    # delete one edge of a MULTI-edge loop (leaves a gap the loop rebuild
     # re-chains around; the validator must report the loop as not closed)
     for solid in d.solids:
         for n in solid.HipairSlices:
@@ -177,17 +177,17 @@ def _mut_foreign_object(d):
 
 
 def _mut_label_space(d):
-    # #81: exported as Driver_Gear_3 (tools/roundtrip_check.py reads it back)
+    # Exported as Driver_Gear_3 (tools/roundtrip_check.py reads it back)
     d.containers[0].Label = "Driver Gear 3"
 
 
 _MUTATIONS = [
     ("b-spline edge (strict)", _mut_bspline,      "error",   "line segments and circular arcs only"),
-    # deleting the ONLY edge leaves an empty sketch — not rebuildable (#28's
+    # deleting the ONLY edge leaves an empty sketch — not rebuildable (the loop rebuild's
     # bookkeeping rebuild deliberately skips empty sketches), so the
     # count-based stale error still fires:
     ("deleted edge",         _mut_delete_edge,    "error",   "stale"),
-    # deleting one edge of a MULTI-edge loop IS rebuildable — the #28 rebuild
+    # deleting one edge of a MULTI-edge loop IS rebuildable — the loop rebuild
     # re-chains the remainder and the validator reports the true geometric
     # problem (the gap where the edge was), not a bookkeeping complaint:
     ("deleted edge (gap)",   _mut_delete_gap,     "error",   "not closed"),

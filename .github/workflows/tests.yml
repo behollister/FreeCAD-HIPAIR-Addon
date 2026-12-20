@@ -33,7 +33,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       # -X warn_default_encoding with EncodingWarning as an error fails any
-      # text file opened without an explicit encoding (issue #80).
+      # text file opened without an explicit encoding.
       - name: Buried faces dropped, region counts kept
         run: python -X warn_default_encoding -W error::EncodingWarning tools/prefilter_gap_check.py
 
@@ -85,7 +85,7 @@ jobs:
 
       # Windows opens text files in a legacy code page unless told otherwise.
       # Under the C locale FreeCAD's Python defaults to ASCII, so a text file
-      # opened without an encoding fails here (issue #80). The round trip
+      # opened without an encoding fails here. The round trip
       # also writes its exports to disk.
       - name: Round trip and validation under the C locale
         env:

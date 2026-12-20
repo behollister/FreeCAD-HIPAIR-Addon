@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Headless check for the minimal motion-program editor (#62).
+# Headless check for the minimal motion-program editor.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude (model Opus 4.8, effort xhigh).
 #

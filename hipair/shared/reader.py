@@ -4,11 +4,11 @@
 #
 # Pure-Python, no FreeCAD dependency, so it can be unit-tested standalone and
 # reused by the FreeCAD dialog.  This parses the *structure* of a hipair input
-# file (the format written by the exporter and consumed by the C++/py_v2/js_v2
-# implementations) far enough to report statistics -- it does NOT build geometry
+# file (the format written by the exporter and consumed by the C++ implementation
+# and its Python and JavaScript ports) far enough to report statistics -- it does NOT build geometry
 # yet (that is a later issue).
 #
-# hipair input format (see js_v2/shared/system.js in the hipair repo):
+# hipair input format (as parsed by the original C++ system.C):
 #   header : type version nparts npairs nlinkages nfpairs
 #   part   : name nslices  r g b a  p0..p6  <nslices slices>
 #            p0 = motion code (3 rotate; 1/5 translate x; 2 translate y; 4 angled)
@@ -19,8 +19,6 @@
 #   pairs  : npairs * (ia ib acc)
 #   motions: nmotions * (time nm <nm * (part_index velocity)>)
 #            then c0[nparts], 2 floats, bbox[4] (xmin xmax ymin ymax), 1 float
-#
-# Tracking: hipair issue #31 (importer) / the "basic UI" issue.
 
 import math
 import re
@@ -230,7 +228,7 @@ def stats_for_file(path):
 # ── geometry model (for assembly construction) ────────────────────────────────
 #
 # parse_model() returns the actual geometry (not just counts), mirroring the
-# js_v2 system.js/cs.js reconstruction so a FreeCAD builder can rebuild the parts:
+# JavaScript viewer's system.js/cs.js reconstruction so a FreeCAD builder can rebuild the parts:
 #
 #   model = {type, version, nlinkages, nfpairs, parts:[part...], pairs,
 #            motions?, c0?, float2?, bbox?, tail?}
@@ -243,7 +241,7 @@ def stats_for_file(path):
 #         | {kind:'arc',  p0, p1, center, radius, idx, in_}  # CCW arc p0 -> p1
 #
 # float2 is the two floats between c0 and the bbox, tail the tokens after the
-# bbox — kept verbatim (as floats) so the round-trip exporter (#3) can reproduce
+# bbox — kept verbatim (as floats) so the round-trip exporter can reproduce
 # the full file; idx / in_ likewise ride along for the exporter, they do not
 # affect the built shape.
 #

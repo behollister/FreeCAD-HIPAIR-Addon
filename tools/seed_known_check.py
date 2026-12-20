@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # Headless Phase-3 check: seed EVERY ex/ mechanism from scratch and round-trip it
-# (#33 Phase 3).
+#.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude (glm-5.2 / Fable-class).
 #

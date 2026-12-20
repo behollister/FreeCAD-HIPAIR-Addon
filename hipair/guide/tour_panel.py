@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-# hipair/guide/tour_panel.py — an in-addon guided walk-through dock (#33).
+# hipair/guide/tour_panel.py — an in-addon guided walk-through dock.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude (glm-5.2 / Fable-class) and Claude Fable 5.
 #
 # A non-modal dock that steps through a scripted sequence of actions, narrating
-# each — the addon counterpart of the js_v2 guided tour.  A Tour is a list of
+# each — the add-on counterpart of the JavaScript HIPAIR viewer's guided tour.  A Tour is a list of
 # TourStep(title, narration, action); the dock shows a numbered outline of ALL
 # the steps (✓ done, ▶ current, auto-scrolled) above the current step's
 # narration, and "Next ▶" runs the action and advances.  "Auto-play" runs the
@@ -39,7 +39,7 @@ CSPACE_WARNINGS_NOTE = (
     "plot shows only genuine free space.</span></li>")
 
 #: one-line restatement of the above, shown AT the c-space computation steps
-#: (#51) — the point where the "dropped N misclassified free region(s)"
+#: — the point where the "dropped N misclassified free region(s)"
 #: message can actually appear in the Report View, by which time the user
 #: may have forgotten the outset note.  The full explanation lives once at
 #: the walk-through outset; the compute steps carry this pointer.  Same
@@ -81,7 +81,7 @@ class TourStep:
     `back_stop`: ◀ Back may not cross this step (set on steps whose undo is
     unsafe — e.g. a one-shot whole-assembly build).  `on_back`: called after
     Back lands on this step (the document restored to this step's state) —
-    e.g. re-show the c-space so the user SEES the backed-out change (#53).
+    e.g. re-show the c-space so the user SEES the backed-out change.
     `fit_view=False`: skip the after-action fit-all — for steps whose action
     frames its own 3-D view (e.g. zooming to the edited geometry), which a
     fit-all would immediately override."""
@@ -100,7 +100,7 @@ if QtGui is not None:
     class ArtTextBrowser(QtGui.QTextBrowser):
         """QTextBrowser that rasterizes .svg image resources itself —
         2x-supersampled, smooth-downscaled to the widget's devicePixelRatio,
-        and DPR-tagged (#53).  Stock Qt rich text rasterizes an SVG once at
+        and DPR-tagged.  Stock Qt rich text rasterizes an SVG once at
         logical size and lets paint-time scaling blur it, especially on
         scaled (HiDPI) displays; this override renders at device resolution
         so the vector panels stay crisp."""
@@ -164,7 +164,7 @@ def _close_cspace_dock():
     """Tear the c-space panel down and close its dock if it is up.  A Back
     step undoes document objects the panel's computed results (and its live
     observer) still reference — left up, the panel would validate/recompute
-    against the undone geometry (#38 live test).  Reopening Show C-Space…
+    against the undone geometry (found in live testing).  Reopening Show C-Space…
     rebuilds it cleanly."""
     if not FreeCAD.GuiUp or QtGui is None:
         return
@@ -186,7 +186,7 @@ def _close_cspace_dock():
 
 
 class _TourDocObserver:
-    """Closes a walk-through panel when ITS document is closed (#60): the tour
+    """Closes a walk-through panel when ITS document is closed: the tour
     dock drives one document's steps, and if that document is closed out from
     under it the dock must go too.  Scoped to one document BY IDENTITY (not
     Name) so a leaked observer for a closed document can never match a
@@ -212,7 +212,7 @@ class TourPanel(QtGui.QWidget):
     c-space panel leaves the panel pointing at removed geometry).
 
     `doc` is the document the steps operate on; the panel installs a document
-    observer that closes the dock when that document is closed (#60)."""
+    observer that closes the dock when that document is closed."""
 
     def __init__(self, steps, allow_back=True, parent=None, doc=None):
         super().__init__(parent)
@@ -279,7 +279,7 @@ class TourPanel(QtGui.QWidget):
         self._render()
 
     def _install_doc_observer(self):
-        """Watch the tour's document so closing it closes this dock (#60)."""
+        """Watch the tour's document so closing it closes this dock."""
         if self.doc is None:
             return
         try:
@@ -391,7 +391,7 @@ class TourPanel(QtGui.QWidget):
             pass
 
     def _next(self):
-        # actions may service the event loop (close-up dwells, #53) — block
+        # actions may service the event loop (close-up dwells) — block
         # reentrant clicks / auto-play ticks while one runs
         if getattr(self, "_running", False):
             return
@@ -525,7 +525,7 @@ class TourPanel(QtGui.QWidget):
 def show_tour_dock(steps, title="HIPAIR Walk-through", allow_back=True, doc=None):
     """Find or create the singleton tour dock, load `steps`, and raise it.
     `doc` is the document the steps operate on (defaults to the active document)
-    — the panel closes the dock if that document is closed (#60).
+    — the panel closes the dock if that document is closed.
     Safe to call headlessly (returns when Qt is unavailable)."""
     if QtGui is None or not FreeCAD.GuiUp:
         # headless: run all steps immediately so a headless walk-through still
@@ -556,13 +556,13 @@ def show_tour_dock(steps, title="HIPAIR Walk-through", allow_back=True, doc=None
         try:
             # Bottom, not right: the c-space / Help / Pairs docks share the
             # right area, and a Show C-Space step would displace a right-docked
-            # tour — the walk-through must keep its position (#38 live test).
+            # tour — the walk-through must keep its position (found in live testing).
             bottom = _enum(QtGui.Qt, "DockWidgetArea", "BottomDockWidgetArea")
             mw.addDockWidget(bottom, dock)
         except Exception:
             pass
     # reusing the singleton dock for a new tour: drop the previous panel's
-    # document observer first so it can't leak or fire for the old document (#60)
+    # document observer first so it can't leak or fire for the old document
     old = dock.widget()
     if old is not None and hasattr(old, "_teardown_observer"):
         try:

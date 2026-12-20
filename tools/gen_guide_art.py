@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # Regenerate the guide's design-cycle art (hipair/guide/art/*.png) from the
-# shipped `filter` sample (#53).  The three images recreate — from the addon's
+# shipped `filter` sample.  The three images recreate — from the addon's
 # OWN computation, not scans — the panels of figure 7.1 in Sacks & Joskowicz,
 # The Configuration Space Method for Kinematic Design of Mechanisms, MIT
 # Press, 2010 (section 7.1 "Kinematic Design Cycle"); the mechanism is the

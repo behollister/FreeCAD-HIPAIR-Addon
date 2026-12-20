@@ -18,6 +18,7 @@ in git from the first public release on.
   run the tests and propose a change; how AI-assisted contributions are
   handled; governance and licensing.
 - This changelog.
+- `CONTRIBUTING.md`: how to add a test.
 - Continuous integration on GitHub Actions (`.github/workflows/tests.yml`):
   the buried-face check under plain Python 3.11 and 3.14, and the round-trip,
   validation and c-space checks under FreeCAD 1.1.1, headless. Two guards
@@ -30,9 +31,12 @@ in git from the first public release on.
 ### Changed
 
 - The README, the package description and the add-on's project URL describe
-  the add-on on its own and link only to public pages. `CONTRIBUTING.md`
-  explains that issue numbers from before 0.1.0 belong to the earlier
-  private trackers.
+  the add-on on its own and link only to public pages.
+- Comments, docstrings and messages no longer cite issue numbers from the
+  add-on's private development or the author's unpublished viewer and port
+  by their internal names. The header written into exported `.hip` files,
+  the box + circle tour and the in-app help are reworded to match, and the
+  round-trip exports in `test/` are regenerated with the current exporter.
 
 ### Removed
 

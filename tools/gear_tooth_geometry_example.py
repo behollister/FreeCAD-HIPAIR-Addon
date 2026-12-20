@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Gear tooth geometry vs the c-space (#59): involute vs simple (triangle /
+# Gear tooth geometry vs the c-space: involute vs simple (triangle /
 # pegged) teeth.  (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 #
 #   freecadcmd tools/gear_tooth_geometry_example.py

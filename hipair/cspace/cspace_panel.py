@@ -11,8 +11,8 @@
 # path rides), red = PENETRATING (the parts overlap, blocked; a point near a
 # curve but overlapping is red, not green — on-curve uses the tight
 # ON_CURVE_TOL, the loose ON_TRAJ_TOL only drives the branch highlight) —
-# ported from the parked #27 branch.  A GRID shows every pair at once
-# (multiview, #24); Refresh
+# ported from an earlier experimental branch.  A GRID shows every pair at once
+# (multiview); Refresh
 # recomputes from the live document.  Left-drag a point to move the parts in 3D
 # (updates all pairs), right-drag to zoom a cell, double-click to reset it, and
 # Snap rides the trajectory / contact branches.  With "Live" on, a document
@@ -47,7 +47,7 @@ def _cstimeout_handler(signum, frame):
 
 
 def _fmt_axis_val(v, rot):
-    """Format a c-space axis value the way js_v2 does (app.js fmtAxisVal): a
+    """Format a c-space axis value the way the JavaScript viewer does (app.js fmtAxisVal): a
     rotating axis reads in multiples of π (−π, −π/2, 0, π/2, π), a translating
     one in plain units.  These are the part's configuration RANGE endpoints."""
     if not rot:
@@ -79,7 +79,7 @@ def _enum(cls, enum_name, member):
 
 
 def _wrap_frame(frame, delta, last, loop):
-    """Advance the playback head (#27).  `frame` in [0, last]; `delta` is the
+    """Advance the playback head.  `frame` in [0, last]; `delta` is the
     signed frame step.  Returns (new_frame, pause): when `loop` is on the head
     wraps in either direction and never pauses; otherwise it clamps to the end
     it hit and asks playback to pause.  Pure (no Qt) so the wrap math is
@@ -95,7 +95,7 @@ def _wrap_frame(frame, delta, last, loop):
 
 
 _PLAY_SAMPLES = 200   # a contact branch is resampled to this many points so
-                      # playback advances at a uniform speed (#27)
+                      # playback advances at a uniform speed
 
 
 def _polyline_of(branch):
@@ -221,8 +221,8 @@ class CSpaceView(QtGui.QWidget if QtGui else object):
         self.setMinimumSize(320, 320)
         self._result = None
         self._live_point = None        # (config, apart) override from live_point
-        self._loading = False          # paint a "Loading…" message (#20)
-        self._dragging = False         # interactive config-point drag (#21)
+        self._loading = False          # paint a "Loading…" message
+        self._dragging = False         # interactive config-point drag
         self._drag_begin_cb = None     # panel callbacks (wired by CSpacePanel)
         self._drag_to_cb = None
         self._drag_end_cb = None
@@ -235,11 +235,11 @@ class CSpaceView(QtGui.QWidget if QtGui else object):
             "(the parts overlap, blocked).  A point near a curve but "
             "overlapping is red, not green.  Hipair c-space is built from "
             "line segments and circular arcs only — no other curve types.")
-        self._view_bbox = None         # zoom window (None = full pair extent) (#22)
-        self._zoom_anchor = None       # right-drag zoom-box start, widget px (#22)
+        self._view_bbox = None         # zoom window (None = full pair extent)
+        self._zoom_anchor = None       # right-drag zoom-box start, widget px
         self._zoom_cur = None
-        self._snap = False             # snap the drag to the trajectory (#23)
-        self._show_traj = True         # draw the (green) c-space trajectory (#23)
+        self._snap = False             # snap the drag to the trajectory
+        self._show_traj = True         # draw the (green) c-space trajectory
         ncm = _enum(QtCore.Qt, "ContextMenuPolicy", "NoContextMenu")
         if ncm is not None:
             self.setContextMenuPolicy(ncm)   # right-drag zooms; no context menu
@@ -247,11 +247,11 @@ class CSpaceView(QtGui.QWidget if QtGui else object):
     def set_result(self, result):
         self._result = result
         self._live_point = None
-        self._view_bbox = None         # reset zoom for the new pair (#22)
+        self._view_bbox = None         # reset zoom for the new pair
         self.update()
 
     def reset_zoom(self):
-        """Reset the zoom window to the full pair extent (#22)."""
+        """Reset the zoom window to the full pair extent."""
         if self._view_bbox is not None:
             self._view_bbox = None
             self.update()
@@ -273,7 +273,7 @@ class CSpaceView(QtGui.QWidget if QtGui else object):
     def set_loading(self, on):
         """Show/hide a 'Loading…' message — painted on an empty panel while the
         first c-space computes, or as a translucent overlay over the previous
-        plot while a Refresh recomputes (#20)."""
+        plot while a Refresh recomputes."""
         if self._loading != bool(on):
             self._loading = bool(on)
             self.update()
@@ -320,19 +320,19 @@ class CSpaceView(QtGui.QWidget if QtGui else object):
                 if self._loading:
                     self._draw_loading(p, scrim=True)  # overlay on the stale plot
                 elif self._zoom_anchor is not None and self._zoom_cur is not None:
-                    self._draw_zoom_rect(p)            # right-drag zoom box (#22)
+                    self._draw_zoom_rect(p)            # right-drag zoom box
         finally:
             p.end()
 
     def _transform(self):
         """(view rect, x0, x1, y0, y1, sx, sy) mapping c-space -> widget pixels
-        for the current result + size — shared by _draw and the drag inverse-map
-        (#21).  None if there is no result."""
+        for the current result + size — shared by _draw and the drag inverse-map.
+        None if there is no result."""
         if self._result is None:
             return None
         w, h = self.width(), self.height()
         view = QtCore.QRectF(_PAD, _PAD, max(1, w - 2 * _PAD), max(1, h - 2 * _PAD))
-        x0, x1, y0, y1 = self._view_bbox or self._result["bbox"]   # zoom (#22)
+        x0, x1, y0, y1 = self._view_bbox or self._result["bbox"]   # zoom
         sx = view.width() / max(1e-9, (x1 - x0))
         sy = view.height() / max(1e-9, (y1 - y0))
         return view, x0, x1, y0, y1, sx, sy
@@ -342,7 +342,7 @@ class CSpaceView(QtGui.QWidget if QtGui else object):
         w, h = self.width(), self.height()
         pad = _PAD
         view, x0, x1, y0, y1, sx, sy = self._transform()
-        # js_v2 c-space palette (app.js renderCS): canvas 0.55 gray, plot area
+        # the JavaScript viewer's c-space palette (app.js renderCS): canvas 0.55 gray, plot area
         # 0.85 gray, free regions white, boundary loops + origin axes black,
         # cell border 0.35 gray, config dot green (0,0.8,0) / red (1,0.15,0.15).
         p.fillRect(self.rect(), QtGui.QColor(140, 140, 140))      # canvas bg
@@ -359,11 +359,11 @@ class CSpaceView(QtGui.QWidget if QtGui else object):
         p.drawRect(frame)
 
         # clip the plotted content (axes, regions, curves, trajectory, point) to
-        # the plot area so a zoom window (#22) can't spill into the margins/labels
+        # the plot area so a zoom window can't spill into the margins/labels
         p.save()
         p.setClipRect(frame)
 
-        # free regions: filled WHITE (js_v2) — the apart/free configuration space.
+        # free regions: filled WHITE (as in the JavaScript viewer) — the apart/free configuration space.
         # Fill each region as ONE path (outer loop + holes, odd-even) rather than
         # per-triangle: adjacent triangles' antialiased edges don't perfectly
         # complement at shared edges, so a per-triangle fill shows a faint gray
@@ -384,7 +384,7 @@ class CSpaceView(QtGui.QWidget if QtGui else object):
 
         # origin axes (x=0, y=0) — drawn ON TOP of the white free-region fill
         # so they stay visible (the fill used to paint over them; Brad,
-        # ported from the parked #27 branch).  black, js_v2.
+        # ported from an earlier experimental branch).  black, as in the JavaScript viewer.
         p.setPen(QtGui.QPen(QtGui.QColor(0, 0, 0), 1))
         if y0 <= 0.0 <= y1:
             p.drawLine(map_pt(x0, 0.0), map_pt(x1, 0.0))
@@ -413,7 +413,7 @@ class CSpaceView(QtGui.QWidget if QtGui else object):
         # trajectory color below can reflect WHICH branch is ridden: green when
         # the trajectory itself is the active branch, neutral gray when a
         # CONTACT CHAIN is ridden (so the original trajectory does not stay
-        # green-highlighted after snapping to a different branch, #34).
+        # green-highlighted after snapping to a different branch).
         cfg, apart = (self._live_point if self._live_point else
                       (r["config"], r["apart"]))
         cp = map_pt(*cfg)
@@ -427,7 +427,7 @@ class CSpaceView(QtGui.QWidget if QtGui else object):
         # penetrating, even if a branch is within the loose ON_TRAJ_TOL).
         on_curve = bdist is not None and bdist <= cspace.ON_CURVE_TOL
 
-        # the #41 BACKWARD reach (the REVERSED motion program) — an overlay,
+        # the BACKWARD reach (the REVERSED motion program) — an overlay,
         # drawn first (under the real trajectory), DASHED and faint, and never
         # snapped/highlighted: for a non-reversible mechanism it is a different
         # physical path (reversing camera's ratchet swings the pawl through
@@ -446,12 +446,12 @@ class CSpaceView(QtGui.QWidget if QtGui else object):
                     p.drawPolyline(QtGui.QPolygonF([map_pt(x, y)
                                                     for x, y in seg]))
 
-        # trajectory (#23; recolored GREEN per Brad — ported from the parked
-        # #27 branch): the event-simulated FORWARD motion path (the file's
+        # trajectory (recolored GREEN per Brad — ported from an earlier
+        # experimental branch): the event-simulated FORWARD motion path (the file's
         # motion program — what the original C++ viewer draws).  Green when it
         # is the ridden branch (matches the green on-branch config point
         # below); neutral gray when a contact chain is ridden instead, so the
-        # original trajectory clears its green highlight on a branch snap (#34).
+        # original trajectory clears its green highlight on a branch snap.
         segs = r.get("trajectory") if self._show_traj else None
         if segs:
             traj_active = on_traj and bi == 0
@@ -470,7 +470,7 @@ class CSpaceView(QtGui.QWidget if QtGui else object):
 
         # active-branch highlight — lights the branch nearest the config point
         # (the trajectory, grouped across its wraps, or a contact chain — frame
-        # segments dropped, #29) within the loose ON_TRAJ_TOL.  The DOT color
+        # segments dropped) within the loose ON_TRAJ_TOL.  The DOT color
         # below is stricter: green only when genuinely ON a curve (ON_CURVE_TOL
         # — the parts touch), red when off every curve but not free (overlap).
         # Proximity, not containment: the motion rides ALONG contact curves,
@@ -539,7 +539,7 @@ class CSpaceView(QtGui.QWidget if QtGui else object):
         p.restore()
 
         # part ranges: numeric extent labels at the axis ends (the part's DOF
-        # min/max), π-formatted for rotating axes — mirrors js_v2 app.js
+        # min/max), π-formatted for rotating axes — mirrors the JavaScript viewer's app.js
         # updateCSAxisLabels (the "part ranges" of the c-space view).
         p.setPen(QtGui.QColor(90, 90, 100))
         small = QtGui.QFont(p.font())
@@ -577,7 +577,7 @@ class CSpaceView(QtGui.QWidget if QtGui else object):
                    int(_enum(QtCore.Qt, "AlignmentFlag", "AlignLeft") or 1),
                    "config (%.4g, %.4g)  —  %s" % (cfg[0], cfg[1], state))
 
-    # -- interactive drag of the config point (#21) ---------------------------
+    # -- interactive drag of the config point ---------------------------
     def _pos(self, ev):
         try:
             pt = ev.position()                       # PySide6 (QPointF)
@@ -613,11 +613,11 @@ class CSpaceView(QtGui.QWidget if QtGui else object):
             self.setCursor(QtGui.QCursor(shape))
 
     def _snap_targets(self):
-        """Polylines the drag can snap to (#23): the trajectory (open segments)
+        """Polylines the drag can snap to: the trajectory (open segments)
         plus the CONTACT CHAINS ('branches' — a ratchet has several).  Each is
         (points, closed).  Flattened from cspace.snap_branches, the same set the
         point coloring and the active-branch highlight use — and frame segments
-        are already dropped there (#29), so snapping cannot ride the c-space
+        are already dropped there, so snapping cannot ride the c-space
         edge."""
         if self._result is None:
             return []
@@ -629,7 +629,7 @@ class CSpaceView(QtGui.QWidget if QtGui else object):
         return out
 
     def _snap_to_traj(self, cx, cy):
-        """If snapping is on (#23), return the nearest point on any snap target
+        """If snapping is on, return the nearest point on any snap target
         (trajectory or contact branch) to (cx, cy) — measured in screen space so
         it feels uniform under zoom — else return (cx, cy) unchanged."""
         if not self._snap or self._result is None:
@@ -664,7 +664,7 @@ class CSpaceView(QtGui.QWidget if QtGui else object):
 
     def _apply_zoom(self):
         """Turn the right-drag box into the view window if it is big enough
-        (js_v2: > 1% of the current view on both axes) (#22)."""
+        (as in the JavaScript viewer: > 1% of the current view on both axes)."""
         if self._zoom_anchor is None or self._zoom_cur is None:
             return
         a = self._widget_to_cspace(*self._zoom_anchor)
@@ -693,13 +693,13 @@ class CSpaceView(QtGui.QWidget if QtGui else object):
         px, py = self._pos(ev)
         rb = _enum(QtCore.Qt, "MouseButton", "RightButton")
         lb = _enum(QtCore.Qt, "MouseButton", "LeftButton")
-        # RIGHT button -> start a zoom-window selection (#22)
+        # RIGHT button -> start a zoom-window selection
         if rb is not None and ev.button() == rb:
             self._zoom_anchor = (px, py)
             self._zoom_cur = (px, py)
             ev.accept()
             return
-        # LEFT button on the dot -> drag the config point (#21)
+        # LEFT button on the dot -> drag the config point
         if lb is not None and ev.button() != lb:
             return
         if self._drag_begin_cb is None or self._dragging:
@@ -722,7 +722,7 @@ class CSpaceView(QtGui.QWidget if QtGui else object):
                 self._drag_to_cb(self._result["index"], *self._snap_to_traj(*cs))
             ev.accept()
             return
-        if self._zoom_anchor is not None:            # updating the zoom box (#22)
+        if self._zoom_anchor is not None:            # updating the zoom box
             self._zoom_cur = (px, py)
             self.update()
             ev.accept()
@@ -741,14 +741,14 @@ class CSpaceView(QtGui.QWidget if QtGui else object):
                 self._drag_end_cb(self._result["index"])
             ev.accept()
             return
-        if self._zoom_anchor is not None:            # apply the zoom window (#22)
+        if self._zoom_anchor is not None:            # apply the zoom window
             self._apply_zoom()
             self._zoom_anchor = self._zoom_cur = None
             self.update()
             ev.accept()
 
     def mouseDoubleClickEvent(self, ev):
-        # double-click resets the zoom to the full pair extent (#22)
+        # double-click resets the zoom to the full pair extent
         self._zoom_anchor = self._zoom_cur = None
         self.reset_zoom()
         ev.accept()
@@ -758,10 +758,10 @@ class CSpaceView(QtGui.QWidget if QtGui else object):
 
 class CSpacePanel(QtGui.QWidget if QtGui else object):
     """C-space dock panel.  A pair selector chooses what to plot: \"All pairs\"
-    shows the multiview grid (one cell per pair, #24); a specific pair shows
+    shows the multiview grid (one cell per pair); a specific pair shows
     that pair's c-space full-size in the persistent single view.  That single
     view is always present — it carries the single-pair plot AND the \"Loading…\"
-    surface on first open / refresh (#20), so there is always a view to paint
+    surface on first open / refresh, so there is always a view to paint
     the message on (the grid is only built after the compute, so without the
     persistent view a first-open dock had nothing to paint on).  Left-drag a
     point to move the parts in 3D (updates all pairs), right-drag to zoom a
@@ -786,9 +786,9 @@ class CSpacePanel(QtGui.QWidget if QtGui else object):
         self.snap = False
         self.busy = False              # re-entrancy guard for compute/refresh
         self._busy_cursor = False      # whether we pushed an override cursor
-        self.dragging = False          # a c-space point drag is in progress (#21)
-        self.views = []                # one CSpaceView per pair (grid cells) (#24)
-        self._play_timer = None        # animate the config point along a branch (#27)
+        self.dragging = False          # a c-space point drag is in progress
+        self.views = []                # one CSpaceView per pair (grid cells)
+        self._play_timer = None        # animate the config point along a branch
         self._play_frame = 0.0         # chain mode: index into _play_frames
         self._playing = False
         self._play_mode = "traj"       # "traj" (whole mechanism) | "chain" (one pair)
@@ -833,7 +833,7 @@ class CSpacePanel(QtGui.QWidget if QtGui else object):
         row.addWidget(self.reset_btn)
         row.addStretch(1)
 
-        # ── playback row: animate the config point along the trajectory (#27),
+        # ── playback row: animate the config point along the trajectory,
         # driving the 3-D parts + every pair's dot — so an authored/imported
         # motion can be tested without exporting.
         prow = QtGui.QHBoxLayout()
@@ -872,12 +872,12 @@ class CSpacePanel(QtGui.QWidget if QtGui else object):
         self._update_play_controls()              # disabled until a motion exists
 
         # stacked plot area: page 0 = the persistent single view (also the
-        # Loading… surface, #20); page 1 = the scrollable multiview grid (#24).
+        # Loading… surface); page 1 = the scrollable multiview grid.
         self._stack = QtGui.QStackedWidget()
         v.addWidget(self._stack, 1)
 
         self.view = CSpaceView(self)              # persistent single-pair view
-        self.view._drag_begin_cb = self._drag_begin   # c-space point -> 3D (#21)
+        self.view._drag_begin_cb = self._drag_begin   # c-space point -> 3D
         self.view._drag_to_cb = self._drag_to
         self.view._drag_end_cb = self._drag_end
         self.view._snap = self.snap
@@ -925,7 +925,7 @@ class CSpacePanel(QtGui.QWidget if QtGui else object):
             signal.signal(signal.SIGALRM, _old)
 
     def refresh(self):
-        """Full recompute from the live document + rebuild the grid (#20/#24).
+        """Full recompute from the live document + rebuild the grid.
         Expensive — camera.hip is ~3.8s — so guard re-entrancy and never call
         this from the observer.  Shows a 'Loading…' state for the duration
         (painted on the persistent single view, or as a scrim over the grid
@@ -968,15 +968,15 @@ class CSpacePanel(QtGui.QWidget if QtGui else object):
                                     pr["index"])
         self.pair_combo.blockSignals(False)
         self._show_current()
-        self._reset_playback()          # new trajectory: rewind + enable/disable (#27)
+        self._reset_playback()          # new trajectory: rewind + enable/disable
         # attached regardless of the Live checkbox: the observer also drives
-        # the dock's show/hide on document activation (#42); its point-refresh
+        # the dock's show/hide on document activation; its point-refresh
         # path self-guards on panel.live.
         if self._observer is None:
             self._observer = cspace_live.attach(self.doc, self)
 
     def _build_grid(self, pairs):
-        """(Re)build the multiview grid of per-pair cells — cols ≈ √n (#24).
+        """(Re)build the multiview grid of per-pair cells — cols ≈ √n.
         The grid is always rebuilt after a compute (even when the selector is
         on a single pair) so switching to \"All pairs\" is instant."""
         for vw in self.views:
@@ -990,7 +990,7 @@ class CSpacePanel(QtGui.QWidget if QtGui else object):
         cols = max(1, int(math.ceil(math.sqrt(n))))
         for i, pr in enumerate(pairs):
             vw = CSpaceView(self._grid_host)
-            vw._drag_begin_cb = self._drag_begin       # c-space point -> 3D (#21)
+            vw._drag_begin_cb = self._drag_begin       # c-space point -> 3D
             vw._drag_to_cb = self._drag_to
             vw._drag_end_cb = self._drag_end
             vw._snap = self.snap
@@ -1059,7 +1059,7 @@ class CSpacePanel(QtGui.QWidget if QtGui else object):
         return None
 
     def _set_computing(self, on):
-        """Enter/leave the 'Loading…' busy state around a full compute (#20):
+        """Enter/leave the 'Loading…' busy state around a full compute:
         disable the controls, push a wait cursor, and paint a loading overlay;
         force a paint BEFORE the blocking call so the message actually appears
         (the compute runs synchronously on the GUI thread, so without this the
@@ -1067,7 +1067,7 @@ class CSpacePanel(QtGui.QWidget if QtGui else object):
 
         Loading surface: the persistent single view (page 0) is always present,
         so a first-open dock — whose grid is not built yet — has something to
-        paint \"Loading…\" on (the #20 regression: the multiview-only panel had
+        paint \"Loading…\" on (a regression: the multiview-only panel had
         no view until after the compute, so the message only appeared in the
         status text).  On a refresh while the multiview grid is up and
         populated, the grid cells get a translucent scrim over the stale plot
@@ -1136,7 +1136,7 @@ class CSpacePanel(QtGui.QWidget if QtGui else object):
                 self.view.set_live_point(j, pts[j])
         self.results["c0"] = [s.x for s in self.cache.system.parts]
 
-    # -- interactive drag: c-space point -> 3D parts (#21), all pairs (#…) -----
+    # -- interactive drag: c-space point -> 3D parts, all pairs -----
     def _drag_begin(self, pi):
         """Start a drag on pair `pi`: guard, open ONE undo transaction, suppress
         the Live observer for the drag.  Returns False if not draggable."""
@@ -1163,9 +1163,9 @@ class CSpacePanel(QtGui.QWidget if QtGui else object):
         free-dragging determines only this pair's two parts, so those keep
         the pairwise write.
 
-        The scrub is GATED ON THE SNAP CHECKBOX (#46): it used to engage on
+        The scrub is GATED ON THE SNAP CHECKBOX: it used to engage on
         bare ON_TRAJ_TOL proximity, which was tolerable while the trajectory
-        covered a short forward reach — but after #41/#43 the trajectory
+        covered a short forward reach — but since the bidirectional simulation and the phantom-region fix the trajectory
         legitimately spans the whole jam-to-jam reach through the central
         free region, putting much of that region's interior inside the
         tolerance and making free dragging there impossible (Brad's live
@@ -1173,7 +1173,7 @@ class CSpacePanel(QtGui.QWidget if QtGui else object):
         pr = self._pair_by_index(pi)
         if pr is None:
             return
-        self._active_pair_index = pi      # Play follows the pair you last touched (#27)
+        self._active_pair_index = pi      # Play follows the pair you last touched
         x0, x1, y0, y1 = pr["bbox"]
         cx = min(max(cx, x0), x1)
         cy = min(max(cy, y0), y1)
@@ -1195,7 +1195,7 @@ class CSpacePanel(QtGui.QWidget if QtGui else object):
         try:
             # check_signature=False: a drag writes Placements only, and the
             # signature excludes Placements, so re-hashing every mousemove is
-            # O(total geometry) for nothing (#1).  _drag_end's live_refresh
+            # O(total geometry) for nothing.  _drag_end's live_refresh
             # re-validates the cache on release.
             pts = cspace.live_point(self.doc, self.cache, check_signature=False)
         except Exception:
@@ -1240,7 +1240,7 @@ class CSpacePanel(QtGui.QWidget if QtGui else object):
             pass
         self.live_refresh()
 
-    # -- playback: animate the config point along a branch (#27) ---------------
+    # -- playback: animate the config point along a branch ---------------
     #
     # Play follows WHATEVER branch the focused pair's dot is on:
     #   * the whole-mechanism motion TRAJECTORY (branch 0) — replayed in
@@ -1253,7 +1253,7 @@ class CSpacePanel(QtGui.QWidget if QtGui else object):
     # So snapping the dot to a different branch changes what Play animates.
     def _play_traj(self):
         """The rows playback replays: the PURE FORWARD simulation from c0 —
-        what the original C++ viewer animates.  NOT the #41 jam-to-jam stitch
+        what the original C++ viewer animates.  NOT the jam-to-jam stitch
         (results["traj"], kept for the scrub/highlight): its backward half is
         a different physical path for non-reversible mechanisms — reversing
         camera's ratchet swings the pawl through free space on branches the
@@ -1655,7 +1655,7 @@ class CSpacePanel(QtGui.QWidget if QtGui else object):
         if on and self.results is not None and self._observer is None:
             self._observer = cspace_live.attach(self.doc, self)
         # Live OFF does NOT uninstall the observer: it also drives the dock's
-        # show/hide on document activation (#42).  The observer's point-refresh
+        # show/hide on document activation.  The observer's point-refresh
         # path (_kick) self-guards on panel.live, so no live updates fire.
 
     def _on_snap(self, on):
@@ -1668,7 +1668,7 @@ class CSpacePanel(QtGui.QWidget if QtGui else object):
 
     def _snap_all(self):
         """Snap every pair's config point onto its nearest branch (trajectory or
-        contact curve) if it's off it — when Snap is toggled on (#23).  Uses each
+        contact curve) if it's off it — when Snap is toggled on.  Uses each
         pair's grid cell for the snap geometry (the cell holds that pair's
         trajectory + contact loops); the single view falls in only when there
         is no cell yet."""
@@ -1691,7 +1691,7 @@ class CSpacePanel(QtGui.QWidget if QtGui else object):
                 if abs(sx - cx) < 1e-9 and abs(sy - cy) < 1e-9:
                     continue
                 # clamp to the pair bbox — a trajectory endpoint on a ±π seam
-                # the wrap test (#2) didn't split could hand set_pair_config a
+                # the wrap test didn't split could hand set_pair_config a
                 # value just past the extent; mirror _drag_to's clamp.
                 x0, x1, y0, y1 = pr["bbox"]
                 sx = min(max(sx, x0), x1)
@@ -1745,7 +1745,7 @@ class CSpacePanel(QtGui.QWidget if QtGui else object):
         try:
             wd = self.parent()
             if wd is not None:
-                wd.setWindowTitle("HIPAIR c-space")    # no document named (#42)
+                wd.setWindowTitle("HIPAIR c-space")    # no document named
         except Exception:
             pass
 
@@ -1790,14 +1790,14 @@ def show_cspace_dock(doc, results=None):
         panel.doc = doc
     # Name the document in the dock title: with several assembly documents
     # open, an unlabeled singleton dock reads as if it belonged to whichever
-    # document is active (#42).
+    # document is active.
     try:
         dock.setWindowTitle("HIPAIR c-space — %s" % (doc.Label or doc.Name))
     except Exception:
         pass
     # Pop the dock up IMMEDIATELY — before the (possibly slow) compute below —
     # so the user gets an instant response: the panel appears showing "Loading…"
-    # rather than the UI freezing with no window (#20).
+    # rather than the UI freezing with no window.
     dock.show()
     dock.raise_()
     if results is not None:
@@ -1812,7 +1812,7 @@ def show_cspace_dock(doc, results=None):
                                       pr["index"])
         panel.pair_combo.blockSignals(False)
         panel._show_current()
-        # attached regardless of the Live checkbox — see refresh() (#42)
+        # attached regardless of the Live checkbox — see refresh()
         if panel._observer is None:
             panel._observer = cspace_live.attach(doc, panel)
     else:

@@ -1,15 +1,17 @@
 # hipair configuration-space input — exported from FreeCAD
-# document 'rt_interlockdrive' by the hipair importer addon (round-trip test,
-# importer issue #3 / hipair issue #36).
+# document 'rt_interlockdrive' by the FreeCAD-HIPAIR-Addon
+# (validated round-trip export).
 #
 # How FreeCAD maps to hipair:
 #   App::Part container   -> one hipair part (Placement = its config c0)
 #   Sketcher sketch       -> one slice's boundary curves (z = slice lb)
 #   Part::Extrusion       -> the slice's lb..ub extent
 #   sketch line/arc/circle-> hipair line/arc features (exact, closed form)
+#   other sketch curves   -> line-segment SAMPLED at chordal-deflection tol=0.05
+#                            (Bezier/BSpline/...; the c-space is EXACT for the emitted polyline)
 #   'hipair' properties   -> everything geometry can't express: contact
 #                            pairs, motion code, in flags, raw colors ...
-# '#' comments are understood by the js_v2 and importer parsers
+# '#' comments are understood by this add-on's reader
 # (NOT by the original C++ parser — strip them for that).
 
 # header: type version nparts npairs nlinkages nfpairs
@@ -23,7 +25,7 @@ interlock-lock 1 255 0 0 10 3.0 0.0 0.0 0.0 -3.141592653589793 3.141592653589793
 # slice 0 <- Part::Extrusion 'interlock_lock_slice0' (sketch 'interlock_lock_slice0_sketch'): z 0.0 .. 1.0
 # nboundaries lb ub
 2 0.0 1.0
-#   boundary 0 (outer boundary): sketch 'interlock_lock_slice0_sketch' edges 0..3
+#   boundary 0 (outer boundary): sketch 'interlock_lock_slice0_sketch' edges [0, 1, 2, 3]
 1        # 1 segment group (offsets were expanded on import)
 4        # segments in this boundary
 # arc: CCW t -> h about o, radius r, in=1
@@ -33,9 +35,9 @@ interlock-lock 1 255 0 0 10 3.0 0.0 0.0 0.0 -3.141592653589793 3.141592653589793
 # arc: CCW t -> h about o, radius r, in=1
 0 1 3.0594115257263184 -0.5 3.0594115257263184 0.5000000000000002 1 0.0 0.0 3.0999999046325684 -0.16199796406276767 0.16199796406276773
 # arc: CCW t -> h about o, radius r, in=0
-0 1 1.8371647596359255 1.6955311298370361 3.0594115257263184 0.5 0 2.6643539696133116 1.318659652608659 0.9089962043107285 2.7140874574578153 -1.1211926996240442
+0 1 1.8371647596359255 1.6955311298370361 3.059411525726319 0.5000000000000003 0 2.6643539696133116 1.318659652608659 0.9089962043107285 2.7140874574578153 -1.1211926996240436
 1 0.0    # 1 offset, 0.0 (no replication)
-#   boundary 1 (hole): sketch 'interlock_lock_slice0_sketch' edges 4..4
+#   boundary 1 (hole): sketch 'interlock_lock_slice0_sketch' edges [4]
 1        # 1 segment group (offsets were expanded on import)
 1        # segments in this boundary
 # full circle (t == h is the seam point), in=0
@@ -50,7 +52,7 @@ rack-gear 1 0 255 0 5 1.0 0.0 0.0 0.0 -15.0 15.0 0.0
 # slice 0 <- Part::Extrusion 'rack_gear_slice0' (sketch 'rack_gear_slice0_sketch'): z 0.0 .. 1.0
 # nboundaries lb ub
 1 0.0 1.0
-#   boundary 0 (outer boundary): sketch 'rack_gear_slice0_sketch' edges 0..22
+#   boundary 0 (outer boundary): sketch 'rack_gear_slice0_sketch' edges [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
 1        # 1 segment group (offsets were expanded on import)
 23        # segments in this boundary
 # line: t -> h, in=1

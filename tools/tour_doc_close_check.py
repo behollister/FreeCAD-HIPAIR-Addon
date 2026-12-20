@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Headless check for #60: closing a walk-through's document must close its tour
+# Headless check: closing a walk-through's document must close its tour
 # dock.  The dock is GUI-only, so this exercises the piece the fix adds — the
 # _TourDocObserver that watches the tour's document and calls the panel's
 # _on_doc_closed() when it is deleted.  FreeCAD document observers fire under

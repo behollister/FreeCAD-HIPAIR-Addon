@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Two involute gears -> sampled profiles -> exact c-space (#39 phase 1 demo).
+# Two involute gears -> sampled profiles -> exact c-space (curve-sampling demo).
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 #
 #   freecadcmd tools/gear_cspace_example.py

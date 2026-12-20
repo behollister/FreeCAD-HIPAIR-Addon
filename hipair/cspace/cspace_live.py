@@ -23,7 +23,7 @@
 # name match would make a leaked observer fire on a reopened same-name document,
 # e.g. importing camera.hip twice).  It is attached regardless of the Live
 # checkbox: besides the point-refresh (which self-guards on panel.live), it
-# drives the dock's show/hide on document activation (#42).
+# drives the dock's show/hide on document activation.
 
 import FreeCAD
 
@@ -107,7 +107,7 @@ class LiveObserver(QtCore.QObject if QtCore else object):
         # a label rename does not change geometry or config; ignore
         pass
 
-    # -- document activation: dock visibility (#42) ----------------------------
+    # -- document activation: dock visibility ----------------------------
     def _same_doc(self, doc):
         """Is `doc` (as passed to slotActivateDocument) the watched document?
         GUI activations can hand a Gui.Document or a fresh wrapper, so plain
@@ -131,7 +131,7 @@ class LiveObserver(QtCore.QObject if QtCore else object):
     def slotActivateDocument(self, doc):
         """With several assembly documents open, the c-space dock only makes
         sense for the document it plots: hide it while another document is
-        active, show it again when its document comes back (#42).  The
+        active, show it again when its document comes back.  The
         observer is attached regardless of the Live checkbox for this."""
         if self.panel is None or not self._installed or QtGui is None:
             return

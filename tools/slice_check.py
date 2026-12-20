@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Headless check for Add HIPAIR Slice… (#33) — adding a slice to an existing
+# Headless check for Add HIPAIR Slice… — adding a slice to an existing
 # part (a part with multiple extrusions).
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude (glm-5.2 / Fable-class).
@@ -86,7 +86,7 @@ def main():
     check(sk2 is not None and "HipairLoopSizes" in sk2.PropertiesList,
           "the new slice's sketch carries the loop-bookkeeping placeholders")
 
-    # validate (the #28 rebuild derives both slices' bookkeeping)
+    # validate (the loop rebuild derives both slices' bookkeeping)
     findings = validate.validate_document(doc)
     errors = [f for f in findings if f["severity"] == "error"]
     _log("validation: %d error(s), %d warning(s)" %

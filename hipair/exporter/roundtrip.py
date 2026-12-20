@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# FreeCAD -> hipair round-trip parity harness (importer issue #3 / hipair #36).
+# FreeCAD -> hipair round-trip parity harness.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude (Fable 5).
 #
@@ -175,7 +175,7 @@ def roundtrip_file(path, tol=DEFAULT_TOL, out_dir=None):
     return report
 
 
-# #81: part names that are not one hipair token.  Each case renames part 0:
+# Part names that are not one hipair token.  Each case renames part 0:
 # (Label, also set HipairName, the name the export must write).  Setting
 # HipairName too is the Add HIPAIR Part route, where the name typed in the
 # dialog becomes both; None means nothing of the Label survives, so the

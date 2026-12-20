@@ -6,7 +6,7 @@
 # FreeCAD.addImportType.  FreeCAD calls open(filename) for File -> Open and
 # insert(filename, docname) for File -> Import.
 #
-# BASIC-UI STUB (hipair #31): these currently only parse the file and print its
+# BASIC-UI STUB: these currently only parse the file and print its
 # statistics to the Report view -- geometry is NOT built yet (a later issue).
 # Co-authored with Claude (Opus 4.8).
 
@@ -39,7 +39,7 @@ def register_import_type():
 
 
 def _do_import(filename, docname=None):
-    """Report statistics AND build the FreeCAD assembly (#2).  If the target
+    """Report statistics AND build the FreeCAD assembly.  If the target
     document already holds a hipair assembly, prompt before replacing it
     (File -> Import into an existing doc); File -> Open makes a fresh doc."""
     stats = reader.stats_for_file(filename)

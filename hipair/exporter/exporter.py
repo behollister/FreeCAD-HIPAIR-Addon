@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# FreeCAD -> hipair round-trip exporter (importer issue #3 / hipair issue #36).
+# FreeCAD -> hipair round-trip exporter.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude (Fable 5).
 #
@@ -25,8 +25,8 @@
 # so the export emits th = 0 and every boundary as one group with a single 0.0
 # offset. reader.parse_model() of the export therefore yields the same model as
 # parse_model() of the original — which is the round-trip parity standard
-# (structural compare, NOT a text diff: '#' comments are legal for js_v2 and
-# this importer but not for the original C++ parser).
+# (structural compare, NOT a text diff: '#' comments are legal for
+# this add-on's reader but not for the original C++ parser).
 #
 # Each part's CONFIG is derived from its container's live Placement (inverse of
 # assembly._rest_placement), so moving a part in FreeCAD moves its c0 in the
@@ -42,7 +42,7 @@ _EPS = 1e-7
 _TWO_PI = 2.0 * math.pi
 _NATIVE_TYPES = ("Part::GeomLineSegment", "Part::GeomArcOfCircle",
                  "Part::GeomCircle")
-_sampling = None            # curve-sampler module, bound lazily by export_text (#39)
+_sampling = None            # curve-sampler module, bound lazily by export_text
 
 
 class ExportError(Exception):
@@ -102,7 +102,7 @@ def set_config(container, solid, value):
     from the solid's DOF (HipairMotion/Origin/Axis).  rotate -> rotate `value`
     rad about +z at the origin; translate -> displace `value` along the DOF axis
     from the origin.  Used to drive the 3D parts from a dragged c-space point
-    (#21).  Scope: the single-DOF rotate/translate parts the current hipair
+   .  Scope: the single-DOF rotate/translate parts the current hipair
     format supports."""
     o, a = solid.HipairOrigin, solid.HipairAxis
     if solid.HipairMotion == "rotate":
@@ -135,8 +135,8 @@ _NOT_IN_TOKEN = re.compile(r"[\s#]+")
 
 
 def part_name(container, solid):
-    """The part-name token the export writes (#81).  A hipair part name is ONE
-    whitespace-delimited token, and the js_v2 and importer readers start a
+    """The part-name token the export writes.  A hipair part name is ONE
+    whitespace-delimited token, and the add-on's reader starts a
     comment at '#'.  A Label such as 'Driver Gear 3' (a rename, or a name typed
     into Add HIPAIR Part) would otherwise be read back as the name 'Driver'
     followed by 'Gear' and '3' where the slice count and color belong, and the
@@ -221,8 +221,7 @@ def _feature_from_geom(g, idx, in_, seam, raw_circle=None, sampler=None):
 
     Native line/arc/circle -> exactly one record, exact geometry (unchanged).
     Any other bounded curve (Bezier/BSpline/involute flank/...) -> a run of
-    `line` records sampling the curve at a chordal-deflection tolerance (#39
-    phase 1). `sampler` is (enabled, tolerance, max_segments) or None."""
+    `line` records sampling the curve at a chordal-deflection tolerance. `sampler` is (enabled, tolerance, max_segments) or None."""
     if g.TypeId in _NATIVE_TYPES:
         return [_native_feature(g, idx, in_, seam, raw_circle)]
     if sampler and sampler[0] and _sampling is not None and _sampling.is_sampleable(g):
@@ -266,7 +265,7 @@ def _weld_loop(feats):
     open loop and forms no regions.  A 180-degree arc pair (a circle drawn as two
     half-arcs) is the classic trigger.  Only near-coincident endpoints are
     touched, so genuinely distinct endpoints (or a non-sequential emission order)
-    are left exactly as-is.  (#57)"""
+    are left exactly as-is. """
     n = len(feats)
     if n < 2:
         return
@@ -283,7 +282,7 @@ def _emit_loops(out, loops):
     single 0.0 offset (the importer expanded the source file's offsets into real
     geometry, so none remain). loops = [(loop_comment, [(record, kind), ...])]."""
     for li, (loop_comment, feats) in enumerate(loops):
-        _weld_loop(feats)                      # bit-exact shared vertices (#57)
+        _weld_loop(feats)                      # bit-exact shared vertices
         role = "outer boundary" if li == 0 else "hole"
         out.append("#   boundary %d (%s): %s" % (li, role, loop_comment))
         out.append("1        # 1 segment group (offsets were expanded on import)")
@@ -304,7 +303,7 @@ def export_text(doc, validate=True):
     input-file text, with comments mapping every block back to the FreeCAD
     object it came from.
 
-    Validation (importer #4 / hipair #37) runs first by default: findings with
+    Validation runs first by default: findings with
     severity "error" mean the document no longer translates to hipair — the
     export refuses with the full report; warnings are annotated into the file
     header. Pass validate=False to skip (e.g. when the caller already ran it)."""
@@ -315,7 +314,7 @@ def export_text(doc, validate=True):
         import loops as _loops
         import sampling as _samp
     _sampling = _samp
-    # Fold Sketcher edits into the embedded hipair data FIRST (#28): rebuild
+    # Fold Sketcher edits into the embedded hipair data FIRST: rebuild
     # any slice sketch whose loop bookkeeping no longer describes the live
     # geometry (edges added/removed/replaced), so validation and the emission
     # below see the re-derived structure.  Pristine imports are untouched.
@@ -366,10 +365,10 @@ def export_text(doc, validate=True):
         out.append("#   other sketch curves   -> line-segment SAMPLED at chordal-"
                    "deflection tol=%s" % _fmt(sampler[1]))
         out.append("#                            (Bezier/BSpline/...; the c-space is "
-                   "EXACT for the emitted polyline, #39 phase 1)")
+                   "EXACT for the emitted polyline)")
     out.append("#   'hipair' properties   -> everything geometry can't express: contact")
     out.append("#                            pairs, motion code, in flags, raw colors ...")
-    out.append("# '#' comments are understood by the js_v2 and importer parsers")
+    out.append("# '#' comments are understood by this add-on's reader")
     out.append("# (NOT by the original C++ parser — strip them for that).")
     for w in warnings:
         out.append("# VALIDATION WARNING [%s]: %s" % (w["where"], w["message"]))
@@ -449,7 +448,7 @@ def export_text(doc, validate=True):
                 # loop membership goes through the emission order — identity on
                 # pristine imports, the rebuilt HipairLoopOrder after Sketcher
                 # edits (the geometry list is never reordered: constraints
-                # reference its indices) (#28)
+                # reference its indices)
                 order = _loops.loop_order(sketch, len(geoms))
                 loops, k = [], 0
                 for sz in sizes:
@@ -505,10 +504,10 @@ def export_text(doc, validate=True):
         out.append("# Placement (move a part in FreeCAD and its c0 moves here)")
         out.append(" ".join(_fmt(c) for c in configs))
         # The format has EXACTLY two floats here between c0 and the bbox (the
-        # C++/js_v2 readers consume two unconditionally).  A from-scratch seeded
+        # C++ reader and its ports consume two unconditionally).  A from-scratch seeded
         # assembly leaves HipairFloat2 empty; emitting a blank line drops those
         # two tokens and desyncs the reader onto the bbox (the view window then
-        # collapses — parts vanish in the js_v2 viewer).  Always emit two.
+        # collapses — parts vanish in the viewer).  Always emit two.
         f2 = [float(v) for v in root.HipairFloat2][:2]
         while len(f2) < 2:
             f2.append(0.0)
@@ -522,7 +521,7 @@ def export_text(doc, validate=True):
     out.append("")
     # The '#' comments quote object Labels, and a Label may hold a line break
     # (FreeCAD accepts any string): the comment would end there and the rest of
-    # the Label would be read as data tokens (#81).  No data line holds one.
+    # the Label would be read as data tokens.  No data line holds one.
     return "\n".join(ln.replace("\r", " ").replace("\n", " ") for ln in out)
 
 

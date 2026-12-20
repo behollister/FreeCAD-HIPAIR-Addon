@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# hipair/importer/seed.py — seed an empty HIPAIR assembly from scratch (#33).
+# hipair/importer/seed.py — seed an empty HIPAIR assembly from scratch.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude (glm-5.2 / Fable-class) and Claude Fable 5.
 #
@@ -8,12 +8,12 @@
 # mechanism can be designed entirely inside FreeCAD.  Reuses the importer's
 # own building blocks (_store_model_meta, _build_part, _slice_extrusion,
 # _store_dof, _rest_placement) so a seeded part is structurally identical to
-# an imported one — the Sketcher-edit + #28 loop-rebuild + Export Validate +
+# an imported one — the Sketcher-edit + loop-rebuild + Export Validate +
 # Show C-Space + export paths all work on it unmodified.
 #
-# Phase 1 (#33): New HIPAIR Assembly (the root + defaults) + Add HIPAIR Part
+# Phase 1: New HIPAIR Assembly (the root + defaults) + Add HIPAIR Part
 # (one single-slice part with an empty sketch the user draws in).
-# Phase 2 (#33): declare contact pairs (Add HIPAIR Pair… dock) + edit the
+# Phase 2: declare contact pairs (Add HIPAIR Pair… dock) + edit the
 # workspace bbox (Set Workspace BBox…), so a multi-part from-scratch assembly
 # drives Show C-Space and a round-trip export.
 
@@ -240,7 +240,7 @@ def create_part(doc, name, motion="rotate", origin=(0.0, 0.0),
 def create_sketch(doc, container, lb):
     """Create an empty Sketcher sketch at z=lb for the next slice of
     `container`, added to the container right away so it draws in the part's
-    assembled frame.  The user (or draw_loop) draws its boundary; the #28
+    assembled frame.  The user (or draw_loop) draws its boundary; the loop
     rebuild derives the loop bookkeeping on the next Export Validate / Show
     C-Space."""
     solid = _solid_of(container)
@@ -256,7 +256,7 @@ def create_sketch(doc, container, lb):
 def draw_loop(sketch, loop):
     """Append one boundary loop's edges (line/arc/circle) to the sketch and
     extend the sketch's round-trip bookkeeping exactly as the importer stamps
-    it: HipairLoopSizes/EdgeIdx/EdgeIn (which the #28 rebuild re-derives from
+    it: HipairLoopSizes/EdgeIdx/EdgeIn (which the loop rebuild re-derives from
     live geometry once the user edits the sketch) plus the circle seams and raw
     arc circles, which CANNOT be re-derived from geometry — the exporter needs
     them verbatim for round-trip parity.  Endpoints are welded closed first
@@ -359,7 +359,7 @@ def extrude_slice(doc, container, sketch, lb, ub):
         solid = ext
     elif old_solid.TypeId == "Part::Extrusion":
         # second slice: fuse and move the props.  The WHOLE feature chain
-        # stays inside the App::Part (#48): the old extrusion REMAINS a
+        # stays inside the App::Part: the old extrusion REMAINS a
         # member (the fuse links it — evicting it sent the link across the
         # GeoFeatureGroup boundary, flooding the Report View with "out of
         # the allowed scope" warnings on every recompute) and the new
@@ -374,7 +374,7 @@ def extrude_slice(doc, container, sketch, lb, ub):
         solid = fuse
     elif old_solid.TypeId == "Part::MultiFuse":
         old_solid.Shapes = list(old_solid.Shapes) + [ext]
-        container.addObject(ext)                       # keep in scope (#48)
+        container.addObject(ext)                       # keep in scope
         solid = old_solid
     else:
         raise SeedError("part solid is a %s, not an Extrusion/MultiFuse"
@@ -411,7 +411,7 @@ def add_part(doc, name, motion="rotate", origin=(0.0, 0.0), axis=(1.0, 0.0),
     the DOF (`HipairMotion`/`HipairOrigin`/`HipairAxis`) + `HipairSlices`
     stamped on the solid and the loop-bookkeeping placeholders on the sketch.
     The user then draws the boundary (lines + arcs, closed) in the sketch and
-    the #28 rebuild (on the next Export Validate or Show C-Space) derives the
+    the loop rebuild (on the next Export Validate or Show C-Space) derives the
     loop bookkeeping.
 
     Multi-slice parts (multiple extrusions in one part): pass `slices` — a
@@ -505,7 +505,7 @@ def add_part(doc, name, motion="rotate", origin=(0.0, 0.0), axis=(1.0, 0.0),
     return container, solid
 
 
-# ── add_slice (multi-slice GUI, #33) ─────────────────────────────────────────
+# ── add_slice (multi-slice GUI) ─────────────────────────────────────────
 #
 # The DOF props + HipairSlices live on the part's SOLID — the single
 # Part::Extrusion (one slice) or the Part::MultiFuse of all slice extrusions
@@ -565,9 +565,9 @@ def add_slice(doc, container, lb, ub, loops=None):
     replaced by a `Part::MultiFuse` of all slice extrusions, the DOF props +
     `HipairSlices` move to the fuse, and the fuse joins the `App::Part`
     container — with the slice extrusions and sketches kept as members too,
-    so no link leaves the GeoFeatureGroup scope (#48).  The new sketch is
+    so no link leaves the GeoFeatureGroup scope.  The new sketch is
     stamped with the (empty) loop-
-    bookkeeping placeholders so the #28 rebuild owns them once the user draws
+    bookkeeping placeholders so the loop rebuild owns them once the user draws
     its boundary.  Returns (sketch, extrusion, solid) — `solid` is the
     (possibly new) fused solid that carries `HipairSlices`.
 
@@ -600,7 +600,7 @@ def add_slice(doc, container, lb, ub, loops=None):
     if solid.TypeId == "Part::Extrusion":
         # one slice so far -> fuse it with the new slice, move the props over.
         # The old extrusion STAYS a container member and the new one joins
-        # (#48): every object a member links must share its GeoFeatureGroup,
+        #: every object a member links must share its GeoFeatureGroup,
         # or FreeCAD warns "out of the allowed scope" on each recompute.
         fuse = doc.addObject("Part::MultiFuse", "%s_solid" % safe)
         fuse.Shapes = [solid, ext]
@@ -611,14 +611,14 @@ def add_slice(doc, container, lb, ub, loops=None):
         new_solid = fuse
     elif solid.TypeId == "Part::MultiFuse":
         solid.Shapes = list(solid.Shapes) + [ext]
-        container.addObject(ext)                       # keep in scope (#48)
+        container.addObject(ext)                       # keep in scope
         new_solid = solid
     else:
         raise SeedError("part solid is a %s, not an Extrusion/MultiFuse"
                         % solid.TypeId)
 
     # the new slice's sketch was built by the import-path helper at document
-    # root — it must live in the container too (its extrusion links it, #48)
+    # root — it must live in the container too (its extrusion links it)
     try:
         if ext.Base is not None:
             container.addObject(ext.Base)

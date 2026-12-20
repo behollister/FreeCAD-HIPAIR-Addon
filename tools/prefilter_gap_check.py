@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Regression check for #72: buried faces larger than the old area prefilter.
+# Regression check: buried faces larger than the old area prefilter.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude (Opus 5.5, CSUDH profile).
 #
@@ -31,7 +31,7 @@ from hipair.shared import examples  # noqa: E402
 
 FIXTURE = os.path.join(_HERE, "test", "gear8_tau0.01.export.hip")
 FIXTURE_KEPT = 136
-# kept regions per corpus file, summed over pairs (2026-11-25, before #72)
+# kept regions per corpus file, summed over pairs (2026-11-25, before every face was probed)
 CORPUS_KEPT = {
     "3arc": 3, "3finger": 3, "6arc": 3, "bider3finger": 3, "camera": 69,
     "counter": 2, "doublerack": 5, "doublesector": 25, "dwellgear": 21,

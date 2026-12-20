@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-# hipair/cspace/cspace_check.py — exact c-space parity harness (importer #5 /
-# hipair #38).  (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
+# hipair/cspace/cspace_check.py — exact c-space parity harness.
+# (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude (glm-5.2 / Fable-class).
 #
 # For each hipair input file, verify the c-space the addon computes from the
@@ -381,7 +381,8 @@ def check_stale_doc():
 
 def run_sync(vendored_dir, source_dir):
     """Pure-python vendor-sync check: cspace_core/*.py must be byte-identical to
-    py_v2/shared/*.py.  Returns the failure count (0 = in sync)."""
+    the research copy of the port (py_v2/shared/*.py in the author's hipair
+    repository).  Returns the failure count (0 = in sync)."""
     import filecmp
     mods = ("point.py", "arrange.py", "region.py", "cs.py",
             "mtriangulate.py", "system.py")

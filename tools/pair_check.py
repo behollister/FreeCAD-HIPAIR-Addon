@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Headless Phase-2 check for the from-scratch assembly seeding (#33).
+# Headless Phase-2 check for the from-scratch assembly seeding.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude (glm-5.2 / Fable-class).
 #
@@ -100,7 +100,7 @@ def main():
           and _nfpairs(doc) == 1,
           "remove_pair dropped the second pair and decremented HipairNFPairs")
 
-    # validate (the #28 rebuild derives the loop bookkeeping for both sketches)
+    # validate (the loop rebuild derives the loop bookkeeping for both sketches)
     findings = validate.validate_document(doc)
     errors = [f for f in findings if f["severity"] == "error"]
     _log("validation findings: %d error(s), %d warning(s)" %

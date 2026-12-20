@@ -1,48 +1,50 @@
 # hipair configuration-space input — exported from FreeCAD
-# document 'rt_offset3arc' by the hipair importer addon (round-trip test,
-# importer issue #3 / hipair issue #36).
+# document 'rt_offset3arc' by the FreeCAD-HIPAIR-Addon
+# (validated round-trip export).
 #
 # How FreeCAD maps to hipair:
 #   App::Part container   -> one hipair part (Placement = its config c0)
 #   Sketcher sketch       -> one slice's boundary curves (z = slice lb)
 #   Part::Extrusion       -> the slice's lb..ub extent
 #   sketch line/arc/circle-> hipair line/arc features (exact, closed form)
+#   other sketch curves   -> line-segment SAMPLED at chordal-deflection tol=0.05
+#                            (Bezier/BSpline/...; the c-space is EXACT for the emitted polyline)
 #   'hipair' properties   -> everything geometry can't express: contact
 #                            pairs, motion code, in flags, raw colors ...
-# '#' comments are understood by the js_v2 and importer parsers
+# '#' comments are understood by this add-on's reader
 # (NOT by the original C++ parser — strip them for that).
 
 # header: type version nparts npairs nlinkages nfpairs
 1 1 2 1 0 0
 
-# ── part 0: FreeCAD container '3-arc-cam' (object __arc_cam) ──
+# ── part 0: FreeCAD container '3-arc-cam' (object _3_arc_cam) ──
 # name nslices  r g b a   p0..p6
 #   motion p0=3.0 (rotation about origin), origin (p1,p2) <- HipairOrigin,
 #   color <- HipairColor; p4/p5/p6 <- HipairPars (raw)
 3-arc-cam 1 255 0 0 5 3.0 0.0 0.0 -1.5707963267948966 -3.141592653589793 3.141592653589793 0.0
-# slice 0 <- Part::Extrusion '__arc_cam_slice0' (sketch '__arc_cam_slice0_sketch'): z 0.0 .. 1.0
+# slice 0 <- Part::Extrusion '_3_arc_cam_slice0' (sketch '_3_arc_cam_slice0_sketch'): z 0.0 .. 1.0
 # nboundaries lb ub
 1 0.0 1.0
-#   boundary 0 (outer boundary): sketch '__arc_cam_slice0_sketch' edges 0..2
+#   boundary 0 (outer boundary): sketch '_3_arc_cam_slice0_sketch' edges [0, 1, 2]
 1        # 1 segment group (offsets were expanded on import)
 3        # segments in this boundary
 # arc: CCW t -> h about o, radius r, in=1
-0 1 -8.881784197001252e-16 8.881784197001252e-16 -4.330127018922194 -7.499999999999998 1 4.330127018922194 -7.5 8.660254037844387 2.0943951023931957 3.141592653589793
+0 1 -8.881784197001252e-16 8.881784197001252e-16 -4.330127018922194 -7.5 1 4.330127018922194 -7.5 8.660254037844387 2.0943951023931957 3.1415926535897927
 # arc: CCW t -> h about o, radius r, in=1
-0 1 -4.330127018922194 -7.5 4.330127018922193 -7.500000000000002 1 0.0 0.0 8.660254037844387 -2.0943951023931957 -1.0471975511965979
+0 1 -4.330127018922194 -7.5 4.330127018922194 -7.5 1 0.0 0.0 8.660254037844387 -2.0943951023931957 -1.0471975511965979
 # arc: CCW t -> h about o, radius r, in=1
-0 1 4.330127018922194 -7.5 0.0 0.0 1 -4.330127018922194 -7.5 8.660254037844387 0.0 1.0471975511965976
+0 1 4.330127018922194 -7.5 -8.881784197001252e-16 8.881784197001252e-16 1 -4.330127018922194 -7.5 8.660254037844387 0.0 1.0471975511965976
 1 0.0    # 1 offset, 0.0 (no replication)
 
-# ── part 1: FreeCAD container '3-arc-follower' (object __arc_follower) ──
+# ── part 1: FreeCAD container '3-arc-follower' (object _3_arc_follower) ──
 # name nslices  r g b a   p0..p6
 #   motion p0=2.0 (translation along axis (0.0, 1.0)), origin (p1,p2) <- HipairOrigin,
 #   color <- HipairColor; p4/p5/p6 <- HipairPars (raw)
 3-arc-follower 1 0 255 0 10 2.0 0.0 0.0 0.0 -10.0 10.0 0.0
-# slice 0 <- Part::Extrusion '__arc_follower_slice0' (sketch '__arc_follower_slice0_sketch'): z 0.0 .. 1.0
+# slice 0 <- Part::Extrusion '_3_arc_follower_slice0' (sketch '_3_arc_follower_slice0_sketch'): z 0.0 .. 1.0
 # nboundaries lb ub
 2 0.0 1.0
-#   boundary 0 (outer boundary): sketch '__arc_follower_slice0_sketch' edges 0..3
+#   boundary 0 (outer boundary): sketch '_3_arc_follower_slice0_sketch' edges [0, 1, 2, 3]
 1        # 1 segment group (offsets were expanded on import)
 4        # segments in this boundary
 # line: t -> h, in=1
@@ -54,7 +56,7 @@
 # line: t -> h, in=1
 0 0 9.979260181457134 -5.380127019667252 9.979260181457134 5.380127019667252 1
 1 0.0    # 1 offset, 0.0 (no replication)
-#   boundary 1 (hole): sketch '__arc_follower_slice0_sketch' edges 4..7
+#   boundary 1 (hole): sketch '_3_arc_follower_slice0_sketch' edges [4, 5, 6, 7]
 1        # 1 segment group (offsets were expanded on import)
 4        # segments in this boundary
 # line: t -> h, in=0
@@ -78,7 +80,7 @@
 
 # initial configuration c0[i] — derived from each part's LIVE
 # Placement (move a part in FreeCAD and its c0 moves here)
-1.5699999999999998 0.0
+1.57 0.0
 # two trailing floats <- HipairModel.HipairFloat2 (kept verbatim)
 0.01 0.001
 # workspace bbox: xmin xmax ymin ymax <- HipairModel.HipairBBox

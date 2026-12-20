@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# hipair/importer/seed_dialog.py — the "Add HIPAIR Part" dialog (#33 Phase 1).
+# hipair/importer/seed_dialog.py — the "Add HIPAIR Part" dialog.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude (glm-5.2 / Fable-class).
 #
@@ -221,7 +221,7 @@ def show_bbox_dialog(current=None):
 class AddSliceDialog(QtGui.QDialog):
     """Pick a part + a z-range (lb, ub) for a new slice (a sketch at z=lb
     extruded lb->ub).  Used by Add HIPAIR Slice… to give a part multiple
-    extrusions (#33)."""
+    extrusions."""
 
     def __init__(self, parts, parent=None):
         super().__init__(parent)

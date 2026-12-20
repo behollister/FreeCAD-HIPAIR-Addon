@@ -1,15 +1,17 @@
 # hipair configuration-space input — exported from FreeCAD
-# document 'rt_reciprocating' by the hipair importer addon (round-trip test,
-# importer issue #3 / hipair issue #36).
+# document 'rt_reciprocating' by the FreeCAD-HIPAIR-Addon
+# (validated round-trip export).
 #
 # How FreeCAD maps to hipair:
 #   App::Part container   -> one hipair part (Placement = its config c0)
 #   Sketcher sketch       -> one slice's boundary curves (z = slice lb)
 #   Part::Extrusion       -> the slice's lb..ub extent
 #   sketch line/arc/circle-> hipair line/arc features (exact, closed form)
+#   other sketch curves   -> line-segment SAMPLED at chordal-deflection tol=0.05
+#                            (Bezier/BSpline/...; the c-space is EXACT for the emitted polyline)
 #   'hipair' properties   -> everything geometry can't express: contact
 #                            pairs, motion code, in flags, raw colors ...
-# '#' comments are understood by the js_v2 and importer parsers
+# '#' comments are understood by this add-on's reader
 # (NOT by the original C++ parser — strip them for that).
 
 # header: type version nparts npairs nlinkages nfpairs
@@ -23,25 +25,25 @@ gear-ratchet 1 0 255 0 122 3.0 0.0 0.0 0.01 -0.3 0.3 0.0
 # slice 0 <- Part::Extrusion 'gear_ratchet_slice0' (sketch 'gear_ratchet_slice0_sketch'): z 0.0 .. 1.0
 # nboundaries lb ub
 2 0.0 1.0
-#   boundary 0 (outer boundary): sketch 'gear_ratchet_slice0_sketch' edges 0..0
+#   boundary 0 (outer boundary): sketch 'gear_ratchet_slice0_sketch' edges [0]
 1        # 1 segment group (offsets were expanded on import)
 1        # segments in this boundary
 # full circle (t == h is the seam point), in=1
 0 1 102.0 0.0 102.0 0.0 1 0.0 0.0 102.0 -3.141592653589793 3.141592653589793
 1 0.0    # 1 offset, 0.0 (no replication)
-#   boundary 1 (hole): sketch 'gear_ratchet_slice0_sketch' edges 1..126
+#   boundary 1 (hole): sketch 'gear_ratchet_slice0_sketch' edges [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126]
 1        # 1 segment group (offsets were expanded on import)
 126        # segments in this boundary
 # line: t -> h, in=0
 0 0 -79.60246202923211 7.965427727665339 -96.9999968271543 0.010386372959121815 0
 # line: t -> h, in=0
-0 0 -96.9999968271543 0.010386372959121815 -80.0 9.797718192317006e-15 0
+0 0 -96.9999968271543 0.010386372959121815 -80.0 9.796850830579018e-15 0
 # line: t -> h, in=0
 0 0 -80.0 9.796850830579018e-15 -96.5190162021543 -9.647746043142053 0
 # line: t -> h, in=0
 0 0 -96.5190162021543 -9.647746043142053 -79.60246202923211 -7.965427727665323 0
 # line: t -> h, in=0
-0 0 -79.60246202923211 -7.965427727665323 -95.07878623111638 -19.209994824631366 0
+0 0 -79.60246202923211 -7.965427727665323 -95.07878623111638 -19.209994824631362 0
 # line: t -> h, in=0
 0 0 -95.07878623111638 -19.209994824631362 -78.4137990278835 -15.851691455951798 0
 # line: t -> h, in=0
@@ -97,7 +99,7 @@ gear-ratchet 1 0 255 0 122 3.0 0.0 0.0 0.01 -0.3 0.3 0.0
 # line: t -> h, in=0
 0 0 -7.259176171329907 -96.72798898797744 -5.978407486913977 -79.77630377449441 0
 # line: t -> h, in=0
-0 0 -5.978407486913977 -79.77630377449441 2.4078938748043326 -96.97010642168219 0
+0 0 -5.978407486913977 -79.77630377449441 2.4078938748043317 -96.97010642168219 0
 # line: t -> h, in=0
 0 0 2.4078938748043317 -96.97010642168219 1.9944553390457878 -79.9751345600653 0
 # line: t -> h, in=0
@@ -161,7 +163,7 @@ gear-ratchet 1 0 255 0 122 3.0 0.0 0.0 0.01 -0.3 0.3 0.0
 # line: t -> h, in=0
 0 0 96.87890047137492 -4.845424212813722 79.90055369751379 -3.9876708528558793 0
 # line: t -> h, in=0
-0 0 79.90055369751379 -3.9876708528558793 96.87993590729283 4.8246772890549146 0
+0 0 79.90055369751379 -3.9876708528558793 96.87993590729283 4.824677289054915 0
 # line: t -> h, in=0
 0 0 96.87993590729283 4.824677289054915 79.9005536975138 3.987670852855663 0
 # line: t -> h, in=0
@@ -225,7 +227,7 @@ gear-ratchet 1 0 255 0 122 3.0 0.0 0.0 0.01 -0.3 0.3 0.0
 # line: t -> h, in=0
 0 0 2.428660164179232 96.96958854275714 1.9944553390457913 79.9751345600653 0
 # line: t -> h, in=0
-0 0 1.9944553390457913 79.9751345600653 -7.238461510222418 96.72954133722394 0
+0 0 1.9944553390457913 79.9751345600653 -7.238461510222417 96.72954133722394 0
 # line: t -> h, in=0
 0 0 -7.238461510222417 96.72954133722394 -5.97840748691401 79.77630377449441 0
 # line: t -> h, in=0
@@ -294,7 +296,7 @@ two-tooth-slider 1 255 0 0 121 1.0 0.0 0.0 0.0 -12.0 12.0 0.0
 # slice 0 <- Part::Extrusion 'two_tooth_slider_slice0' (sketch 'two_tooth_slider_slice0_sketch'): z 0.0 .. 1.0
 # nboundaries lb ub
 1 0.0 1.0
-#   boundary 0 (outer boundary): sketch 'two_tooth_slider_slice0_sketch' edges 0..5
+#   boundary 0 (outer boundary): sketch 'two_tooth_slider_slice0_sketch' edges [0, 1, 2, 3, 4, 5]
 1        # 1 segment group (offsets were expanded on import)
 6        # segments in this boundary
 # line: t -> h, in=1
@@ -302,13 +304,13 @@ two-tooth-slider 1 255 0 0 121 1.0 0.0 0.0 0.0 -12.0 12.0 0.0
 # line: t -> h, in=1
 0 0 82.88 0.0 65.88 0.0 1
 # arc: CCW t -> h about o, radius r, in=1
-0 1 65.88 0.0 -65.04987191118975 10.425380776633762 1 0.0 0.0 65.88 0.0 2.98267657291413
+0 1 65.88 0.0 -65.04987191118975 10.425380776633759 1 0.0 0.0 65.88 0.0 2.98267657291413
 # line: t -> h, in=1
 0 0 -65.04987191118975 10.425380776633759 -82.88 0.0 1
 # line: t -> h, in=1
 0 0 -82.88 0.0 -65.88 0.0 1
 # arc: CCW t -> h about o, radius r, in=1
-0 1 -65.88 0.0 65.04987191118977 -10.425380776633764 1 0.0 0.0 65.88 3.141592653589793 -0.15891608067566332
+0 1 -65.88 0.0 65.04987191118975 -10.425380776633759 1 0.0 0.0 65.88 3.141592653589793 -0.15891608067566332
 1 0.0    # 1 offset, 0.0 (no replication)
 
 # contact pairs: ia ib acc  <- HipairModel.HipairPairs (embedded at
@@ -323,7 +325,7 @@ two-tooth-slider 1 255 0 0 121 1.0 0.0 0.0 0.0 -12.0 12.0 0.0
 
 # initial configuration c0[i] — derived from each part's LIVE
 # Placement (move a part in FreeCAD and its c0 moves here)
-0.14999999999999997 10.29
+0.15 10.29
 # two trailing floats <- HipairModel.HipairFloat2 (kept verbatim)
 0.01 0.001
 # workspace bbox: xmin xmax ymin ymax <- HipairModel.HipairBBox

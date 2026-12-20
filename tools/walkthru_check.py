@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Headless check for the from-scratch walk-through (#33): run the tour steps
+# Headless check for the from-scratch walk-through: run the tour steps
 # for a curated set of ex/ mechanisms (including multi-slice ones, which
 # exercise Add HIPAIR Slice…) and assert the result matches importing the file.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.

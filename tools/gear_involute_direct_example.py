@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # Two involute gears sampled DIRECTLY from the analytic involute -> exact
 # c-space, and a flank-fidelity comparison against the Gear-Workbench B-spline
-# path (#39 phase 1).  (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
+# path.  (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 #
 #   freecadcmd tools/gear_involute_direct_example.py
 #     HIPAIR_GEAR_TEETH=8,8  HIPAIR_GEAR_MODULE=3  HIPAIR_GEAR_OUT=/tmp/gears_direct.hip

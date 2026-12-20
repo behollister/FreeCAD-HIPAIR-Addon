@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Headless check for the kinematic-design-cycle walk-through (#53): build the
+# Headless check for the kinematic-design-cycle walk-through: build the
 # tour on the shipped filter.hip and assert every number its narration bakes
 # in — 5 parts / 3 pairs, per-pair free regions (5, 4, 5) nominal and
 # (6, 4, 5) blocked, the follower's trajectory swing (full station-to-station
@@ -102,7 +102,7 @@ def main():
         check(len(steps) == 9, "9 tour steps (got %d)" % len(steps))
 
         # chips: full note on the overview step, reminder on exactly the
-        # steps that compute a c-space (analysis, block, fix; #51).
+        # steps that compute a c-space (analysis, block, fix).
         for i, st in enumerate(steps):
             has_note = tour_panel.CSPACE_WARNINGS_NOTE in st.narration
             has_rem = tour_panel.CSPACE_WARNINGS_REMINDER in st.narration
@@ -116,7 +116,7 @@ def main():
             check(not re.search(r"fig(ure|\.)", st.narration, re.I),
                   "step %d names no book figure" % i)
 
-        # Back wiring (#53): users may back the design changes out to
+        # Back wiring: users may back the design changes out to
         # compare c-spaces — but never across the one-shot build.
         for i, st in enumerate(steps):
             check(bool(st.back_stop) == (i == STEP_BUILD),

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Headless round-trip parity check (importer issue #3 / hipair issue #36).
+# Headless round-trip parity check.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude (Fable 5).
 #
@@ -10,7 +10,7 @@
 #
 # With no args and no HIPAIR_EX, falls back to the baked-in sample set in
 # hipair/shared/examples.py (materialized to a temp dir) -- so the harness runs
-# on a standalone addon install with no parent ex/ (issue #26).
+# on a standalone addon install with no parent ex/.
 #
 # Options via environment (freecadcmd argv handling varies across versions, so
 # everything also works with no arguments at all):
@@ -41,8 +41,8 @@ def main():
         out_dir=os.environ.get("HIPAIR_RT_OUT"),
         verbose=os.environ.get("HIPAIR_RT_V") == "1")
 
-    # #81: part Labels that are not one hipair token still round-trip
-    sys.stdout.write("\npart names that are not one token (#81, %s)\n"
+    # Part Labels that are not one hipair token still round-trip
+    sys.stdout.write("\npart names that are not one token (%s)\n"
                      % os.path.basename(files[0]))
     for label, ok, note in roundtrip.label_roundtrip(files[0]):
         failures += 0 if ok else 1

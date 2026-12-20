@@ -1,15 +1,17 @@
 # hipair configuration-space input — exported from FreeCAD
-# document 'rt_ratchet' by the hipair importer addon (round-trip test,
-# importer issue #3 / hipair issue #36).
+# document 'rt_ratchet' by the FreeCAD-HIPAIR-Addon
+# (validated round-trip export).
 #
 # How FreeCAD maps to hipair:
 #   App::Part container   -> one hipair part (Placement = its config c0)
 #   Sketcher sketch       -> one slice's boundary curves (z = slice lb)
 #   Part::Extrusion       -> the slice's lb..ub extent
 #   sketch line/arc/circle-> hipair line/arc features (exact, closed form)
+#   other sketch curves   -> line-segment SAMPLED at chordal-deflection tol=0.05
+#                            (Bezier/BSpline/...; the c-space is EXACT for the emitted polyline)
 #   'hipair' properties   -> everything geometry can't express: contact
 #                            pairs, motion code, in flags, raw colors ...
-# '#' comments are understood by the js_v2 and importer parsers
+# '#' comments are understood by this add-on's reader
 # (NOT by the original C++ parser — strip them for that).
 
 # header: type version nparts npairs nlinkages nfpairs
@@ -23,7 +25,7 @@ sector-ratchet 1 255 0 0 10 3.0 0.0 0.0 0.0 -3.141592653589793 3.141592653589793
 # slice 0 <- Part::Extrusion 'sector_ratchet_slice0' (sketch 'sector_ratchet_slice0_sketch'): z 0.0 .. 1.0
 # nboundaries lb ub
 2 0.0 1.0
-#   boundary 0 (outer boundary): sketch 'sector_ratchet_slice0_sketch' edges 0..31
+#   boundary 0 (outer boundary): sketch 'sector_ratchet_slice0_sketch' edges [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
 1        # 1 segment group (offsets were expanded on import)
 32        # segments in this boundary
 # line: t -> h, in=1
@@ -33,7 +35,7 @@ sector-ratchet 1 255 0 0 10 3.0 0.0 0.0 0.0 -3.141592653589793 3.141592653589793
 # line: t -> h, in=1
 0 0 3.165047212234682 -0.9340641464123036 3.8144717982336176 -1.204078444487897 1
 # line: t -> h, in=1
-0 0 3.8144717982336176 -1.204078444487897 3.2815732124137575 0.34824838385257384 1
+0 0 3.8144717982336176 -1.204078444487897 3.2815732124137575 0.34824838385257373 1
 # line: t -> h, in=1
 0 0 3.2815732124137575 0.34824838385257373 3.984893293703008 0.34731173000748106 1
 # line: t -> h, in=1
@@ -49,7 +51,7 @@ sector-ratchet 1 255 0 0 10 3.0 0.0 0.0 0.0 -3.141592653589793 3.141592653589793
 # line: t -> h, in=1
 0 0 0.9340641464123038 3.165047212234682 1.2040784444878971 3.814471798233617 1
 # line: t -> h, in=1
-0 0 1.2040784444878971 3.814471798233617 -0.3482483838525736 3.2815732124137575 1
+0 0 1.2040784444878971 3.814471798233617 -0.34824838385257373 3.2815732124137575 1
 # line: t -> h, in=1
 0 0 -0.34824838385257373 3.2815732124137575 -0.34731173000748106 3.984893293703008 1
 # line: t -> h, in=1
@@ -61,7 +63,7 @@ sector-ratchet 1 255 0 0 10 3.0 0.0 0.0 0.0 -3.141592653589793 3.141592653589793
 # line: t -> h, in=1
 0 0 -2.5666714652173015 2.0741738776984806 -3.0633315497561147 2.572158590808273 1
 # line: t -> h, in=1
-0 0 -3.0633315497561147 2.572158590808273 -3.165047212234682 0.9340641464123038 1
+0 0 -3.0633315497561147 2.572158590808273 -3.165047212234682 0.934064146412304 1
 # line: t -> h, in=1
 0 0 -3.165047212234682 0.934064146412304 -3.814471798233617 1.2040784444878976 1
 # line: t -> h, in=1
@@ -77,7 +79,7 @@ sector-ratchet 1 255 0 0 10 3.0 0.0 0.0 0.0 -3.141592653589793 3.141592653589793
 # line: t -> h, in=1
 0 0 -2.0741738776984815 -2.5666714652173 -2.572158590808273 -3.0633315497561147 1
 # line: t -> h, in=1
-0 0 -2.572158590808273 -3.0633315497561147 -0.9340641464123043 -3.165047212234682 1
+0 0 -2.572158590808273 -3.0633315497561147 -0.9340641464123042 -3.165047212234682 1
 # line: t -> h, in=1
 0 0 -0.9340641464123042 -3.165047212234682 -1.2040784444878958 -3.8144717982336176 1
 # line: t -> h, in=1
@@ -91,7 +93,7 @@ sector-ratchet 1 255 0 0 10 3.0 0.0 0.0 0.0 -3.141592653589793 3.141592653589793
 # line: t -> h, in=1
 0 0 1.8458268419978971 -3.5486509083537747 2.5666714652173015 -2.07417387769848 1
 1 0.0    # 1 offset, 0.0 (no replication)
-#   boundary 1 (hole): sketch 'sector_ratchet_slice0_sketch' edges 32..32
+#   boundary 1 (hole): sketch 'sector_ratchet_slice0_sketch' edges [32]
 1        # 1 segment group (offsets were expanded on import)
 1        # segments in this boundary
 # full circle (t == h is the seam point), in=0
@@ -106,7 +108,7 @@ ratchet 1 0 255 0 5 3.0 6.3 3.6 0.0 -3.141592653589793 3.141592653589793 0.0
 # slice 0 <- Part::Extrusion 'ratchet_slice0' (sketch 'ratchet_slice0_sketch'): z 0.0 .. 1.0
 # nboundaries lb ub
 2 0.0 1.0
-#   boundary 0 (outer boundary): sketch 'ratchet_slice0_sketch' edges 0..3
+#   boundary 0 (outer boundary): sketch 'ratchet_slice0_sketch' edges [0, 1, 2, 3]
 1        # 1 segment group (offsets were expanded on import)
 4        # segments in this boundary
 # line: t -> h, in=1
@@ -118,7 +120,7 @@ ratchet 1 0 255 0 5 3.0 6.3 3.6 0.0 -3.141592653589793 3.141592653589793 0.0
 # line: t -> h, in=1
 0 0 -5.25107479095459 -0.3499999940395355 0.3499999940395355 -0.3499999940395355 1
 1 0.0    # 1 offset, 0.0 (no replication)
-#   boundary 1 (hole): sketch 'ratchet_slice0_sketch' edges 4..4
+#   boundary 1 (hole): sketch 'ratchet_slice0_sketch' edges [4]
 1        # 1 segment group (offsets were expanded on import)
 1        # segments in this boundary
 # full circle (t == h is the seam point), in=0
@@ -136,7 +138,7 @@ ratchet 1 0 255 0 5 3.0 6.3 3.6 0.0 -3.141592653589793 3.141592653589793 0.0
 
 # initial configuration c0[i] — derived from each part's LIVE
 # Placement (move a part in FreeCAD and its c0 moves here)
-0.59 -0.05999999999999999
+0.5900000000000001 -0.06
 # two trailing floats <- HipairModel.HipairFloat2 (kept verbatim)
 0.01 0.001
 # workspace bbox: xmin xmax ymin ymax <- HipairModel.HipairBBox

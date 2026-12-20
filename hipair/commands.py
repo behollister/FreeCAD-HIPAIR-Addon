@@ -147,7 +147,7 @@ class ImportHipairCommand:
 
 
 class ExportValidateCommand:
-    """Validate the active document for hipair export (issue #4 / hipair #37):
+    """Validate the active document for hipair export:
     report, per object, every change that will not translate to a hipair file
     (unsupported sketch geometry, stale loop bookkeeping, open boundaries,
     moved slice planes, tapered extrusions, DOF-inconsistent placements, …).
@@ -224,8 +224,7 @@ class ExportValidateCommand:
 
 
 class ShowCSpaceCommand:
-    """Show the configuration space of the active document's part pairs (hipair
-    issue #38 / importer #5).  Opens a dock panel plotting, per pair, the EXACT
+    """Show the configuration space of the active document's part pairs.  Opens a dock panel plotting, per pair, the EXACT
     c-space as hipair itself displays it: the free (apart) Regions filled and
     bounded by the contact curves (the planar arrangement of the contact
     polylines — no grid sampling), with the current modeled configuration as a
@@ -259,7 +258,7 @@ class ShowCSpaceCommand:
             # Pop the c-space dock up IMMEDIATELY showing "Loading…", then let
             # the panel compute — the compute blocks the GUI thread for seconds
             # on many-pair mechanisms (camera.hip ~3.8s), so showing the dock
-            # first gives an instant response instead of a frozen UI (#20).  A
+            # first gives an instant response instead of a frozen UI.  A
             # compute error surfaces in the panel's status line + the console.
             cspace_panel.show_cspace_dock(doc)
         except Exception as e:
@@ -267,7 +266,7 @@ class ShowCSpaceCommand:
 
 
 class HelpCommand:
-    """Open the in-addon help panel (issue #30): orientation for new users,
+    """Open the in-addon help panel: orientation for new users,
     covering all three commands, the Sketcher-edit workflow, c-space controls,
     and a quick-reference table."""
 
@@ -297,7 +296,7 @@ class HelpCommand:
 
 
 class NewAssemblyCommand:
-    """Seed an empty HIPAIR assembly in the active document (#33 Phase 1):
+    """Seed an empty HIPAIR assembly in the active document:
     create the HipairModel root with default header + bbox + empty parts/pairs,
     ready to build up with Add HIPAIR Part."""
 
@@ -329,7 +328,7 @@ class NewAssemblyCommand:
 
 
 class AddPartCommand:
-    """Add a single-slice part to the active HIPAIR assembly (#33 Phase 1):
+    """Add a single-slice part to the active HIPAIR assembly:
     a container + an empty Sketcher sketch (the user draws the boundary) +
     an extrusion + the DOF properties, appended to HipairParts."""
 
@@ -367,8 +366,7 @@ class AddPartCommand:
 
 
 class AddPairCommand:
-    """Open the HIPAIR Pairs dock to declare / delete contact pairs (#33
-    Phase 2).  The dock lists root.HipairPairs and Add/Delete drive
+    """Open the HIPAIR Pairs dock to declare / delete contact pairs.  The dock lists root.HipairPairs and Add/Delete drive
     seed.add_pair / seed.remove_pair (which keep HipairNFPairs in sync)."""
 
     def GetResources(self):
@@ -398,7 +396,7 @@ class AddPairCommand:
 
 
 class SetBBoxCommand:
-    """Edit the workspace bbox on the HipairModel root (#33 Phase 2)."""
+    """Edit the workspace bbox on the HipairModel root."""
 
     def GetResources(self):
         return {
@@ -439,7 +437,7 @@ class SetBBoxCommand:
 
 
 class SetMotionCommand:
-    """Edit the motion program on the HipairModel root (#62): the driven parts,
+    """Edit the motion program on the HipairModel root: the driven parts,
     their velocities, and the span duration that System.simulate drives into the
     c-space trajectory.  Minimal single-span editor; c0 (the start) stays the
     parts' placements."""
@@ -556,7 +554,7 @@ class SetSamplingCommand:
 
 class AddSliceCommand:
     """Add a slice (a sketch + extrusion) to an existing part so it can hold
-    multiple extrusions (#33).  Fuses via Part::MultiFuse when the part grows
+    multiple extrusions.  Fuses via Part::MultiFuse when the part grows
     past one slice, transferring the DOF props + HipairSlices to the fuse."""
 
     def GetResources(self):
@@ -600,8 +598,8 @@ class AddSliceCommand:
 
 
 class WalkthruCommand:
-    """Open a guided walk-through (#33/#38) — the addon counterpart of the
-    js_v2 tour.  The picker's first entry is the intro demo: build 3arc in
+    """Open a guided walk-through — the addon counterpart of the
+    JavaScript HIPAIR viewer's guided tour.  The picker's first entry is the intro demo: build 3arc in
     one step, show its c-space, change one cam arc's radius, and recompute —
     the why-c-space payoff for new users.  The remaining entries recreate a
     built-in sample mechanism from scratch: New Assembly, then each part's substeps
@@ -725,7 +723,7 @@ class WalkthruCommand:
                                                                  name=name)
                 title = "Start here: the kinematic design loop (%s)" % name
                 # Back is allowed so the design changes can be backed out and
-                # the c-spaces compared (#53); the one-shot build step is a
+                # the c-spaces compared; the one-shot build step is a
                 # back_stop barrier — undoing IT under an open c-space panel
                 # is the unsafe case the intro demo disables Back for.
                 allow_back = True

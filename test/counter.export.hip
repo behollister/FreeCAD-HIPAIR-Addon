@@ -1,15 +1,17 @@
 # hipair configuration-space input — exported from FreeCAD
-# document 'rt_counter' by the hipair importer addon (round-trip test,
-# importer issue #3 / hipair issue #36).
+# document 'rt_counter' by the FreeCAD-HIPAIR-Addon
+# (validated round-trip export).
 #
 # How FreeCAD maps to hipair:
 #   App::Part container   -> one hipair part (Placement = its config c0)
 #   Sketcher sketch       -> one slice's boundary curves (z = slice lb)
 #   Part::Extrusion       -> the slice's lb..ub extent
 #   sketch line/arc/circle-> hipair line/arc features (exact, closed form)
+#   other sketch curves   -> line-segment SAMPLED at chordal-deflection tol=0.05
+#                            (Bezier/BSpline/...; the c-space is EXACT for the emitted polyline)
 #   'hipair' properties   -> everything geometry can't express: contact
 #                            pairs, motion code, in flags, raw colors ...
-# '#' comments are understood by the js_v2 and importer parsers
+# '#' comments are understood by this add-on's reader
 # (NOT by the original C++ parser — strip them for that).
 
 # header: type version nparts npairs nlinkages nfpairs
@@ -23,11 +25,11 @@ mutilated-pinion 1 255 0 0 102 3.0 -118.5 -118.5 -0.62 -3.141592653589793 3.1415
 # slice 0 <- Part::Extrusion 'mutilated_pinion_slice0' (sketch 'mutilated_pinion_slice0_sketch'): z 0.0 .. 1.0
 # nboundaries lb ub
 2 0.0 1.0
-#   boundary 0 (outer boundary): sketch 'mutilated_pinion_slice0_sketch' edges 0..5
+#   boundary 0 (outer boundary): sketch 'mutilated_pinion_slice0_sketch' edges [0, 1, 2, 3, 4, 5]
 1        # 1 segment group (offsets were expanded on import)
 6        # segments in this boundary
 # arc: CCW t -> h about o, radius r, in=1
-0 1 -2.749999999999997 32.383444844549814 2.750000000000009 32.383444844549814 1 0.0 0.0 32.5 1.6555130091424655 1.4860796444473274
+0 1 -2.749999999999997 32.383444844549814 2.750000000000001 32.383444844549814 1 0.0 0.0 32.5 1.6555130091424655 1.4860796444473274
 # line: t -> h, in=1
 0 0 2.750000000000001 32.383444844549814 3.0 35.7 1
 # line: t -> h, in=1
@@ -39,7 +41,7 @@ mutilated-pinion 1 255 0 0 102 3.0 -118.5 -118.5 -0.62 -3.141592653589793 3.1415
 # line: t -> h, in=1
 0 0 -3.0 35.7 -2.749999999999997 32.383444844549814 1
 1 0.0    # 1 offset, 0.0 (no replication)
-#   boundary 1 (hole): sketch 'mutilated_pinion_slice0_sketch' edges 6..6
+#   boundary 1 (hole): sketch 'mutilated_pinion_slice0_sketch' edges [6]
 1        # 1 segment group (offsets were expanded on import)
 1        # segments in this boundary
 # full circle (t == h is the seam point), in=0
@@ -54,11 +56,11 @@ rectangular-gear 1 0 255 0 101 3.0 0.0 0.0 0.01 -3.141592653589793 3.14159265358
 # slice 0 <- Part::Extrusion 'rectangular_gear_slice0' (sketch 'rectangular_gear_slice0_sketch'): z 0.0 .. 1.0
 # nboundaries lb ub
 2 0.0 1.0
-#   boundary 0 (outer boundary): sketch 'rectangular_gear_slice0_sketch' edges 0..251
+#   boundary 0 (outer boundary): sketch 'rectangular_gear_slice0_sketch' edges [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251]
 1        # 1 segment group (offsets were expanded on import)
 252        # segments in this boundary
 # line: t -> h, in=1
-0 0 120.95 0.0 129.95726392599818 3.3330995887395156 1
+0 0 120.95 0.0 129.95726392599818 3.333099588739516 1
 # line: t -> h, in=1
 0 0 129.95726392599818 3.333099588739516 129.88937347539874 5.361964021548522 1
 # line: t -> h, in=1
@@ -562,7 +564,7 @@ rectangular-gear 1 0 255 0 101 3.0 0.0 0.0 0.01 -3.141592653589793 3.14159265358
 # line: t -> h, in=1
 0 0 120.88481153710552 -3.970496145128731 120.95 0.0 1
 1 0.0    # 1 offset, 0.0 (no replication)
-#   boundary 1 (hole): sketch 'rectangular_gear_slice0_sketch' edges 252..252
+#   boundary 1 (hole): sketch 'rectangular_gear_slice0_sketch' edges [252]
 1        # 1 segment group (offsets were expanded on import)
 1        # segments in this boundary
 # full circle (t == h is the seam point), in=0
@@ -577,7 +579,7 @@ anti-reverse-pawl 1 0 0 255 103 3.0 0.0 -151.0 0.0 -3.141592653589793 3.14159265
 # slice 0 <- Part::Extrusion 'anti_reverse_pawl_slice0' (sketch 'anti_reverse_pawl_slice0_sketch'): z 0.0 .. 1.0
 # nboundaries lb ub
 1 0.0 1.0
-#   boundary 0 (outer boundary): sketch 'anti_reverse_pawl_slice0_sketch' edges 0..8
+#   boundary 0 (outer boundary): sketch 'anti_reverse_pawl_slice0_sketch' edges [0, 1, 2, 3, 4, 5, 6, 7, 8]
 1        # 1 segment group (offsets were expanded on import)
 9        # segments in this boundary
 # arc: CCW t -> h about o, radius r, in=0
@@ -608,7 +610,7 @@ frame 1 0 0 0 104 1.0 0.0 0.0 0.0 -1.0 1.0 0.0
 # slice 0 <- Part::Extrusion 'frame_slice0' (sketch 'frame_slice0_sketch'): z 0.0 .. 1.0
 # nboundaries lb ub
 1 0.0 1.0
-#   boundary 0 (outer boundary): sketch 'frame_slice0_sketch' edges 0..3
+#   boundary 0 (outer boundary): sketch 'frame_slice0_sketch' edges [0, 1, 2, 3]
 1        # 1 segment group (offsets were expanded on import)
 4        # segments in this boundary
 # line: t -> h, in=1

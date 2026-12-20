@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # hipair/exporter/loops.py — rebuild the hipair loop bookkeeping from the live
-# sketch geometry (#28).  (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
+# sketch geometry.  (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude (claude-fable-5).
 #
 # The importer stamps each slice sketch with HipairLoopSizes / HipairEdgeIdx /
@@ -63,7 +63,7 @@ _sampling = None
 
 
 def _samp():
-    """Lazily import the curve-sampling service (#39)."""
+    """Lazily import the curve-sampling service."""
     global _sampling
     if _sampling is None:
         try:
@@ -94,7 +94,7 @@ def _kind(g):
         # ArcOfCircle also reports a Circle attribute; a FULL circle has no
         # StartPoint of its own
         return "circle" if not hasattr(g, "StartPoint") else "arc"
-    if _samp().is_sampleable(g):                  # Bezier/BSpline/... -> sampled (#39)
+    if _samp().is_sampleable(g):                  # Bezier/BSpline/... -> sampled
         return "curve"
     return None
 
@@ -243,7 +243,7 @@ def _discretize(geoms, loop, n=24):
             seg = [(c[0] + r * math.cos(a0 + (a1 - a0) * i / n),
                     c[1] + r * math.sin(a0 + (a1 - a0) * i / n))
                    for i in range(n + 1)]
-        else:                                    # non-native curve (#39)
+        else:                                    # non-native curve
             seg = _sample_poly(g, n)
         if flipped:
             seg = list(reversed(seg))
@@ -274,7 +274,7 @@ def _derive_in(geoms, gi, in_material, eps):
         mx, my = 0.5 * (tx + hx), 0.5 * (ty + hy)
         dl = math.hypot(hx - tx, hy - ty) or 1.0
         nx, ny = (hy - ty) / dl, (tx - hx) / dl   # in=1: t->h rotated -90°
-    elif k == "curve":                            # non-native curve (#39)
+    elif k == "curve":                            # non-native curve
         poly = _sample_poly(g)
         m = len(poly) // 2
         mx, my = poly[m]
@@ -311,7 +311,7 @@ def rebuild(sketch):
     """Re-derive HipairLoopSizes / HipairEdgeIdx / HipairEdgeIn (+ the
     HipairLoopOrder emission order) from the live geometry and write them back
     to the sketch, translating Sketcher edits into the model document's hipair
-    data (#28).  Drops the parity caches.  Returns True on success."""
+    data.  Drops the parity caches.  Returns True on success."""
     geoms = sketch.Geometry
     for i, g in enumerate(geoms):
         if _kind(g) is None or _is_construction(sketch, i, g):
@@ -393,7 +393,7 @@ def rebuild_if_stale(sketch):
 def rebuild_document(doc):
     """rebuild_if_stale over every hipair slice sketch in the document.
     Called by the exporter before validation, so Sketcher edits are folded
-    into the embedded hipair data ahead of the checks (#28)."""
+    into the embedded hipair data ahead of the checks."""
     changed = []
     for obj in doc.Objects:
         if obj.TypeId != "Sketcher::SketchObject":

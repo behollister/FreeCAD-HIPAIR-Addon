@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Headless regression for hipair #47: a ROTATING part whose boundary includes an
+# Headless regression: a ROTATING part whose boundary includes an
 # arc concentric with its rotation axis (a pin/lantern gear's hub circle) used to
 # divide by zero in the rotate-arc contact core (cs.py rarp_endpoints ->
 # circle_intersections, denominator 2*r1*d with d == 0).  The core now skips the

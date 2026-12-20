@@ -1,15 +1,17 @@
 # hipair configuration-space input — exported from FreeCAD
-# document 'rt_geneva' by the hipair importer addon (round-trip test,
-# importer issue #3 / hipair issue #36).
+# document 'rt_geneva' by the FreeCAD-HIPAIR-Addon
+# (validated round-trip export).
 #
 # How FreeCAD maps to hipair:
 #   App::Part container   -> one hipair part (Placement = its config c0)
 #   Sketcher sketch       -> one slice's boundary curves (z = slice lb)
 #   Part::Extrusion       -> the slice's lb..ub extent
 #   sketch line/arc/circle-> hipair line/arc features (exact, closed form)
+#   other sketch curves   -> line-segment SAMPLED at chordal-deflection tol=0.05
+#                            (Bezier/BSpline/...; the c-space is EXACT for the emitted polyline)
 #   'hipair' properties   -> everything geometry can't express: contact
 #                            pairs, motion code, in flags, raw colors ...
-# '#' comments are understood by the js_v2 and importer parsers
+# '#' comments are understood by this add-on's reader
 # (NOT by the original C++ parser — strip them for that).
 
 # header: type version nparts npairs nlinkages nfpairs
@@ -23,7 +25,7 @@ geneva-driver 3 255 0 0 102 3.0 8.0 0.0 0.0 -3.141592653589793 3.141592653589793
 # slice 0 <- Part::Extrusion 'geneva_driver_slice0' (sketch 'geneva_driver_slice0_sketch'): z 0.0 .. 1.0
 # nboundaries lb ub
 1 0.0 1.0
-#   boundary 0 (outer boundary): sketch 'geneva_driver_slice0_sketch' edges 0..0
+#   boundary 0 (outer boundary): sketch 'geneva_driver_slice0_sketch' edges [0]
 1        # 1 segment group (offsets were expanded on import)
 1        # segments in this boundary
 # full circle (t == h is the seam point), in=1
@@ -32,13 +34,13 @@ geneva-driver 3 255 0 0 102 3.0 8.0 0.0 0.0 -3.141592653589793 3.141592653589793
 # slice 1 <- Part::Extrusion 'geneva_driver_slice1' (sketch 'geneva_driver_slice1_sketch'): z 0.0 .. 1.0
 # nboundaries lb ub
 1 0.0 1.0
-#   boundary 0 (outer boundary): sketch 'geneva_driver_slice1_sketch' edges 0..3
+#   boundary 0 (outer boundary): sketch 'geneva_driver_slice1_sketch' edges [0, 1, 2, 3]
 1        # 1 segment group (offsets were expanded on import)
 4        # segments in this boundary
 # line: t -> h, in=1
-0 0 -2.8199767466018537 -2.2377958937265316 -3.603303641409 -2.859405880673165 1
+0 0 -2.8199767466018537 -2.2377958937265316 -3.6033036414089987 -2.859405880673164 1
 # arc: CCW t -> h about o, radius r, in=1
-0 1 -3.6033036414089987 -2.859405880673164 -3.603303641409001 2.8594058806731653 1 0.0 0.0 4.599999904632568 -2.4707963029530386 2.4707963029530386
+0 1 -3.6033036414089987 -2.859405880673164 -3.603303641409 2.859405880673165 1 0.0 0.0 4.599999904632568 -2.4707963029530386 2.4707963029530386
 # line: t -> h, in=1
 0 0 -3.603303641409 2.859405880673165 -2.8199767466018537 2.2377958937265316 1
 # arc: CCW t -> h about o, radius r, in=0
@@ -47,7 +49,7 @@ geneva-driver 3 255 0 0 102 3.0 8.0 0.0 0.0 -3.141592653589793 3.141592653589793
 # slice 2 <- Part::Extrusion 'geneva_driver_slice2' (sketch 'geneva_driver_slice2_sketch'): z 0.0 .. 1.0
 # nboundaries lb ub
 1 0.0 1.0
-#   boundary 0 (outer boundary): sketch 'geneva_driver_slice2_sketch' edges 0..0
+#   boundary 0 (outer boundary): sketch 'geneva_driver_slice2_sketch' edges [0]
 1        # 1 segment group (offsets were expanded on import)
 1        # segments in this boundary
 # full circle (t == h is the seam point), in=1
@@ -62,7 +64,7 @@ geneva-cam 1 0 255 0 101 3.0 0.0 0.0 0.0 -3.141592653589793 3.141592653589793 0.
 # slice 0 <- Part::Extrusion 'geneva_cam_slice0' (sketch 'geneva_cam_slice0_sketch'): z 0.0 .. 1.0
 # nboundaries lb ub
 2 0.0 1.0
-#   boundary 0 (outer boundary): sketch 'geneva_cam_slice0_sketch' edges 0..23
+#   boundary 0 (outer boundary): sketch 'geneva_cam_slice0_sketch' edges [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
 1        # 1 segment group (offsets were expanded on import)
 24        # segments in this boundary
 # line: t -> h, in=1
@@ -74,7 +76,7 @@ geneva-cam 1 0 255 0 101 3.0 0.0 0.0 0.0 -3.141592653589793 3.141592653589793 0.
 # line: t -> h, in=1
 0 0 6.0 0.5 5.958477020263672 0.9982729554176331 1
 # arc: CCW t -> h about o, radius r, in=0
-0 1 0.9982729227985425 5.958477245596342 5.958477020263672 0.9982729554176331 0 5.656854249492381 5.65685424949238 4.66833550735155 3.076937222295613 -1.506140943216722
+0 1 0.9982729227985425 5.958477245596342 5.958477020263673 0.9982729554176331 0 5.656854249492381 5.65685424949238 4.66833550735155 3.076937222295613 -1.5061409432167219
 # line: t -> h, in=1
 0 0 0.9982729227985425 5.958477245596342 0.5000000306021473 5.999999960581349 1
 # line: t -> h, in=1
@@ -110,11 +112,11 @@ geneva-cam 1 0 255 0 101 3.0 0.0 0.0 0.0 -3.141592653589793 3.141592653589793 0.
 # line: t -> h, in=1
 0 0 0.4999999999999989 -6.0 0.998272955417632 -5.958477020263672 1
 # arc: CCW t -> h about o, radius r, in=0
-0 1 5.958477245596342 -0.9982729227985434 0.9982729554176313 -5.958477020263672 0 5.656854249492379 -5.6568542494923815 4.66833550735155 1.5061408955007165 -3.076937270011619
+0 1 5.958477245596342 -0.9982729227985434 0.9982729554176313 -5.958477020263671 0 5.656854249492379 -5.6568542494923815 4.66833550735155 1.5061408955007165 -3.0769372700116193
 # line: t -> h, in=1
 0 0 5.958477245596342 -0.9982729227985436 6.0 -0.5 1
 1 0.0    # 1 offset, 0.0 (no replication)
-#   boundary 1 (hole): sketch 'geneva_cam_slice0_sketch' edges 24..24
+#   boundary 1 (hole): sketch 'geneva_cam_slice0_sketch' edges [24]
 1        # 1 segment group (offsets were expanded on import)
 1        # segments in this boundary
 # full circle (t == h is the seam point), in=0

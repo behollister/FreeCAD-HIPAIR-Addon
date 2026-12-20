@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# hipair/guide/design_cycle.py — the "kinematic design cycle" walk-through (#53).
+# hipair/guide/design_cycle.py — the "kinematic design cycle" walk-through.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude Fable 5.
 #
@@ -16,7 +16,7 @@
 # user-facing text cites the sources but never names the book's figures) and
 # verbally; the tour builds the sample live, computes the real partition,
 # then performs the scenario's punchline as two scripted design changes on
-# the driver (like the #38 intro demo's profile edits): grow the pin past
+# the driver (like the intro demo's profile edits): grow the pin past
 # the slot's half-width — the driving transition pinches out of free space
 # and the mechanism BLOCKS (the trajectory collapses to the play) — then
 # revise it back under, restoring the function: one full synthesis turn.
@@ -154,7 +154,7 @@ def _show_cspace(doc):
 
 def _zoom_pin(doc, out=2):
     """Frame the drive-pin region in the 3-D view so the geometry change is
-    clearly visible (#53, Brad): fit the view to the pin's sketch (keeping
+    clearly visible (Brad): fit the view to the pin's sketch (keeping
     the user's orientation), then back off `out` zoom steps — 2 keeps the
     follower's slot in frame for context, 1 is the CLOSE-UP used while the
     pin visibly changes.  GUI-only no-op headlessly."""

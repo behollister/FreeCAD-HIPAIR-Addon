@@ -2,7 +2,7 @@
 # FreeCAD -> hipair importer: basic UI (file select + hipair-file stats).
 # (c) 2025 Brad Eric Hollister.  LGPL-2.1-or-later.
 #
-# Basic-UI blockout (hipair issue #31): pick a hipair file and report stats
+# Basic-UI blockout: pick a hipair file and report stats
 # (line/token counts, parts, contact pairs, animation/motions, bounding box)
 # BEFORE any assembly geometry is built (geometry is a later issue).
 #
@@ -78,7 +78,7 @@ def show_stats_dock(title, stats_text):
 
 def prepare_load_doc(filename, preferred_doc=None, base_name=None):
     """Decide which document to load `filename` into, PROMPTING before any
-    destructive replace (issue #5 follow-up: loading a hipair file on top of a
+    destructive replace (loading a hipair file on top of a
     prior assembly in the same document).
 
     Returns the document to build into, or None if the user canceled.
@@ -169,7 +169,7 @@ class HipairImportPanel(object):
         row.addWidget(self.path_label, 1)
         layout.addLayout(row)
 
-        # Sample dropdown: the baked-in hipair example inputs (issue #26) --
+        # Sample dropdown: the baked-in hipair example inputs --
         # lets a user pick a sample to import without browsing for a file.
         # The list is the 25 tracked ex/*.hip baked into hipair/shared/examples.py.
         sample_row = QtGui.QHBoxLayout()
@@ -227,7 +227,7 @@ class HipairImportPanel(object):
             self.stats_view.setPlainText("Could not read file:\n%s" % e)
 
     def on_sample(self, index):
-        """Load a baked-in sample from the dropdown (issue #26).  Index 0 is
+        """Load a baked-in sample from the dropdown.  Index 0 is
         the blank '— none —' entry and clears any selection."""
         if index <= 0:
             return                          # blank entry: nothing to do

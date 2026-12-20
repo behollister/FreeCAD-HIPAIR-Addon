@@ -6,8 +6,8 @@ repo's ex/*.hip inputs.
 The addon ships as a standalone FreeCAD package and cannot rely on the parent
 hipair repo's ex/ directory being present (it is only there when checked out as
 the freecad/addon submodule).  So the 25 tracked example inputs are baked into
-hipair/shared/examples.py, mirroring the js_v2 pattern (js_v2/tools/gen-examples.mjs
--> js_v2/shared/examples.js).  This script is the single source of that file: it
+hipair/shared/examples.py, mirroring the JavaScript viewer's pattern (its
+gen-examples.mjs -> examples.js).  This script is the single source of that file: it
 reads every top-level *.hip in ex/ (ex/orig and any extension-less WIP scratch
 files are skipped), sorts them, and writes each one's verbatim text as a Python
 string literal.  Run it whenever the ex/ inputs change.
@@ -38,7 +38,7 @@ _HEADER = '''# -*- coding: utf-8 -*-
 Generated from the parent repo's ex/*.hip by tools/gen_examples.py -- DO NOT
 EDIT BY HAND.  The 25 tracked top-level example inputs are embedded verbatim so
 the addon is usable without the parent hipair repo's ex/ directory (e.g. a
-standalone FreeCAD Addon Manager install).  Mirrors js_v2/shared/examples.js.
+standalone FreeCAD Addon Manager install).  Mirrors the JavaScript viewer's examples.js.
 
 The example mechanisms come from the HIPAIR distribution by Elisha Sacks and
 Leo Joskowicz (https://www.cs.purdue.edu/archives/2008/eps/hipair.html) and are
@@ -101,7 +101,7 @@ def materialize(dir=None):
 def path_for(name):
     """Return the cached temp .hip path for sample `name`, materializing first.
 
-    Convenience for the Import dialog's sample dropdown (issue #26): the chosen
+    Convenience for the Import dialog's sample dropdown: the chosen
     sample is written to the shared temp dir and its path returned so the rest
     of the import flow (which expects a file path) works unchanged.
     """

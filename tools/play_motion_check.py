@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Headless check for c-space trajectory playback (#27).
+# Headless check for c-space trajectory playback.
 # (c) 2026 Brad Eric Hollister.  LGPL-2.1-or-later.
 # Co-authored with Claude (model Opus 4.8, effort xhigh).
 #
@@ -83,7 +83,7 @@ def main():
     nparts = len(cache.containers)
     stride = nparts + 1
     # playback replays the PURE FORWARD sim (the C++ viewer's animation), not
-    # the #41 jam-to-jam stitch whose backward half is a different physical
+    # the jam-to-jam stitch whose backward half is a different physical
     # path for non-reversible mechanisms (camera's pawl, Brad)
     traj = results["traj_forward"]
     nframes = len(traj) // stride
@@ -93,7 +93,7 @@ def main():
           "traj_forward starts at t=0 at the file's c0 (the C++ animation)")
     st = results["traj"]
     check(len(st) >= len(traj) and st[len(st) - len(traj):] == traj,
-          "the #41 stitched trajectory ends with the forward pass "
+          "the stitched trajectory ends with the forward pass "
           "(backward prefix only prepended)")
 
     def frame_cfg(k):

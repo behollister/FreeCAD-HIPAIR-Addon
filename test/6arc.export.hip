@@ -1,15 +1,17 @@
 # hipair configuration-space input — exported from FreeCAD
-# document 'rt_6arc' by the hipair importer addon (round-trip test,
-# importer issue #3 / hipair issue #36).
+# document 'rt_6arc' by the FreeCAD-HIPAIR-Addon
+# (validated round-trip export).
 #
 # How FreeCAD maps to hipair:
 #   App::Part container   -> one hipair part (Placement = its config c0)
 #   Sketcher sketch       -> one slice's boundary curves (z = slice lb)
 #   Part::Extrusion       -> the slice's lb..ub extent
 #   sketch line/arc/circle-> hipair line/arc features (exact, closed form)
+#   other sketch curves   -> line-segment SAMPLED at chordal-deflection tol=0.05
+#                            (Bezier/BSpline/...; the c-space is EXACT for the emitted polyline)
 #   'hipair' properties   -> everything geometry can't express: contact
 #                            pairs, motion code, in flags, raw colors ...
-# '#' comments are understood by the js_v2 and importer parsers
+# '#' comments are understood by this add-on's reader
 # (NOT by the original C++ parser — strip them for that).
 
 # header: type version nparts npairs nlinkages nfpairs
@@ -23,7 +25,7 @@ arc-cam 1 255 0 0 5 3.0 0.0 0.0 0.0 -3.141592653589793 3.141592653589793 0.0
 # slice 0 <- Part::Extrusion 'arc_cam_slice0' (sketch 'arc_cam_slice0_sketch'): z 0.0 .. 1.0
 # nboundaries lb ub
 2 0.0 1.0
-#   boundary 0 (outer boundary): sketch 'arc_cam_slice0_sketch' edges 0..5
+#   boundary 0 (outer boundary): sketch 'arc_cam_slice0_sketch' edges [0, 1, 2, 3, 4, 5]
 1        # 1 segment group (offsets were expanded on import)
 6        # segments in this boundary
 # arc: CCW t -> h about o, radius r, in=1
@@ -35,11 +37,11 @@ arc-cam 1 255 0 0 5 3.0 0.0 0.0 0.0 -3.141592653589793 3.141592653589793 0.0
 # arc: CCW t -> h about o, radius r, in=0
 0 1 -2.36602540378444 -2.098076211353315 -2.366025403784438 2.0980762113533156 0 -5.771620243361413 4.440892098500626e-16 4.0 -0.5521501240990231 0.5521501240990226
 # arc: CCW t -> h about o, radius r, in=1
-0 1 -2.36602540378444 -2.098076211353315 -0.6339745962155631 -3.0980762113533156 1 -1.5000000000000013 -2.598076211353315 1.0 2.6179938779914944 -0.5235987755982995
+0 1 -2.36602540378444 -2.098076211353315 -0.6339745962155633 -3.098076211353316 1 -1.5000000000000013 -2.598076211353315 1.0 2.6179938779914944 -0.5235987755982999
 # arc: CCW t -> h about o, radius r, in=0
 0 1 3.0 -1.0000000000000004 -0.6339745962155625 -3.0980762113533156 0 2.885810121680704 -4.998369751747509 4.0 1.5422449782941718 2.646545226492218
 1 0.0    # 1 offset, 0.0 (no replication)
-#   boundary 1 (hole): sketch 'arc_cam_slice0_sketch' edges 6..6
+#   boundary 1 (hole): sketch 'arc_cam_slice0_sketch' edges [6]
 1        # 1 segment group (offsets were expanded on import)
 1        # segments in this boundary
 # full circle (t == h is the seam point), in=0
@@ -54,7 +56,7 @@ arc-follower 2 0 255 0 10 1.0 0.0 0.0 0.0 -10.0 10.0 0.0
 # slice 0 <- Part::Extrusion 'arc_follower_slice0' (sketch 'arc_follower_slice0_sketch'): z 0.0 .. 1.0
 # nboundaries lb ub
 1 0.0 1.0
-#   boundary 0 (outer boundary): sketch 'arc_follower_slice0_sketch' edges 0..0
+#   boundary 0 (outer boundary): sketch 'arc_follower_slice0_sketch' edges [0]
 1        # 1 segment group (offsets were expanded on import)
 1        # segments in this boundary
 # full circle (t == h is the seam point), in=1
@@ -63,7 +65,7 @@ arc-follower 2 0 255 0 10 1.0 0.0 0.0 0.0 -10.0 10.0 0.0
 # slice 1 <- Part::Extrusion 'arc_follower_slice1' (sketch 'arc_follower_slice1_sketch'): z 0.0 .. 1.0
 # nboundaries lb ub
 1 0.0 1.0
-#   boundary 0 (outer boundary): sketch 'arc_follower_slice1_sketch' edges 0..0
+#   boundary 0 (outer boundary): sketch 'arc_follower_slice1_sketch' edges [0]
 1        # 1 segment group (offsets were expanded on import)
 1        # segments in this boundary
 # full circle (t == h is the seam point), in=1
@@ -81,7 +83,7 @@ arc-follower 2 0 255 0 10 1.0 0.0 0.0 0.0 -10.0 10.0 0.0
 
 # initial configuration c0[i] — derived from each part's LIVE
 # Placement (move a part in FreeCAD and its c0 moves here)
-0.5999999999999999 0.0
+0.6 0.0
 # two trailing floats <- HipairModel.HipairFloat2 (kept verbatim)
 0.01 0.001
 # workspace bbox: xmin xmax ymin ymax <- HipairModel.HipairBBox

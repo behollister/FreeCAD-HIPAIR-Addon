@@ -2,7 +2,7 @@
 # FreeCAD -> hipair importer: build the FreeCAD assembly from a parsed model.
 # (c) 2025 Brad Eric Hollister.  LGPL-2.1-or-later.
 #
-# Turns reader.parse_model() output into FreeCAD geometry (issue #2):
+# Turns reader.parse_model() output into FreeCAD geometry:
 #   * per slice: a parametric Sketcher sketch (lines + arcs) at z = lb, extruded
 #     lb -> ub via Part::Extrusion (Solid);
 #   * per part: the slice extrusions boolean-fused (Part::MultiFuse) into one
@@ -10,7 +10,7 @@
 #     motion DOF (rotation/translation, origin, axis) stored as properties.
 #
 # Sketches stay editable (parametric): editing a sketch updates its extrusion and
-# the fusion. Co-authored with Claude (Opus 4.8; #3 round-trip data: Fable 5).
+# the fusion. Co-authored with Claude (Opus 4.8; round-trip data: Fable 5).
 
 import json
 import math
@@ -95,7 +95,7 @@ def _add_edge_geometry(sketch, edge):
     # The midpoint must lie EXACTLY on the circle through p0/p1: fitting a circle
     # through three points that are only NEARLY cocircular (the file's center
     # carries float noise) is ill-conditioned for small sweeps — doublerack's
-    # rack-tooth arcs came out with the radius off by ~4e-3 (#3 round-trip).
+    # rack-tooth arcs came out with the radius off by ~4e-3 in round-trip testing.
     # So project the file's center onto the chord's perpendicular bisector (the
     # locus of points equidistant from p0 and p1) and recompute the radius; the
     # midpoint then sits on the one exact circle through all three points.
@@ -128,7 +128,7 @@ def _slice_extrusion(doc, part_name, si, sl):
         for edge in loop:
             _add_edge_geometry(sketch, edge)
 
-    # Round-trip data (#3): the loop structure and per-feature attributes the
+    # Round-trip data: the loop structure and per-feature attributes the
     # sketch geometry alone cannot express. Geometry was added loop by loop, so
     # sketch.Geometry order == the flattened loops — HipairLoopSizes recovers the
     # loop boundaries, HipairEdgeIdx/HipairEdgeIn the file's idx / in flags, and
@@ -195,7 +195,7 @@ def _store_dof(obj, part):
         obj.addProperty("App::PropertyVector", "HipairAxis", "hipair",
                         "DOF axis: rotation about +z at origin, or translation dir"
                         ).HipairAxis = FreeCAD.Vector(part["axis"][0], part["axis"][1], 0.0)
-        # Round-trip data (#3): the raw file values geometry cannot express —
+        # Round-trip data: the raw file values geometry cannot express —
         # the exact motion code (1/2/3/4/5), the 7 raw part parameters (config
         # bounds etc.; origin/axis are exported from the live properties above,
         # the raw values are kept for the untouched slots), and the RGBA color
@@ -242,7 +242,7 @@ def _build_part(doc, part, index, config_val=0.0):
         solid.Shapes = exts
 
     _store_dof(solid, part)
-    # Round-trip data (#3): the slice extrusions in file order, so the exporter
+    # Round-trip data: the slice extrusions in file order, so the exporter
     # walks the live geometry in the original slice order; degenerate slices
     # (lb == ub) produce no 3D geometry, so their raw loops are kept verbatim.
     try:
@@ -259,7 +259,7 @@ def _build_part(doc, part, index, config_val=0.0):
     container = doc.addObject("App::Part", safe)
     # label the container BEFORE the solid: FreeCAD uniquifies duplicate labels
     # (name -> name001), and the container is the visible tree node — it should
-    # keep the clean part name (the original is on HipairName either way, #3)
+    # keep the clean part name (the original is on HipairName either way)
     container.Label = name
     solid.Label = name
     container.addObject(solid)                     # pulls the whole feature tree in
@@ -269,7 +269,7 @@ def _build_part(doc, part, index, config_val=0.0):
 
 def _store_model_meta(doc, model, container_names):
     """Persist the model data that has no geometric representation in the
-    document (issue #3) on a root `HipairModel` object, so the round-trip
+    document on a root `HipairModel` object, so the round-trip
     exporter can reconstruct the full file: pair records, header fields, the
     motions block, and the trailing floats/bbox. The parts' own data (DOF,
     color, loop structure) lives on the part objects; c0 is NOT needed here —
@@ -308,7 +308,7 @@ def _store_model_meta(doc, model, container_names):
         prop("App::PropertyStringList", "HipairParts",
              "part container object names, in file order ('' = failed build)",
              container_names)
-        try:                                        # curve-sampling controls (#39)
+        try:                                        # curve-sampling controls
             from hipair.exporter import sampling as _sampling
             _sampling.ensure_properties(root)
         except Exception as e:

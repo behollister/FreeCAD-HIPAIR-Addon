@@ -1,15 +1,17 @@
 # hipair configuration-space input — exported from FreeCAD
-# document 'rt_camera' by the hipair importer addon (round-trip test,
-# importer issue #3 / hipair issue #36).
+# document 'rt_camera' by the FreeCAD-HIPAIR-Addon
+# (validated round-trip export).
 #
 # How FreeCAD maps to hipair:
 #   App::Part container   -> one hipair part (Placement = its config c0)
 #   Sketcher sketch       -> one slice's boundary curves (z = slice lb)
 #   Part::Extrusion       -> the slice's lb..ub extent
 #   sketch line/arc/circle-> hipair line/arc features (exact, closed form)
+#   other sketch curves   -> line-segment SAMPLED at chordal-deflection tol=0.05
+#                            (Bezier/BSpline/...; the c-space is EXACT for the emitted polyline)
 #   'hipair' properties   -> everything geometry can't express: contact
 #                            pairs, motion code, in flags, raw colors ...
-# '#' comments are understood by the js_v2 and importer parsers
+# '#' comments are understood by this add-on's reader
 # (NOT by the original C++ parser — strip them for that).
 
 # header: type version nparts npairs nlinkages nfpairs
@@ -23,11 +25,11 @@ camstack 4 230 0 0 65 3.0 106.0 48.0 0.0 -3.141592653589793 3.141592653589793 0.
 # slice 0 <- Part::Extrusion 'camstack_slice0' (sketch 'camstack_slice0_sketch'): z -90.0 .. -70.0
 # nboundaries lb ub
 2 -90.0 -70.0
-#   boundary 0 (outer boundary): sketch 'camstack_slice0_sketch' edges 0..31
+#   boundary 0 (outer boundary): sketch 'camstack_slice0_sketch' edges [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
 1        # 1 segment group (offsets were expanded on import)
 32        # segments in this boundary
 # line: t -> h, in=1
-0 0 49.96814128095085 -1.784616745112148 71.07289776942909 11.517083079333993 1
+0 0 49.96814128095085 -1.784616745112148 71.07289776942909 11.517083079333991 1
 # line: t -> h, in=1
 0 0 71.07289776942909 11.517083079333991 70.61654035342366 14.046502358711527 1
 # line: t -> h, in=1
@@ -43,7 +45,7 @@ camstack 4 230 0 0 65 3.0 106.0 48.0 0.0 -3.141592653589793 3.141592653589793 0.
 # line: t -> h, in=1
 0 0 19.13417161825449 46.19397662556433 1.784617914700906 49.96814123917888 1
 # line: t -> h, in=1
-0 0 1.784617914700906 49.96814123917888 -11.517083079333986 71.07289776942909 1
+0 0 1.784617914700906 49.96814123917888 -11.517083079333988 71.07289776942909 1
 # line: t -> h, in=1
 0 0 -11.517083079333988 71.07289776942909 -14.046502358711523 70.61654035342366 1
 # line: t -> h, in=1
@@ -89,9 +91,9 @@ camstack 4 230 0 0 65 3.0 106.0 48.0 0.0 -3.141592653589793 3.141592653589793 0.
 # line: t -> h, in=1
 0 0 59.86581161763709 -40.0010574780416 46.19397662556433 -19.134171618254502 1
 # line: t -> h, in=1
-0 0 46.19397662556433 -19.134171618254502 49.96814128095085 -1.7846167451121495 1
+0 0 46.19397662556433 -19.134171618254502 49.96814128095085 -1.784616745112148 1
 1 0.0    # 1 offset, 0.0 (no replication)
-#   boundary 1 (hole): sketch 'camstack_slice0_sketch' edges 32..32
+#   boundary 1 (hole): sketch 'camstack_slice0_sketch' edges [32]
 1        # 1 segment group (offsets were expanded on import)
 1        # segments in this boundary
 # full circle (t == h is the seam point), in=0
@@ -100,11 +102,11 @@ camstack 4 230 0 0 65 3.0 106.0 48.0 0.0 -3.141592653589793 3.141592653589793 0.
 # slice 1 <- Part::Extrusion 'camstack_slice1' (sketch 'camstack_slice1_sketch'): z -50.0 .. -30.0
 # nboundaries lb ub
 2 -50.0 -30.0
-#   boundary 0 (outer boundary): sketch 'camstack_slice1_sketch' edges 0..3
+#   boundary 0 (outer boundary): sketch 'camstack_slice1_sketch' edges [0, 1, 2, 3]
 1        # 1 segment group (offsets were expanded on import)
 4        # segments in this boundary
 # arc: CCW t -> h about o, radius r, in=1
-0 1 -31.999998795986713 -12.000000263770035 -31.99999879598671 12.000000263770035 1 0.0 0.0 34.1760139465332 -2.7828219637226446 2.7828219637226446
+0 1 -31.999998795986713 -12.000000263770035 -31.999998795986713 12.000000263770035 1 0.0 0.0 34.1760139465332 -2.7828219637226446 2.7828219637226446
 # line: t -> h, in=1
 0 0 -31.999998795986713 12.000000263770035 -23.9999980926 12.0 1
 # line: t -> h, in=1
@@ -112,7 +114,7 @@ camstack 4 230 0 0 65 3.0 106.0 48.0 0.0 -3.141592653589793 3.141592653589793 0.
 # line: t -> h, in=1
 0 0 -23.9999980926 -12.0 -31.999998795986713 -12.000000263770035 1
 1 0.0    # 1 offset, 0.0 (no replication)
-#   boundary 1 (hole): sketch 'camstack_slice1_sketch' edges 4..4
+#   boundary 1 (hole): sketch 'camstack_slice1_sketch' edges [4]
 1        # 1 segment group (offsets were expanded on import)
 1        # segments in this boundary
 # full circle (t == h is the seam point), in=0
@@ -121,17 +123,17 @@ camstack 4 230 0 0 65 3.0 106.0 48.0 0.0 -3.141592653589793 3.141592653589793 0.
 # slice 2 <- Part::Extrusion 'camstack_slice2' (sketch 'camstack_slice2_sketch'): z -70.0 .. -50.0
 # nboundaries lb ub
 2 -70.0 -50.0
-#   boundary 0 (outer boundary): sketch 'camstack_slice2_sketch' edges 0..2
+#   boundary 0 (outer boundary): sketch 'camstack_slice2_sketch' edges [0, 1, 2]
 1        # 1 segment group (offsets were expanded on import)
 3        # segments in this boundary
 # arc: CCW t -> h about o, radius r, in=1
-0 1 29.698484809834994 -29.698484809834998 -9.899494936611664 9.899494936611667 1 9.899494936611662 -9.899494936611669 28.0 -0.7853981633974482 2.356194490192345
+0 1 29.698484809834994 -29.698484809834998 -9.899494936611667 9.899494936611664 1 9.899494936611662 -9.899494936611669 28.0 -0.7853981633974482 2.3561944901923453
 # arc: CCW t -> h about o, radius r, in=1
-0 1 -9.899494936611667 9.899494936611664 9.899494936611665 -9.899494936611665 1 0.0 0.0 14.0 2.3561944901923453 -0.7853981633974483
+0 1 -9.899494936611667 9.899494936611664 9.899494936611665 -9.899494936611664 1 0.0 0.0 14.0 2.3561944901923453 -0.7853981633974477
 # line: t -> h, in=1
 0 0 9.899494936611665 -9.899494936611664 29.698484809834994 -29.698484809834998 1
 1 0.0    # 1 offset, 0.0 (no replication)
-#   boundary 1 (hole): sketch 'camstack_slice2_sketch' edges 3..3
+#   boundary 1 (hole): sketch 'camstack_slice2_sketch' edges [3]
 1        # 1 segment group (offsets were expanded on import)
 1        # segments in this boundary
 # full circle (t == h is the seam point), in=0
@@ -140,17 +142,17 @@ camstack 4 230 0 0 65 3.0 106.0 48.0 0.0 -3.141592653589793 3.141592653589793 0.
 # slice 3 <- Part::Extrusion 'camstack_slice3' (sketch 'camstack_slice3_sketch'): z -30.0 .. 0.0
 # nboundaries lb ub
 2 -30.0 0.0
-#   boundary 0 (outer boundary): sketch 'camstack_slice3_sketch' edges 0..2
+#   boundary 0 (outer boundary): sketch 'camstack_slice3_sketch' edges [0, 1, 2]
 1        # 1 segment group (offsets were expanded on import)
 3        # segments in this boundary
 # line: t -> h, in=1
 0 0 15.0 0.0 0.0 0.0 1
 # line: t -> h, in=1
-0 0 0.0 0.0 9.18454765366783e-16 15.0 1
+0 0 0.0 0.0 0.0 15.000000000000002 1
 # arc: CCW t -> h about o, radius r, in=1
-0 1 0.0 15.000000000000002 15.0 -4.440892098500626e-16 1 2.8284271247461903 2.82842712474619 12.495886773559302 1.7991237276696521 -0.22832740087475553
+0 1 0.0 15.000000000000002 15.0 0.0 1 2.8284271247461903 2.82842712474619 12.495886773559302 1.7991237276696521 -0.22832740087475645
 1 0.0    # 1 offset, 0.0 (no replication)
-#   boundary 1 (hole): sketch 'camstack_slice3_sketch' edges 3..3
+#   boundary 1 (hole): sketch 'camstack_slice3_sketch' edges [3]
 1        # 1 segment group (offsets were expanded on import)
 1        # segments in this boundary
 # full circle (t == h is the seam point), in=0
@@ -165,7 +167,7 @@ shutterstack 2 0 76 255 67 3.0 0.0 0.0 0.0 -0.5 0.5 0.0
 # slice 0 <- Part::Extrusion 'shutterstack_slice0' (sketch 'shutterstack_slice0_sketch'): z -63.0 .. -57.0
 # nboundaries lb ub
 2 -63.0 -57.0
-#   boundary 0 (outer boundary): sketch 'shutterstack_slice0_sketch' edges 0..12
+#   boundary 0 (outer boundary): sketch 'shutterstack_slice0_sketch' edges [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 1        # 1 segment group (offsets were expanded on import)
 13        # segments in this boundary
 # line: t -> h, in=1
@@ -173,11 +175,11 @@ shutterstack 2 0 76 255 67 3.0 0.0 0.0 0.0 -0.5 0.5 0.0
 # line: t -> h, in=1
 0 0 -14.758801382357479 -26.592814476021957 -15.018059998372774 -84.10979653931685 1
 # line: t -> h, in=1
-0 0 -15.018059998372774 -84.10979653931685 4.651324996412239 -80.48829216586566 1
+0 0 -15.018059998372774 -84.10979653931685 4.6513249964122405 -80.48829216586566 1
 # line: t -> h, in=1
-0 0 4.6513249964122405 -80.48829216586566 15.650652203182863 -26.077904164541437 1
+0 0 4.6513249964122405 -80.48829216586566 15.650652203182863 -26.077904164541433 1
 # line: t -> h, in=1
-0 0 15.650652203182863 -26.077904164541433 117.59605415026094 14.467837652973277 1
+0 0 15.650652203182863 -26.077904164541433 117.59605415026094 14.467837652973278 1
 # line: t -> h, in=1
 0 0 117.59605415026094 14.467837652973278 118.891896025506 35.04259874112109 1
 # line: t -> h, in=1
@@ -185,17 +187,17 @@ shutterstack 2 0 76 255 67 3.0 0.0 0.0 0.0 -0.5 0.5 0.0
 # line: t -> h, in=1
 0 0 109.05720352811349 33.231846554395496 101.03326321744659 21.586401870277395 1
 # line: t -> h, in=1
-0 0 101.03326321744659 21.586401870277395 29.240007986481274 8.367910907180562 1
+0 0 101.03326321744659 21.586401870277395 29.240007986481274 8.367910907180564 1
 # line: t -> h, in=1
-0 0 29.240007986481274 8.367910907180564 19.790097455441543 73.02980242821505 1
+0 0 29.240007986481274 8.367910907180564 19.790097455441554 73.02980242821505 1
 # arc: CCW t -> h about o, radius r, in=1
-0 1 19.790097455441554 73.02980242821505 -0.03570571196646988 75.66372132734506 1 9.877195871737532 74.34676187778005 10.0 -0.13207963230696054 3.0095130212828325
+0 1 19.790097455441554 73.02980242821505 -0.035705711966474395 75.66372132734506 1 9.877195871737532 74.34676187778005 10.0 -0.13207963230696054 3.0095130212828325
 # line: t -> h, in=1
-0 0 -0.035705711966474395 75.66372132734506 -30.40945358554032 -0.51491031148052 1
+0 0 -0.035705711966474395 75.66372132734506 -30.40945358554032 -0.5149103114805268 1
 # arc: CCW t -> h about o, radius r, in=1
-0 1 -30.40945358554032 -0.5149103114805268 -26.077904164541444 -15.650652203182844 1 0.0 0.0 30.4138126514911 -3.1246616979524013 -2.601062922354103
+0 1 -30.40945358554032 -0.5149103114805268 -26.077904164541444 -15.650652203182846 1 0.0 0.0 30.4138126514911 -3.1246616979524013 -2.6010629223541026
 1 0.0    # 1 offset, 0.0 (no replication)
-#   boundary 1 (hole): sketch 'shutterstack_slice0_sketch' edges 13..13
+#   boundary 1 (hole): sketch 'shutterstack_slice0_sketch' edges [13]
 1        # 1 segment group (offsets were expanded on import)
 1        # segments in this boundary
 # full circle (t == h is the seam point), in=0
@@ -204,7 +206,7 @@ shutterstack 2 0 76 255 67 3.0 0.0 0.0 0.0 -0.5 0.5 0.0
 # slice 1 <- Part::Extrusion 'shutterstack_slice1' (sketch 'shutterstack_slice1_sketch'): z -100.0 .. -25.0
 # nboundaries lb ub
 1 -100.0 -25.0
-#   boundary 0 (outer boundary): sketch 'shutterstack_slice1_sketch' edges 0..3
+#   boundary 0 (outer boundary): sketch 'shutterstack_slice1_sketch' edges [0, 1, 2, 3]
 1        # 1 segment group (offsets were expanded on import)
 4        # segments in this boundary
 # line: t -> h, in=1
@@ -225,13 +227,13 @@ locking 1 0 230 0 68 3.0 65.0 -70.0 0.06300000101327896 -0.5 0.5 0.0
 # slice 0 <- Part::Extrusion 'locking_slice0' (sketch 'locking_slice0_sketch'): z -50.0 .. -35.0
 # nboundaries lb ub
 2 -50.0 -35.0
-#   boundary 0 (outer boundary): sketch 'locking_slice0_sketch' edges 0..21
+#   boundary 0 (outer boundary): sketch 'locking_slice0_sketch' edges [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
 1        # 1 segment group (offsets were expanded on import)
 22        # segments in this boundary
 # arc: CCW t -> h about o, radius r, in=1
-0 1 35.0 0.0 30.310889132455358 17.499999999999996 1 0.0 0.0 35.0 0.0 0.5235987755982987
+0 1 35.0 0.0 30.310889132455355 17.499999999999996 1 0.0 0.0 35.0 0.0 0.5235987755982987
 # line: t -> h, in=1
-0 0 30.310889132455355 17.499999999999996 -10.000000000000004 110.0 1
+0 0 30.310889132455355 17.499999999999996 -10.0 110.0 1
 # line: t -> h, in=1
 0 0 -10.0 110.0 -1.0 109.5 1
 # line: t -> h, in=1
@@ -273,7 +275,7 @@ locking 1 0 230 0 68 3.0 65.0 -70.0 0.06300000101327896 -0.5 0.5 0.0
 # line: t -> h, in=1
 0 0 35.0 -90.0 35.0 0.0 1
 1 0.0    # 1 offset, 0.0 (no replication)
-#   boundary 1 (hole): sketch 'locking_slice0_sketch' edges 22..22
+#   boundary 1 (hole): sketch 'locking_slice0_sketch' edges [22]
 1        # 1 segment group (offsets were expanded on import)
 1        # segments in this boundary
 # full circle (t == h is the seam point), in=0
@@ -288,7 +290,7 @@ film 13 51 128 76 71 1.0 0.0 104.0 0.0 -400.0 400.0 0.0
 # slice 0 <- Part::Extrusion 'film_slice0' (sketch 'film_slice0_sketch'): z -110.0 .. -90.0
 # nboundaries lb ub
 1 -110.0 -90.0
-#   boundary 0 (outer boundary): sketch 'film_slice0_sketch' edges 0..3
+#   boundary 0 (outer boundary): sketch 'film_slice0_sketch' edges [0, 1, 2, 3]
 1        # 1 segment group (offsets were expanded on import)
 4        # segments in this boundary
 # line: t -> h, in=1
@@ -303,7 +305,7 @@ film 13 51 128 76 71 1.0 0.0 104.0 0.0 -400.0 400.0 0.0
 # slice 1 <- Part::Extrusion 'film_slice1' (sketch 'film_slice1_sketch'): z -90.0 .. -70.0
 # nboundaries lb ub
 1 -90.0 -70.0
-#   boundary 0 (outer boundary): sketch 'film_slice1_sketch' edges 0..3
+#   boundary 0 (outer boundary): sketch 'film_slice1_sketch' edges [0, 1, 2, 3]
 1        # 1 segment group (offsets were expanded on import)
 4        # segments in this boundary
 # line: t -> h, in=1
@@ -318,7 +320,7 @@ film 13 51 128 76 71 1.0 0.0 104.0 0.0 -400.0 400.0 0.0
 # slice 2 <- Part::Extrusion 'film_slice2' (sketch 'film_slice2_sketch'): z -90.0 .. -70.0
 # nboundaries lb ub
 1 -90.0 -70.0
-#   boundary 0 (outer boundary): sketch 'film_slice2_sketch' edges 0..3
+#   boundary 0 (outer boundary): sketch 'film_slice2_sketch' edges [0, 1, 2, 3]
 1        # 1 segment group (offsets were expanded on import)
 4        # segments in this boundary
 # line: t -> h, in=1
@@ -333,7 +335,7 @@ film 13 51 128 76 71 1.0 0.0 104.0 0.0 -400.0 400.0 0.0
 # slice 3 <- Part::Extrusion 'film_slice3' (sketch 'film_slice3_sketch'): z -90.0 .. -70.0
 # nboundaries lb ub
 1 -90.0 -70.0
-#   boundary 0 (outer boundary): sketch 'film_slice3_sketch' edges 0..3
+#   boundary 0 (outer boundary): sketch 'film_slice3_sketch' edges [0, 1, 2, 3]
 1        # 1 segment group (offsets were expanded on import)
 4        # segments in this boundary
 # line: t -> h, in=1
@@ -348,7 +350,7 @@ film 13 51 128 76 71 1.0 0.0 104.0 0.0 -400.0 400.0 0.0
 # slice 4 <- Part::Extrusion 'film_slice4' (sketch 'film_slice4_sketch'): z -90.0 .. -70.0
 # nboundaries lb ub
 1 -90.0 -70.0
-#   boundary 0 (outer boundary): sketch 'film_slice4_sketch' edges 0..3
+#   boundary 0 (outer boundary): sketch 'film_slice4_sketch' edges [0, 1, 2, 3]
 1        # 1 segment group (offsets were expanded on import)
 4        # segments in this boundary
 # line: t -> h, in=1
@@ -363,7 +365,7 @@ film 13 51 128 76 71 1.0 0.0 104.0 0.0 -400.0 400.0 0.0
 # slice 5 <- Part::Extrusion 'film_slice5' (sketch 'film_slice5_sketch'): z -90.0 .. -70.0
 # nboundaries lb ub
 1 -90.0 -70.0
-#   boundary 0 (outer boundary): sketch 'film_slice5_sketch' edges 0..3
+#   boundary 0 (outer boundary): sketch 'film_slice5_sketch' edges [0, 1, 2, 3]
 1        # 1 segment group (offsets were expanded on import)
 4        # segments in this boundary
 # line: t -> h, in=1
@@ -378,7 +380,7 @@ film 13 51 128 76 71 1.0 0.0 104.0 0.0 -400.0 400.0 0.0
 # slice 6 <- Part::Extrusion 'film_slice6' (sketch 'film_slice6_sketch'): z -90.0 .. -70.0
 # nboundaries lb ub
 1 -90.0 -70.0
-#   boundary 0 (outer boundary): sketch 'film_slice6_sketch' edges 0..3
+#   boundary 0 (outer boundary): sketch 'film_slice6_sketch' edges [0, 1, 2, 3]
 1        # 1 segment group (offsets were expanded on import)
 4        # segments in this boundary
 # line: t -> h, in=1
@@ -393,7 +395,7 @@ film 13 51 128 76 71 1.0 0.0 104.0 0.0 -400.0 400.0 0.0
 # slice 7 <- Part::Extrusion 'film_slice7' (sketch 'film_slice7_sketch'): z -90.0 .. -70.0
 # nboundaries lb ub
 1 -90.0 -70.0
-#   boundary 0 (outer boundary): sketch 'film_slice7_sketch' edges 0..3
+#   boundary 0 (outer boundary): sketch 'film_slice7_sketch' edges [0, 1, 2, 3]
 1        # 1 segment group (offsets were expanded on import)
 4        # segments in this boundary
 # line: t -> h, in=1
@@ -408,7 +410,7 @@ film 13 51 128 76 71 1.0 0.0 104.0 0.0 -400.0 400.0 0.0
 # slice 8 <- Part::Extrusion 'film_slice8' (sketch 'film_slice8_sketch'): z -90.0 .. -70.0
 # nboundaries lb ub
 1 -90.0 -70.0
-#   boundary 0 (outer boundary): sketch 'film_slice8_sketch' edges 0..3
+#   boundary 0 (outer boundary): sketch 'film_slice8_sketch' edges [0, 1, 2, 3]
 1        # 1 segment group (offsets were expanded on import)
 4        # segments in this boundary
 # line: t -> h, in=1
@@ -423,7 +425,7 @@ film 13 51 128 76 71 1.0 0.0 104.0 0.0 -400.0 400.0 0.0
 # slice 9 <- Part::Extrusion 'film_slice9' (sketch 'film_slice9_sketch'): z -90.0 .. -70.0
 # nboundaries lb ub
 1 -90.0 -70.0
-#   boundary 0 (outer boundary): sketch 'film_slice9_sketch' edges 0..3
+#   boundary 0 (outer boundary): sketch 'film_slice9_sketch' edges [0, 1, 2, 3]
 1        # 1 segment group (offsets were expanded on import)
 4        # segments in this boundary
 # line: t -> h, in=1
@@ -438,7 +440,7 @@ film 13 51 128 76 71 1.0 0.0 104.0 0.0 -400.0 400.0 0.0
 # slice 10 <- Part::Extrusion 'film_slice10' (sketch 'film_slice10_sketch'): z -90.0 .. -70.0
 # nboundaries lb ub
 1 -90.0 -70.0
-#   boundary 0 (outer boundary): sketch 'film_slice10_sketch' edges 0..3
+#   boundary 0 (outer boundary): sketch 'film_slice10_sketch' edges [0, 1, 2, 3]
 1        # 1 segment group (offsets were expanded on import)
 4        # segments in this boundary
 # line: t -> h, in=1
@@ -453,7 +455,7 @@ film 13 51 128 76 71 1.0 0.0 104.0 0.0 -400.0 400.0 0.0
 # slice 11 <- Part::Extrusion 'film_slice11' (sketch 'film_slice11_sketch'): z -90.0 .. -70.0
 # nboundaries lb ub
 1 -90.0 -70.0
-#   boundary 0 (outer boundary): sketch 'film_slice11_sketch' edges 0..3
+#   boundary 0 (outer boundary): sketch 'film_slice11_sketch' edges [0, 1, 2, 3]
 1        # 1 segment group (offsets were expanded on import)
 4        # segments in this boundary
 # line: t -> h, in=1
@@ -468,7 +470,7 @@ film 13 51 128 76 71 1.0 0.0 104.0 0.0 -400.0 400.0 0.0
 # slice 12 <- Part::Extrusion 'film_slice12' (sketch 'film_slice12_sketch'): z -70.0 .. -50.0
 # nboundaries lb ub
 1 -70.0 -50.0
-#   boundary 0 (outer boundary): sketch 'film_slice12_sketch' edges 0..3
+#   boundary 0 (outer boundary): sketch 'film_slice12_sketch' edges [0, 1, 2, 3]
 1        # 1 segment group (offsets were expanded on import)
 4        # segments in this boundary
 # line: t -> h, in=1
@@ -489,7 +491,7 @@ advance 1 230 230 26 69 3.0 -180.0 -10.0 0.0 -3.141592653589793 3.14159265358979
 # slice 0 <- Part::Extrusion 'advance_slice0' (sketch 'advance_slice0_sketch'): z -40.0 .. -25.0
 # nboundaries lb ub
 2 -40.0 -25.0
-#   boundary 0 (outer boundary): sketch 'advance_slice0_sketch' edges 0..143
+#   boundary 0 (outer boundary): sketch 'advance_slice0_sketch' edges [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143]
 1        # 1 segment group (offsets were expanded on import)
 144        # segments in this boundary
 # line: t -> h, in=1
@@ -781,7 +783,7 @@ advance 1 230 230 26 69 3.0 -180.0 -10.0 0.0 -3.141592653589793 3.14159265358979
 # line: t -> h, in=1
 0 0 139.8015575096753 7.451477562803504 131.79035948235637 7.436474131689148 1
 1 0.0    # 1 offset, 0.0 (no replication)
-#   boundary 1 (hole): sketch 'advance_slice0_sketch' edges 144..144
+#   boundary 1 (hole): sketch 'advance_slice0_sketch' edges [144]
 1        # 1 segment group (offsets were expanded on import)
 1        # segments in this boundary
 # full circle (t == h is the seam point), in=0
@@ -796,7 +798,7 @@ ratchet 1 230 0 0 70 3.0 10.0 150.0 0.14 -3.141592653589793 3.141592653589793 0.
 # slice 0 <- Part::Extrusion 'ratchet_slice0' (sketch 'ratchet_slice0_sketch'): z -40.0 .. -30.0
 # nboundaries lb ub
 2 -40.0 -30.0
-#   boundary 0 (outer boundary): sketch 'ratchet_slice0_sketch' edges 0..3
+#   boundary 0 (outer boundary): sketch 'ratchet_slice0_sketch' edges [0, 1, 2, 3]
 1        # 1 segment group (offsets were expanded on import)
 4        # segments in this boundary
 # line: t -> h, in=1
@@ -808,7 +810,7 @@ ratchet 1 230 0 0 70 3.0 10.0 150.0 0.14 -3.141592653589793 3.141592653589793 0.
 # line: t -> h, in=1
 0 0 -120.90164184570312 -5.0 5.0 -5.0 1
 1 0.0    # 1 offset, 0.0 (no replication)
-#   boundary 1 (hole): sketch 'ratchet_slice0_sketch' edges 4..4
+#   boundary 1 (hole): sketch 'ratchet_slice0_sketch' edges [4]
 1        # 1 segment group (offsets were expanded on import)
 1        # segments in this boundary
 # full circle (t == h is the seam point), in=0
@@ -823,13 +825,13 @@ counter 1 230 128 76 66 3.0 0.0 0.0 0.0 -3.141592653589793 3.141592653589793 0.0
 # slice 0 <- Part::Extrusion 'counter_slice0' (sketch 'counter_slice0_sketch'): z -10.0 .. -5.0
 # nboundaries lb ub
 2 -10.0 -5.0
-#   boundary 0 (outer boundary): sketch 'counter_slice0_sketch' edges 0..67
+#   boundary 0 (outer boundary): sketch 'counter_slice0_sketch' edges [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67]
 1        # 1 segment group (offsets were expanded on import)
 68        # segments in this boundary
 # line: t -> h, in=1
-0 0 94.89737513416722 -10.711591508508079 107.97840072095593 -2.1598559546098652 1
+0 0 94.89737513416722 -10.711591508508079 107.97840072095593 -2.159855954609865 1
 # line: t -> h, in=1
-0 0 107.97840072095593 -2.159855954609865 95.2498167622348 6.908140615295469 1
+0 0 107.97840072095593 -2.159855954609865 95.2498167622348 6.90814061529547 1
 # line: t -> h, in=1
 0 0 95.2498167622348 6.90814061529547 106.53673574580132 17.717898764506472 1
 # line: t -> h, in=1
@@ -861,9 +863,9 @@ counter 1 230 128 76 66 3.0 0.0 0.0 0.0 -3.141592653589793 3.141592653589793 0.0
 # line: t -> h, in=1
 0 0 19.42192286853635 93.5042186860498 12.113632281873034 107.31849753392731 1
 # line: t -> h, in=1
-0 0 12.113632281873034 107.31849753392731 1.9098726265300456 95.48090063751197 1
+0 0 12.113632281873034 107.31849753392731 1.9098726265300447 95.48090063751197 1
 # line: t -> h, in=1
-0 0 1.9098726265300447 95.48090063751197 -7.812347502114215 107.71707026514513 1
+0 0 1.9098726265300447 95.48090063751197 -7.812347502114214 107.71707026514513 1
 # line: t -> h, in=1
 0 0 -7.812347502114214 107.71707026514513 -15.667216037133006 94.20609503448172 1
 # line: t -> h, in=1
@@ -895,9 +897,9 @@ counter 1 230 128 76 66 3.0 0.0 0.0 0.0 -3.141592653589793 3.141592653589793 0.0
 # line: t -> h, in=1
 0 0 -105.74299076537567 21.96405936965375 -94.8973751341672 10.711591508508164 1
 # line: t -> h, in=1
-0 0 -94.8973751341672 10.711591508508164 -107.97840072095593 2.1598559546099736 1
+0 0 -94.8973751341672 10.711591508508164 -107.97840072095593 2.159855954609974 1
 # line: t -> h, in=1
-0 0 -107.97840072095593 2.159855954609974 -95.2498167622348 -6.908140615295375 1
+0 0 -107.97840072095593 2.159855954609974 -95.2498167622348 -6.908140615295374 1
 # line: t -> h, in=1
 0 0 -95.2498167622348 -6.908140615295374 -106.53673574580135 -17.717898764506355 1
 # line: t -> h, in=1
@@ -931,7 +933,7 @@ counter 1 230 128 76 66 3.0 0.0 0.0 0.0 -3.141592653589793 3.141592653589793 0.0
 # line: t -> h, in=1
 0 0 -12.113632281873 -107.31849753392733 -1.9098726265300119 -95.48090063751197 1
 # line: t -> h, in=1
-0 0 -1.9098726265300119 -95.48090063751197 7.812347502114298 -107.71707026514511 1
+0 0 -1.9098726265300119 -95.48090063751197 7.812347502114297 -107.71707026514511 1
 # line: t -> h, in=1
 0 0 7.812347502114297 -107.71707026514511 15.667216037133077 -94.20609503448172 1
 # line: t -> h, in=1
@@ -963,7 +965,7 @@ counter 1 230 128 76 66 3.0 0.0 0.0 0.0 -3.141592653589793 3.141592653589793 0.0
 # line: t -> h, in=1
 0 0 105.74299076537577 -21.96405936965334 94.89737513416722 -10.711591508508079 1
 1 0.0    # 1 offset, 0.0 (no replication)
-#   boundary 1 (hole): sketch 'counter_slice0_sketch' edges 68..68
+#   boundary 1 (hole): sketch 'counter_slice0_sketch' edges [68]
 1        # 1 segment group (offsets were expanded on import)
 1        # segments in this boundary
 # full circle (t == h is the seam point), in=0
@@ -991,7 +993,7 @@ counter 1 230 128 76 66 3.0 0.0 0.0 0.0 -3.141592653589793 3.141592653589793 0.0
 
 # initial configuration c0[i] — derived from each part's LIVE
 # Placement (move a part in FreeCAD and its c0 moves here)
-0.0 0.0 0.02 57.0 0.0 0.13999999999999999 0.0
+0.0 0.0 0.02 57.0 0.0 0.14 0.0
 # two trailing floats <- HipairModel.HipairFloat2 (kept verbatim)
 0.01 0.01
 # workspace bbox: xmin xmax ymin ymax <- HipairModel.HipairBBox
