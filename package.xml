@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
+  <name>HIPAIR Addon</name>
+  <description>
+    Exact configuration spaces of planar part pairs (cams, gears, ratchets,
+    Geneva drives) in FreeCAD: import a HIPAIR mechanism file and build its
+    assembly, export the live document back to HIPAIR with pre-export
+    validation, and show each pair's exact configuration space. Built on a
+    Python port of HIPAIR by Elisha Sacks and Leo Joskowicz.
+  </description>
+  <version>0.0.1</version>
+  <date>2026-07-01</date>
+  <maintainer email="bhollister@csudh.edu">Brad Eric Hollister</maintainer>
+  <author email="bhollister@csudh.edu">Brad Eric Hollister</author>
+  <license file="LICENSE">LGPL-2.1-or-later</license>
+  <icon>Resources/icons/HipairAddon.svg</icon>
+
+  <url type="repository" branch="main">https://github.com/behollister/FreeCAD-HIPAIR-Addon</url>
+  <url type="readme">https://github.com/behollister/FreeCAD-HIPAIR-Addon/blob/main/README.md</url>
+  <url type="bugtracker">https://github.com/behollister/FreeCAD-HIPAIR-Addon/issues</url>
+
+  <tag>hipair</tag>
+  <tag>importer</tag>
+  <tag>exporter</tag>
+  <tag>mechanism</tag>
+  <tag>kinematics</tag>
+  <tag>assembly</tag>
+  <tag>configuration-space</tag>
+
+  <!-- OPTIONAL: only the two-involute-gear walk-through and the gear example
+       scripts use the community Gear Workbench (freecad.gears).  The rest of
+       the addon — import, seeding, validate, export, Show C-Space — has no
+       third-party dependency; when the Gear Workbench is absent the gear
+       walk-through explains how to install it instead of failing. -->
+  <depend type="addon" optional="true">Gears</depend>
+
+  <content>
+    <workbench>
+      <classname>HipairAddon</classname>
+      <name>HIPAIR</name>
+      <icon>Resources/icons/HipairAddon.svg</icon>
+      <subdirectory>./</subdirectory>
+      <description>Import a hipair file, build the assembly, export/validate, and show the c-space.</description>
+    </workbench>
+  </content>
+</package>

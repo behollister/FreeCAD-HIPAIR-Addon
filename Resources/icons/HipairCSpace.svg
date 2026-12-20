@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>HIPAIR C-Space</title>
+  <!-- c-space plot: a framed configuration space with two free regions
+       (green) bounded by contact curves, and a config point (green = apart) -->
+  <rect x="10" y="10" width="44" height="44" rx="2" fill="#fcfcff"
+        stroke="#787890" stroke-width="1.5"/>
+  <!-- free regions bounded by contact curves -->
+  <path d="M 14 46 Q 22 30 30 34 Q 38 38 34 28 Q 30 18 20 22 Q 12 26 14 46 Z"
+        fill="#5aaa5a" fill-opacity="0.45" stroke="#1e3a1e" stroke-width="1.4"/>
+  <path d="M 40 16 Q 50 20 48 32 Q 46 44 38 40 Q 34 30 40 16 Z"
+        fill="#5aaa5a" fill-opacity="0.45" stroke="#1e3a1e" stroke-width="1.4"/>
+  <!-- the configuration point: apart (green) -->
+  <line x1="36" y1="54" x2="36" y2="30" stroke="#909098" stroke-width="1"
+        stroke-dasharray="3 2"/>
+  <line x1="10" y1="30" x2="36" y2="30" stroke="#909098" stroke-width="1"
+        stroke-dasharray="3 2"/>
+  <circle cx="36" cy="30" r="4.5" fill="#28aa3c" stroke="#141414" stroke-width="1"/>
+</svg>

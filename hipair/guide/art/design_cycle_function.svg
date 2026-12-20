@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="95.25mm" height="71.4375mm"
+ viewBox="0 0 360 270"
+ xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"  version="1.2" baseProfile="tiny">
+<title>HIPAIR design-loop panel</title>
+<desc>Drawn by tools/gen_guide_art.py from the shipped filter sample</desc>
+<defs>
+</defs>
+<g fill="none" stroke="black" stroke-width="1" fill-rule="evenodd" stroke-linecap="square" stroke-linejoin="bevel" >
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="16" font-weight="400" font-style="normal" 
+>
+<rect x="0" y="0" width="360" height="270"/>
+</g>
+
+<g fill="none" stroke="#808080" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="16" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="16,135 254,135 " />
+<polyline fill="none" vector-effect="none" points="135,254 135,16 " />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="16" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="80.5615,67.0966 80.5615,67.0966 80.5659,67.1891 80.5703,67.2282 80.579,67.2841 80.5964,67.3643 80.6312,67.4794 80.7009,67.6439 80.8403,67.875 81.119,68.1824 81.4874,68.4025 82.1022,68.5523 82.5581,68.712 135,68.712 145.18,68.712 145.753,68.712 147.057,68.712 148.361,68.712 149.666,68.712 151.326,68.712 152.987,68.712 154.647,68.712 156.307,68.712 157.968,68.712 159.628,68.712 161.289,68.712 162.949,68.712 164.61,68.712 166.27,68.712 167.93,68.712 169.591,68.712 171.251,68.712 172.912,68.712 176.232,68.712 179.553,68.712 181.214,68.712 182.874,68.712 184.535,68.712 186.195,68.712 187.855,68.712 189.516,68.712 191.176,68.712 192.837,68.712 194.497,68.712 196.157,68.712 197.818,68.712 199.478,68.712 201.139,68.712 202.799,68.712 204.103,68.712 204.68,68.712 205.253,68.712 206.557,68.712 207.861,68.712 209.166,68.712 211.968,68.712 212.783,68.712 213.134,68.712 213.369,68.712 214.77,68.712 215.691,68.712 216.171,68.712 217.572,68.712 218.248,68.712 218.973,68.712 220.374,68.712 220.805,68.712 221.775,68.712 223.176,68.712 224.578,68.712 225.92,68.712 225.979,68.712 227.38,68.712 228.781,68.712 230.182,68.712 231.583,68.712 234.385,68.712 236.149,68.712 236.206,68.712 237.187,68.712 239.989,68.712 241.39,68.712 242.791,68.712 244.193,68.712 245.594,68.712 246.995,68.712 248.396,68.712 249.797,68.712 251.198,68.712 252.599,68.712 254,68.712 " />
+<polyline fill="none" vector-effect="none" points="16,68.712 18.0748,68.712 20.1495,68.712 22.2243,68.712 24.2991,68.712 25.6034,68.712 26.1801,68.712 26.7529,69.0002 28.0572,69.5362 29.3615,69.9687 30.6658,70.3043 32.3262,70.7173 33.9866,71.2303 34.2829,71.3416 34.6336,71.4732 35.647,71.8536 37.1908,72.5457 37.3074,72.598 38.9679,73.4747 39.748,73.9542 40.6283,74.4951 42.2887,75.6701 42.3053,75.6835 43.9491,77.0092 45.6095,78.5196 47.2699,80.2047 47.4197,80.3722 48.9304,82.0626 50.5908,84.0848 52.2512,86.2542 53.9116,88.5455 57.2324,93.3509 57.6486,93.9544 57.7059,94.0376 60.5533,98.1676 62.2137,100.472 63.8741,102.66 65.5345,104.703 67.1949,106.585 68.8554,108.295 70.5158,109.832 72.1762,111.197 73.8366,112.398 75.497,113.444 77.1574,114.345 78.8178,115.112 80.4783,115.758 82.1387,116.292 83.7991,116.724 85.1034,116.924 93.7829,116.924 94.1336,117.02 96.6908,117.483 99.248,117.762 101.805,117.942 106.92,118.158 117.149,118.356 117.206,118.356 148.895,118.356 " />
+</g>
+
+<g fill="none" stroke="#222222" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="16" font-weight="400" font-style="normal" 
+>
+<text fill="#222222" fill-opacity="1" stroke="none" xml:space="preserve" x="226.031" y="194.53" font-family="Noto Sans" font-size="16" font-weight="400" font-style="normal" 
+ >driver angle</text>
+</g>
+
+<g fill="none" stroke="#222222" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="16" font-weight="400" font-style="normal" 
+>
+<text fill="#222222" fill-opacity="1" stroke="none" xml:space="preserve" x="168.422" y="42.9546" font-family="Noto Sans" font-size="16" font-weight="400" font-style="normal" 
+ >follower angle</text>
+</g>
+</g>
+</svg>

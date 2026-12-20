@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Gear outline (matches the other Hipair icons) -->
+  <circle cx="32" cy="32" r="28" fill="none" stroke="#4a90d9" stroke-width="4"/>
+  <!-- A part (rounded square) with a "+" add marker -->
+  <rect x="20" y="20" width="24" height="24" rx="3" ry="3"
+        fill="none" stroke="#4a90d9" stroke-width="3.5"/>
+  <path d="M32 25 V39 M25 32 H39" stroke="#4a90d9" stroke-width="3.5"
+        stroke-linecap="round" fill="none"/>
+</svg>

@@ -1,0 +1,1 @@
+# hipair/guide/ — user-guidance docks: the guided walk-through (#33) + Help (#30).

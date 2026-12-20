@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Gear outline (matches the other Hipair icons) -->
+  <circle cx="32" cy="32" r="28" fill="none" stroke="#4a90d9" stroke-width="4"/>
+  <!-- A trajectory: the config point's path through the c-space, with an arrow -->
+  <path d="M14 46 C 24 46, 22 22, 34 22 C 44 22, 44 38, 52 30"
+        fill="none" stroke="#4a90d9" stroke-width="3" stroke-linecap="round"/>
+  <!-- c0: the start of the trajectory -->
+  <circle cx="14" cy="46" r="4" fill="#4a90d9"/>
+  <!-- arrowhead at the driven end -->
+  <path d="M52 30 L45 29 M52 30 L48 36"
+        fill="none" stroke="#4a90d9" stroke-width="3" stroke-linecap="round"/>
+</svg>

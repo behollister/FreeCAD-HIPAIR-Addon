@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>HIPAIR Addon</title>
+  <!-- mechanism gear (the FreeCAD assembly built from a hipair file) -->
+  <g fill="#5b6b7a">
+    <rect x="40" y="7"  width="6" height="10" rx="1"/>
+    <rect x="40" y="47" width="6" height="10" rx="1"/>
+    <rect x="18" y="29" width="10" height="6" rx="1"/>
+    <rect x="58" y="29" width="10" height="6" rx="1" transform="translate(-10,0)"/>
+    <rect x="24" y="13" width="6" height="10" rx="1" transform="rotate(45 43 32)"/>
+    <rect x="24" y="41" width="6" height="10" rx="1" transform="rotate(-45 43 32)"/>
+    <rect x="56" y="13" width="6" height="10" rx="1" transform="rotate(-45 43 32)"/>
+    <rect x="56" y="41" width="6" height="10" rx="1" transform="rotate(45 43 32)"/>
+  </g>
+  <circle cx="43" cy="32" r="16" fill="#7f8fa0"/>
+  <circle cx="43" cy="32" r="6.5" fill="#eef2f6"/>
+  <!-- import arrow: hipair file flowing into the mechanism -->
+  <g fill="#2e8b57">
+    <rect x="2" y="27" width="18" height="10" rx="2"/>
+    <polygon points="18,22 32,32 18,42"/>
+  </g>
+</svg>

@@ -1,0 +1,95 @@
+# The add-on's tests, on every push to main and every pull request.
+# CONTRIBUTING.md lists the same commands for a local run.
+
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: Core, Python ${{ matrix.python }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.11 is the Python bundled with FreeCAD 1.1; 3.14 catches what a
+        # newer interpreter breaks.
+        python: ["3.11", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      # -X warn_default_encoding with EncodingWarning as an error fails any
+      # text file opened without an explicit encoding (issue #80).
+      - name: Buried faces dropped, region counts kept
+        run: python -X warn_default_encoding -W error::EncodingWarning tools/prefilter_gap_check.py
+
+  freecad:
+    name: FreeCAD 1.1.1, headless
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      FREECAD_VERSION: "1.1.1"
+      FREECAD_APPIMAGE: FreeCAD_1.1.1-Linux-x86_64-py311.AppImage
+      # From the release's FreeCAD_1.1.1-Linux-x86_64-py311.AppImage-SHA256.txt
+      FREECAD_SHA256: e2006138400b2fa85fa2e160e872d00767eb32964e85075830f7e198a3a876e1
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache the FreeCAD AppImage
+        id: appimage
+        uses: actions/cache@v6
+        with:
+          path: ~/freecad/${{ env.FREECAD_APPIMAGE }}
+          key: freecad-appimage-${{ env.FREECAD_SHA256 }}
+
+      - name: Download FreeCAD
+        if: steps.appimage.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/freecad
+          curl -fsSL --retry 3 -o ~/freecad/"$FREECAD_APPIMAGE" \
+            "https://github.com/FreeCAD/FreeCAD/releases/download/$FREECAD_VERSION/$FREECAD_APPIMAGE"
+
+      - name: Verify and extract FreeCAD
+        run: |
+          cd ~/freecad
+          echo "$FREECAD_SHA256  $FREECAD_APPIMAGE" | sha256sum -c -
+          chmod +x "$FREECAD_APPIMAGE"
+          ./"$FREECAD_APPIMAGE" --appimage-extract > /dev/null
+          echo "FREECADCMD=$HOME/freecad/squashfs-root/usr/bin/freecadcmd" >> "$GITHUB_ENV"
+
+      # freecadcmd exits 0 when a script raises, so each harness runs through
+      # tools/ci_run.py, which exits 1 instead.
+      - name: Round-trip export parity
+        run: HIPAIR_CI_HARNESS=tools/roundtrip_check.py "$FREECADCMD" tools/ci_run.py
+
+      - name: Export validation
+        run: HIPAIR_CI_HARNESS=tools/validate_check.py "$FREECADCMD" tools/ci_run.py
+
+      - name: Configuration space
+        run: HIPAIR_CI_HARNESS=tools/cspace_check.py "$FREECADCMD" tools/ci_run.py
+
+      # Windows opens text files in a legacy code page unless told otherwise.
+      # Under the C locale FreeCAD's Python defaults to ASCII, so a text file
+      # opened without an encoding fails here (issue #80). The round trip
+      # also writes its exports to disk.
+      - name: Round trip and validation under the C locale
+        env:
+          LC_ALL: C
+        run: |
+          HIPAIR_RT_OUT="$RUNNER_TEMP/exports" HIPAIR_CI_HARNESS=tools/roundtrip_check.py "$FREECADCMD" tools/ci_run.py
+          HIPAIR_CI_HARNESS=tools/validate_check.py "$FREECADCMD" tools/ci_run.py
